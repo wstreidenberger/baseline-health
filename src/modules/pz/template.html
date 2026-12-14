@@ -1,0 +1,216 @@
+
+
+
+<main>
+  <div class="seg full" data-panels data-default="erholung" role="group" aria-label="Körper">
+    <button type="button" data-panel-for="erholung" aria-pressed="false">Erholung</button>
+    <button type="button" data-panel-for="schlaf" aria-pressed="false">Schlaf</button>
+    <button type="button" data-panel-for="masse" aria-pressed="false" data-i18n="km.seg.masse">Maße</button>
+    <button type="button" data-panel-for="daten" aria-pressed="false">Daten</button>
+  </div>
+
+  <!-- Stand und Aktualisieren: die eine Aktion von Erholung und Schlaf (Panels „Maße“ und „Daten“ haben eigene Hauptaktionen, siehe Panel-Hörer) -->
+  <div class="statusbar" id="statusBar">
+    <div class="status" id="status" role="status">Lade gespeicherte Werte …</div>
+    <button id="btnRun" class="bl2-btn side" type="button">Aktualisieren</button>
+  </div>
+  <div id="msg" class="msg" hidden></div>
+
+  <section id="erholung" data-panel="erholung" aria-labelledby="hE">
+    <h2 id="hE" class="sr-only">Erholung</h2>
+    <div class="ehead" id="scoreBox">
+      <div class="ehead-top">
+        <span class="bl2-lbl" id="scoreDate">Heute</span>
+        <button class="info" type="button" data-info="mtScore" aria-label="So wird der Erholungs-Score gerechnet">i</button>
+      </div>
+      <p class="bl2-say" id="scoreBand">Noch kein Score.</p>
+      <div class="ehead-nr"><span class="bl2-big" id="scoreVal" role="img" aria-label="Erholungs-Score noch nicht berechnet">–</span><span class="bl2-sm" id="scoreOf"></span></div>
+      <p class="bl2-sm" id="scoreRec"></p>
+      <div class="chips" id="scoreStatus"></div>
+      <ul class="flags" id="scoreFlags"></ul>
+    </div>
+    <div class="bl2-cmps" id="eCmp" aria-label="Werte gegen deine Basis"></div>
+    <p class="bl2-sm eleg" id="eLeg" data-i18n="koerper2.er.legende">Gestrichelter Kasten = dein Ø der letzten 4 Wochen. Orange = deutlich ungünstiger als dein Ø.</p>
+
+    <div class="rows" id="extRows"></div>
+
+    <details class="bl2-fold" id="fVerlaufE">
+      <summary><span id="hEv" data-i18n="pz.verlauf">Verlauf</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+      <div class="bl2-fold-b">
+        <div class="cardhead">
+          <span class="bl2-lbl" id="eLegT">Erholungs-Score pro Tag</span>
+          <div class="seg rangeseg" role="group" aria-label="Zeitraum">
+            <button data-range="7" type="button" aria-pressed="false">7 Tage</button>
+            <button id="r14" data-range="14" type="button" aria-pressed="true">14 Tage</button>
+            <button id="r30" data-range="30" type="button" aria-pressed="false">30 Tage</button>
+          </div>
+        </div>
+        <div class="legend"><span><span class="sw" style="background:var(--ok)"></span>gut (≥ 67)</span><span><span class="sw" style="background:var(--night)"></span>normal (34–66)</span><span><span class="sw" style="background:var(--dv)"></span>niedrig (≤ 33)</span><span>50 = dein üblicher Zustand</span></div>
+        <div class="chart bl2-chart" id="echart" aria-label="Erholungs-Score pro Tag"></div>
+      </div>
+    </details>
+
+    <details class="bl2-fold" id="fBest">
+      <summary><span>Bestandteile des Scores</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+      <div class="bl2-fold-b"><div id="compRows" class="comprows" aria-label="Bestandteile des Scores gegen deine Basis"></div></div>
+    </details>
+
+    <div class="zwrap" id="zonenWrap">
+    <details class="bl2-fold zonencard" id="zonenCard">
+      <summary><span class="zt" data-i18n="pz.zonen.karte">Pulszonen</span><span class="zs" id="zonenSum"></span><i class="bl2-chev" aria-hidden="true"></i></summary>
+      <div class="bl2-fold-b zbody">
+      <div class="chips" id="zchips"></div>
+      <div class="kpis" id="zkpis"></div>
+      <div class="cardhead">
+        <h3 class="sec-t">Zonenminuten</h3>
+        <div class="seg rangeseg" role="group" aria-label="Zeitraum">
+          <button data-range="7" type="button" aria-pressed="false">7 Tage</button>
+          <button data-range="14" type="button" aria-pressed="true">14 Tage</button>
+          <button data-range="30" type="button" aria-pressed="false">30 Tage</button>
+        </div>
+      </div>
+      <div class="legend" id="zlegend"></div>
+      <div class="chart bl2-chart" id="zchart" tabindex="0" aria-label="Zonenminuten pro Tag, Balken antippen für den Tagesverlauf"></div>
+      <details class="bl2-fold" id="dDetails">
+        <summary><span id="dTitle">Tagesverlauf</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+        <div class="bl2-fold-b">
+          <div class="facts" id="dFacts"></div>
+          <div class="chart bl2-chart" id="dchart"></div>
+        </div>
+      </details>
+      <details class="bl2-fold tabcard">
+        <summary><span>Tabelle Tag für Tag</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+        <div class="bl2-fold-b"><div class="tablewrap"><table id="ztable" aria-label="Zonenminuten Tag für Tag"></table></div></div>
+      </details>
+      </div>
+    </details>
+    <button class="info zinfo" type="button" data-info="mtZonen" aria-label="So sind die Pulszonen definiert">i</button>
+    </div>
+
+    <details class="bl2-fold" id="kontext">
+      <summary><span id="hK">Kontext aus Blutwerten</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+      <div class="bl2-fold-b"><div id="labList" class="lablist"></div><div class="status" id="labNote"></div></div>
+    </details>
+
+    <details class="bl2-fold" id="fRechE">
+      <summary><span>So wird gerechnet</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+      <div class="bl2-fold-b how" id="fRechEb"></div>
+    </details>
+
+    <details class="bl2-fold" id="fQuelleE">
+      <summary><span>Quelle und Datenstand</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+      <div class="bl2-fold-b"><p class="status srcinfo"></p></div>
+    </details>
+  </section>
+
+  <section id="schlaf" data-panel="schlaf" aria-labelledby="hS">
+    <div class="panelhead">
+      <h2 id="hS" class="sec-t">Schlaf</h2>
+      <button class="info" type="button" data-info="mtSchlaf" aria-label="So wird der Schlaf geschätzt">i</button>
+    </div>
+    <div class="snav" id="sNav" tabindex="-1">
+      <button type="button" class="snav-b" id="sPrev" aria-label="Vorherige Nacht"><i class="bl2-chev" aria-hidden="true"></i></button>
+      <span class="snav-t" id="sNavT" aria-live="polite"></span>
+      <button type="button" class="snav-b is-next" id="sNext" aria-label="Nächste Nacht"><i class="bl2-chev" aria-hidden="true"></i></button>
+    </div>
+    <div class="sdial" id="sDial"></div>
+    <p class="bl2-sm sidx" id="sIdx"></p>
+    <div class="bl2-cmps" id="sCmp" aria-label="Nacht gegen deinen Schnitt"></div>
+    <div class="rows" id="schlafExt" hidden></div>
+
+    <details class="bl2-fold" id="fVerlaufS">
+      <summary><span>7, 14 und 30 Nächte</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+      <div class="bl2-fold-b">
+        <div class="cardhead">
+          <span class="bl2-lbl">Nächte</span>
+          <div class="seg rangeseg" role="group" aria-label="Zeitraum">
+            <button data-range="7" type="button" aria-pressed="false">7 Tage</button>
+            <button data-range="14" type="button" aria-pressed="true">14 Tage</button>
+            <button data-range="30" type="button" aria-pressed="false">30 Tage</button>
+          </div>
+        </div>
+        <div class="kpis" id="skpis"></div>
+        <div class="legend" id="slegend"></div>
+        <div class="chart bl2-chart" id="schart" tabindex="0" aria-label="Schlaf pro Nacht, Balken antippen für die Nacht im Detail"></div>
+        <details class="bl2-fold tabcard">
+          <summary><span>Tabelle Nacht für Nacht</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+          <div class="bl2-fold-b"><div class="tablewrap"><table id="stable" aria-label="Schlaf Nacht für Nacht"></table></div></div>
+        </details>
+      </div>
+    </details>
+
+    <details class="bl2-fold" id="nDetails">
+      <summary><span id="nTitle">Nacht im Detail</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+      <div class="bl2-fold-b">
+        <p class="status" id="rahmenInfo"></p>
+        <div class="lastnight" id="nLast" hidden></div>
+        <div class="facts" id="nFacts"></div>
+        <div class="chart bl2-chart" id="nchart"></div>
+        <div class="status" id="nNote"></div>
+      </div>
+    </details>
+
+    <details class="bl2-fold" id="fRechS">
+      <summary><span>So rechnet Baseline den Schlaf</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+      <div class="bl2-fold-b how" id="fRechSb"></div>
+    </details>
+
+    <details class="bl2-fold" id="fQuelleS">
+      <summary><span>Quelle und Datenstand</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+      <div class="bl2-fold-b">
+        <p class="status srcinfo"></p>
+        <div class="status" id="kalZiel" hidden></div>
+        <div class="sdq" id="sdQuelle">
+          <span class="bl2-lbl" id="sdqT" data-i18n="pz.dauer.titel">Schlafdauer aus</span>
+          <div class="seg full" role="radiogroup" aria-labelledby="sdqT">
+            <button type="button" role="radio" data-dq="geraet" aria-checked="true" tabindex="0"></button>
+            <button type="button" role="radio" data-dq="puls" aria-checked="false" tabindex="-1"></button>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- Blätter, die per BL.ui.sheet geöffnet werden (Knoten wandern ins Sheet und zurück) -->
+  <div id="morgen" hidden data-title="Abgleich Morgen-Check">
+    <p class="sub" id="mSub">Den Morgen-Check füllst du im Check-in aus. Hier siehst du, ob Score und Schlafindex nach einigen Wochen zu deinem Befinden passen.</p>
+    <div class="status" id="mInfo"></div>
+    <button id="mGo" class="btn ghost wide" type="button">Zum Check-in</button>
+  </div>
+
+  <div id="medikation" hidden data-title="Dosisänderung">
+    <p class="sub">Dosisänderungen markieren die folgenden 7 Tage als Anpassung. Puls und HRV ändern sich dann durch das Medikament, nicht durch die Erholung.</p>
+    <div class="formrow">
+      <label for="dDate">Datum</label><input id="dDate" type="date" min="2026-01-01" max="2099-12-31">
+      <label for="dMittel" data-i18n="pz.dosis.mittel">Mittel</label><input id="dMittel" type="text" placeholder="Name des Medikaments oder Präparats" maxlength="60" autocomplete="off">
+      <label for="dDose">Dosis</label><input id="dDose" type="text" placeholder="z. B. 2 mg/Woche" maxlength="60">
+    </div>
+    <div id="dMsg" class="msg warn" hidden></div>
+    <button id="dSave" class="btn primary wide" type="button">Hinzufügen</button>
+    <div class="tablewrap"><table id="dtable" aria-label="Dosisänderungen"></table></div>
+  </div>
+
+  <div id="methode" hidden>
+    <div id="mtScore" data-title="So wird der Erholungs-Score gerechnet">
+      <p>Erholung, Pulszonen und Schlaf entstehen aus deinem Minutenpuls und werden mit persönlichen Baselines berechnet. Werte der Geräte selbst stehen nur zum Vergleich daneben.</p>
+      <p><b>Erholungs-Score (0–100, 50 = dein Normalzustand).</b> Vier Bestandteile als z-Werte gegen deine eigene 28-Tage-Basis: HRV 40 % (7-Tage-Mittel von ln RMSSD; Abweichungen unter 0,5 SD zählen als normal), Nachtpuls 25 % (10. Perzentil des Pulses im Schlaf, 3-Tage-Mittel, höher ist schlechter), Schlaf 20 % (Dauer gegen 8,5 h, Regelmäßigkeit der Schlafmitte, Wachzeit nach dem Einschlafen), Trainingslast 15 % (Verhältnis akute zu chronischer Last aus dem Puls, Abzug erst über 1,3). Score = 50 + 15 × gewichteter Mittelwert. Fehlt ein Bestandteil, verteilen sich die Gewichte auf die übrigen. Die 28-Tage-Basis läuft mit, damit ein durch Medikation erhöhter Puls nicht dauerhaft als schlechte Erholung zählt. Nach einer Dosisänderung steht 7 Tage lang „Anpassung“. Warnhinweise (Hauttemperatur über +0,5 °C, Atemfrequenz über +1/min, Ruhepuls über +5 bpm ohne Dosisänderung, SpO2 unter 90 %) verändern den Score nicht.</p>
+      <p><b>Grenzen.</b> Manche Medikamente und Hormontherapien verändern genau Puls und HRV, auf denen das hier beruht. Der Morgen-Check zeigt nach einigen Wochen, ob die Zahlen zu deinem Befinden passen.</p>
+    </div>
+    <div id="mtZonen" data-title="So sind die Pulszonen definiert">
+      <p><b>Pulszonen.</b> Herzfrequenzreserve mit festem Ruhepuls und HFmax aus den Einstellungen (Standard: Ruhepuls 68, HFmax 186): Z1 30–40 %, Z2 40–60 %, Z3 60–75 %, Z4 75–90 %, Z5 über 90 %. Der feste Ruhepuls verhindert, dass ein durch Medikamente erhöhter Puls alle Zonen nach oben schiebt. Genauer wäre eine Bestimmung der aeroben Schwelle mit Brustgurt (DFA-α1-Test).</p>
+    </div>
+    <div id="mtSchlaf" data-title="So wird der Schlaf geschätzt">
+      <p><b>Schlaf.</b> Rahmen ist die Schlafsitzung deiner Uhr oder deines Armbands (über Health Connect bzw. Apple Health); Wach kommt aus der Bewegungserkennung des Geräts und aus Pulsanstiegen über 2 SD. Jede Minute bekommt Wahrscheinlichkeiten für Leicht, Tief und REM:</p>
+      <ul>
+        <li><b>Tief</b> wird wahrscheinlicher, je tiefer der Puls unter seinem eigenen 2-Stunden-Trend liegt (Gewicht 1,6), je niedriger er gegenüber deinem persönlichen Nachtniveau der letzten 28 Nächte ist (0,2) und je weniger Pulsspitzen es gibt (0,8). Dazu kommt eine Zeitannahme: 30 % in den ersten 3 h, 15 % bis 6 h, danach 6 %.</li>
+        <li><b>REM</b> wird wahrscheinlicher mit mehr Pulsspitzen (0,8) und größerer Schwankung innerhalb der Minute (0,6), frühestens 60 min nach dem Einschlafen, zum Morgen hin häufiger.</li>
+        <li>Ein Übergangsmodell glättet die Abfolge. Ein direkter Wechsel von Tief nach REM ist ausgeschlossen, Tiefschlaf-Episoden unter 5 min zählen als leicht.</li>
+        <li><b>Tiefschlaf-Index</b> = Summe der Tief-Wahrscheinlichkeiten in Minuten. „Sicher“ zählt Minuten mit über 70 % Wahrscheinlichkeit, „möglich“ Minuten mit über 30 %. Aussagekräftiger als der Prozentanteil sind die Minuten der ersten 3,5 h.</li>
+        <li><b>Erholsam</b>: Minuten mit Tief + ½ Leicht ≥ 50 % und weniger Pulsspitzen als in deinen üblichen Nächten. <b>Tiefpunkt</b>: niedrigstes 10-min-Mittel des Pulses; günstig, wenn es in der ersten Nachthälfte liegt.</li>
+      </ul>
+      <p><b>Kalibrierung.</b> Das absolute Niveau ist eine Annahme: Der Schnitt aller vorhandenen Nächte wird einmalig auf 75 min Tiefschlaf und 22 % REM gesetzt, dann eingefroren. Die 75 min liegen in der Mitte des Plausibilitätsbands von 55–100 min. Es ergibt sich aus Normwerten und der bekannten Unterschätzung durch Uhren und Armbänder (12–17 min) und Matten unter der Matratze (rund 46 min). Aussagekräftig sind deshalb nur die Unterschiede zwischen deinen Nächten, nicht die absolute Minutenzahl.</p>
+      <p><b>Befund in der Kopfzeile.</b> „Wenig Tiefschlaf“, „Wenig REM“ oder „Kurze Nacht“ steht dort, wenn der Wert mehr als 20 % unter deinem eigenen Schnitt liegt (Schnitt der bis zu 30 Nächte davor, ohne eingeschränkte Nächte, mindestens 3 Nächte). Sonst steht „Im Rahmen“. Bei unsicherem Tiefschlaf-Index oder Phasen von Withings gibt es für Tiefschlaf und REM keinen Befund.</p>
+      <p><b>Grenzen.</b> Ohne EEG misst kein Verfahren echten Tiefschlaf. Armband und Matte bestätigen sich nicht gegenseitig, weil beide aus Herz- und Atemsignalen schätzen.</p>
+    </div>
+  </div>
+</main>

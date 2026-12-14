@@ -1,0 +1,4 @@
+{
+  "strict": true,
+  "hinweis": "Phase 2: strict ist an. Weiche Treffer (Artifact-Reste, Eigentümerdaten, claude.ai-Texte) und harte Treffer (echte Exportdaten, Schlüssel, sk-ant-) brechen npm run build ab (Plan 8.1 A2). Ausnahmen werden nicht über diese Datei gesteuert."
+}

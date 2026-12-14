@@ -1,0 +1,413 @@
+{
+ "synthetisch": true,
+ "hinweis": "Synthetische Pflege-Beispieldaten (Plan 1.8, P1). Kein Exportformat: Tests packen collections selbst in ein Export-Objekt (format, version 1, exportedAt, collections). Heute-Bezug: feste Uhr 2026-11-07.",
+ "collections": {
+  "pf_produkte": {
+   "reiniger_test_a1b2": {
+    "name": "Testreiniger mild",
+    "marke": "Testmarke",
+    "typ": "reiniger",
+    "stellen": [
+     "gesicht"
+    ],
+    "inci": [
+     "Aqua",
+     "Glycerin",
+     "Sodium Cocoyl Isethionate"
+    ],
+    "inci_quelle": "manuell",
+    "rx": false,
+    "status": "aktiv",
+    "thumb": null,
+    "hat_bild": false,
+    "notiz": "",
+    "erstellt": "2026-10-20T08:00:00.000Z",
+    "t": 1760947200000,
+    "quelle": "app"
+   },
+   "creme_test_c3d4": {
+    "name": "Testcreme leicht",
+    "marke": "Testmarke",
+    "typ": "creme",
+    "stellen": [
+     "gesicht",
+     "koerper"
+    ],
+    "inci": [
+     "Aqua",
+     "Glycerin",
+     "Squalane",
+     "Panthenol"
+    ],
+    "inci_quelle": "manuell",
+    "rx": false,
+    "status": "aktiv",
+    "thumb": null,
+    "hat_bild": false,
+    "notiz": "",
+    "erstellt": "2026-10-20T08:00:00.000Z",
+    "t": 1760947200000,
+    "quelle": "app"
+   },
+   "sonne_test_e5f6": {
+    "name": "Testsonnenschutz 30",
+    "marke": "Testmarke",
+    "typ": "sonnenschutz",
+    "stellen": [
+     "gesicht"
+    ],
+    "inci": [],
+    "inci_quelle": "leer",
+    "rx": false,
+    "status": "aktiv",
+    "thumb": null,
+    "hat_bild": false,
+    "notiz": "",
+    "erstellt": "2026-10-20T08:00:00.000Z",
+    "t": 1760947200000,
+    "quelle": "app"
+   },
+   "wirkstoff_test_g7h8": {
+    "name": "Testwirkstoff Rezept",
+    "marke": "Testmarke",
+    "typ": "creme",
+    "stellen": [
+     "gesicht"
+    ],
+    "inci": [],
+    "inci_quelle": "leer",
+    "rx": true,
+    "status": "aktiv",
+    "thumb": null,
+    "hat_bild": false,
+    "notiz": "",
+    "erstellt": "2026-10-20T08:00:00.000Z",
+    "t": 1760947200000,
+    "quelle": "app"
+   },
+   "zahn_test_i9j0": {
+    "name": "Testzahnpasta",
+    "marke": "Testmarke",
+    "typ": "zahnpasta",
+    "stellen": [
+     "zaehne"
+    ],
+    "inci": [
+     "Aqua",
+     "Sorbitol",
+     "Hydrated Silica"
+    ],
+    "inci_quelle": "manuell",
+    "rx": false,
+    "status": "aktiv",
+    "thumb": null,
+    "hat_bild": false,
+    "notiz": "",
+    "erstellt": "2026-10-20T08:00:00.000Z",
+    "t": 1760947200000,
+    "quelle": "app"
+   }
+  },
+  "pf_routinen": {
+   "gesicht_test_k1l2": {
+    "name": "Gesicht",
+    "stellen": [
+     "gesicht"
+    ],
+    "schritte": [
+     {
+      "id": "s001",
+      "produkt": "reiniger_test_a1b2",
+      "text": "",
+      "produkt_name": "Testreiniger mild",
+      "hinweis": ""
+     },
+     {
+      "id": "s002",
+      "produkt": "creme_test_c3d4",
+      "text": "",
+      "produkt_name": "Testcreme leicht",
+      "hinweis": "dünn auftragen"
+     },
+     {
+      "id": "s003",
+      "produkt": "sonne_test_e5f6",
+      "text": "",
+      "produkt_name": "Testsonnenschutz 30",
+      "hinweis": ""
+     }
+    ],
+    "rhythmus": {
+     "art": "taeglich",
+     "slots": [
+      "morgens",
+      "abends"
+     ]
+    },
+    "seit": "2026-10-20",
+    "aktiv": true,
+    "reihenfolge": 1,
+    "erinnerung": null,
+    "erstellt": "2026-10-20T08:00:00.000Z",
+    "t": 1760947200000
+   },
+   "zaehne_test_m3n4": {
+    "name": "Zähne",
+    "stellen": [
+     "zaehne"
+    ],
+    "schritte": [
+     {
+      "id": "z001",
+      "produkt": "zahn_test_i9j0",
+      "text": "",
+      "produkt_name": "Testzahnpasta",
+      "hinweis": ""
+     },
+     {
+      "id": "z002",
+      "produkt": null,
+      "text": "Zahnseide",
+      "produkt_name": "",
+      "hinweis": ""
+     }
+    ],
+    "rhythmus": {
+     "art": "taeglich",
+     "slots": [
+      "abends"
+     ]
+    },
+    "seit": "2026-10-20",
+    "aktiv": true,
+    "reihenfolge": 2,
+    "erinnerung": null,
+    "erstellt": "2026-10-20T08:00:00.000Z",
+    "t": 1760947200000
+   },
+   "haare_test_o5p6": {
+    "name": "Haare",
+    "stellen": [
+     "haare"
+    ],
+    "schritte": [
+     {
+      "id": "h001",
+      "produkt": null,
+      "text": "Shampoo",
+      "produkt_name": "",
+      "hinweis": ""
+     },
+     {
+      "id": "h002",
+      "produkt": null,
+      "text": "Spülung",
+      "produkt_name": "",
+      "hinweis": ""
+     }
+    ],
+    "rhythmus": {
+     "art": "wochentage",
+     "tage": [
+      1,
+      3,
+      5
+     ],
+     "slots": []
+    },
+    "seit": "2026-10-20",
+    "aktiv": true,
+    "reihenfolge": 3,
+    "erinnerung": null,
+    "erstellt": "2026-10-20T08:00:00.000Z",
+    "t": 1760947200000
+   },
+   "peeling_test_q7r8": {
+    "name": "Peeling",
+    "stellen": [
+     "gesicht"
+    ],
+    "schritte": [
+     {
+      "id": "p001",
+      "produkt": null,
+      "text": "Peeling-Maske",
+      "produkt_name": "",
+      "hinweis": ""
+     }
+    ],
+    "rhythmus": {
+     "art": "intervall",
+     "alle_tage": 3,
+     "anker": "letzte",
+     "slots": []
+    },
+    "seit": "2026-10-20",
+    "aktiv": true,
+    "reihenfolge": 4,
+    "erinnerung": null,
+    "erstellt": "2026-10-20T08:00:00.000Z",
+    "t": 1760947200000
+   },
+   "training_test_s9t0": {
+    "name": "Nach dem Training",
+    "stellen": [
+     "koerper"
+    ],
+    "schritte": [
+     {
+      "id": "t001",
+      "produkt": null,
+      "text": "Duschen",
+      "produkt_name": "",
+      "hinweis": ""
+     },
+     {
+      "id": "t002",
+      "produkt": "creme_test_c3d4",
+      "text": "",
+      "produkt_name": "Testcreme leicht",
+      "hinweis": ""
+     }
+    ],
+    "rhythmus": {
+     "art": "ereignis",
+     "ereignis": "training",
+     "slots": []
+    },
+    "seit": "2026-10-20",
+    "aktiv": true,
+    "reihenfolge": 5,
+    "erinnerung": null,
+    "erstellt": "2026-10-20T08:00:00.000Z",
+    "t": 1760947200000
+   },
+   "rasur_test_u1v2": {
+    "name": "Rasur",
+    "stellen": [
+     "gesicht"
+    ],
+    "schritte": [
+     {
+      "id": "r001",
+      "produkt": null,
+      "text": "Rasieren",
+      "produkt_name": "",
+      "hinweis": ""
+     },
+     {
+      "id": "r002",
+      "produkt": "creme_test_c3d4",
+      "text": "",
+      "produkt_name": "Testcreme leicht",
+      "hinweis": ""
+     }
+    ],
+    "rhythmus": {
+     "art": "ereignis",
+     "ereignis": "bedarf",
+     "slots": []
+    },
+    "seit": "2026-10-20",
+    "aktiv": true,
+    "reihenfolge": 6,
+    "erinnerung": null,
+    "erstellt": "2026-10-20T08:00:00.000Z",
+    "t": 1760947200000
+   }
+  },
+  "pf_log": {
+   "2026-11-02_gesicht_test_k1l2_morgens": {
+    "datum": "2026-11-02",
+    "routine": "gesicht_test_k1l2",
+    "routine_name": "Gesicht",
+    "slot": "morgens",
+    "schritte": {
+     "s001": true,
+     "s002": true,
+     "s003": true
+    },
+    "uebersprungen": false,
+    "t": 1762000000000,
+    "quelle": "app"
+   },
+   "2026-11-02_gesicht_test_k1l2_abends": {
+    "datum": "2026-11-02",
+    "routine": "gesicht_test_k1l2",
+    "routine_name": "Gesicht",
+    "slot": "abends",
+    "schritte": {
+     "s001": true,
+     "s002": true,
+     "s003": false
+    },
+    "uebersprungen": false,
+    "t": 1762000000000,
+    "quelle": "app"
+   },
+   "2026-11-03_gesicht_test_k1l2_morgens": {
+    "datum": "2026-11-03",
+    "routine": "gesicht_test_k1l2",
+    "routine_name": "Gesicht",
+    "slot": "morgens",
+    "schritte": {
+     "s001": true,
+     "s002": true,
+     "s003": true
+    },
+    "uebersprungen": false,
+    "t": 1762000000000,
+    "quelle": "app"
+   },
+   "2026-11-03_gesicht_test_k1l2_abends": {
+    "datum": "2026-11-03",
+    "routine": "gesicht_test_k1l2",
+    "routine_name": "Gesicht",
+    "slot": "abends",
+    "schritte": {},
+    "uebersprungen": true,
+    "t": 1762000000000,
+    "quelle": "app"
+   },
+   "2026-11-04_gesicht_test_k1l2_morgens": {
+    "datum": "2026-11-04",
+    "routine": "gesicht_test_k1l2",
+    "routine_name": "Gesicht",
+    "slot": "morgens",
+    "schritte": {
+     "s001": true,
+     "s002": false,
+     "s003": false
+    },
+    "uebersprungen": false,
+    "t": 1762000000000,
+    "quelle": "app"
+   },
+   "2026-11-02_peeling_test_q7r8": {
+    "datum": "2026-11-02",
+    "routine": "peeling_test_q7r8",
+    "routine_name": "Peeling",
+    "slot": null,
+    "schritte": {
+     "p001": true
+    },
+    "uebersprungen": false,
+    "t": 1762000000000,
+    "quelle": "app"
+   },
+   "2026-11-05_rasur_test_u1v2": {
+    "datum": "2026-11-05",
+    "routine": "rasur_test_u1v2",
+    "routine_name": "Rasur",
+    "slot": null,
+    "schritte": {
+     "r001": true,
+     "r002": true
+    },
+    "uebersprungen": false,
+    "t": 1762000000000,
+    "quelle": "app"
+   }
+  }
+ }
+}

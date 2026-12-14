@@ -1,0 +1,27 @@
+/* Baseline-Check: Schrittliste mit Status, Details und Formulare im Sheet. Komponenten kommen aus components.css */
+.wrap{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding-block:0 8px}
+.wrap>*{min-width:0}
+.status{margin:0;padding:10px 14px;border-radius:12px;background:var(--wash);border:1.5px solid var(--line2);color:var(--ink2);font-size:.9rem}
+.hidden{display:none}
+.bc-prog{display:grid;gap:10px}
+.bc-bar{height:8px;border-radius:99px;background:var(--wash);border:1px solid var(--line);overflow:hidden}
+.bc-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s}
+.rows .row .pill{margin-left:auto}
+/* Sheet-Inhalte (die Sheets liegen im Shadow-Root des Moduls) */
+.bc-sh{display:grid;gap:12px}
+.bc-sh p{margin:0}
+.bc-sh h3{margin:4px 0 0;font:var(--t-h2);letter-spacing:var(--ls-h2)}
+.bc-sh .field input,.bc-sh .field select{width:100%}
+.bc-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bc-sh details{border:1.5px solid var(--line);border-radius:12px;padding:4px 12px}
+.bc-sh summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.bc-sh details>*:not(summary){margin:0 0 10px}
+.bc-sh details>.bc-2,.bc-sh details>.field{margin-bottom:12px}
+.bc-list{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.bc-list li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}
+.bc-list li span:last-child{color:var(--g1);font-variant-numeric:tabular-nums}
+.bc-marker{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0;list-style:none}
+.bc-marker li{padding:3px 9px;border:1.5px solid var(--line2);border-radius:6px;font:500 .8rem var(--f-mono);color:var(--ink2)}
+.bc-sh label.bc-chk{display:flex;align-items:center;gap:10px;min-height:44px}
+.bc-sh label.bc-chk input{width:22px;height:22px;flex:none}
+.bc-est{padding:10px 14px;border-radius:12px;background:var(--wash);border:1.5px solid var(--line2);font-weight:600}

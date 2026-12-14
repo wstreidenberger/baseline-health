@@ -1,0 +1,80 @@
+# ABSCHRIFT eines echten Lidl-Papierbons (Foto vom 07.11.2026), anonymisiert.
+# Entfernt: Adresse, USt-ID, TSE-Daten, Kassen-Seriennummer, Prüfwert. Spaltenabstände nachgebildet.
+# Der digitale Lidl-Plus-Bon kann abweichen. Zeilen mit # am Anfang entfernen die Tests vor dem Parsen.
+                 LIDL
+            <Straße entfernt>
+              <PLZ> Musterstadt
+                                     EUR
+Kürbis Hok Biol                     1,99 A
+  1,250 kg x  1,59  EUR/kg
+      Lidl Plus Rabatt             -0,13
+Rote Bete gekocht    1,49 x  3      4,47 A
+      Lidl Plus Rabatt             -0,45
+      Lidl Plus Rabatt             -0,27
+Bio Kiwi                            3,49 A
+      Lidl Plus Rabatt             -0,23
+Bio Heidelbeeren     3,69 x  2      7,38 A
+      Lidl Plus Rabatt             -0,48
+Boujee Choc Himbeere                2,99 A
+      Lidl Plus Rabatt             -0,19
+Boujee Eis Erdnuss                  2,99 A
+      Lidl Plus Rabatt             -0,19
+Blattspinat                         2,39 A
+      Lidl Plus Rabatt             -0,16
+Bio Kräuter                         0,89 A
+      Lidl Plus Rabatt             -0,09
+      Lidl Plus Rabatt             -0,05
+Bio Schnittlauch 50g                0,89 A
+      Lidl Plus Rabatt             -0,09
+      Lidl Plus Rabatt             -0,05
+Skyr Natur Joghurt   1,29 x  9     11,61 A
+      Lidl Plus Rabatt             -0,75
+Vegan Spa. Bolognese                2,69 A
+      Lidl Plus Rabatt             -0,17
+Ofen Käse Kräuter                   2,49 A
+      Lidl Plus Rabatt             -0,16
+Bioland Hirtenkäse                  2,19 A
+      Lidl Plus Rabatt             -0,14
+Vegan pan. Schnitzel                1,99 A
+      Lidl Plus Rabatt             -0,13
+Schokotröpfchen weiß                1,59 A
+      Rabatt Backen                -0,60
+      Lidl Plus Rabatt             -0,99
+Barilla Pa.Pr.Spagh.                1,69 A
+      Lidl Plus Rabatt             -0,11
+Gnocchi                             0,99 A
+      Lidl Plus Rabatt             -0,06
+Fix für Gulasch                     0,39 A
+      Lidl Plus Rabatt             -0,03
+Delikatess Rotkohl                  1,19 A
+      Lidl Plus Rabatt             -0,12
+      Lidl Plus Rabatt             -0,07
+Mandelkerne          2,49 x  2      4,98 A
+      Rabatt Mandelkerne           -1,00
+      Lidl Plus Rabatt             -0,26
+Brot Ciabatta                       0,79 A
+      Lidl Plus Rabatt             -0,05
+Allzw.Gefrierbeut.Zi                1,49 B
+      Lidl Plus Rabatt             -0,10
+Veganes Hack         1,79 x  4      7,16 A
+      Preisvorteil                 -0,40
+      Lidl Plus Rabatt             -0,44
+Aufbewahrung-0528863 4,99 x  2      9,98 B
+      Preisvorteil                 -2,00
+      Lidl Plus Rabatt             -0,52
+Duftkerze-0524332                   4,49 B
+      Preisvorteil                 -0,50
+      Lidl Plus Rabatt             -0,26
+-------------------------------------------
+zu zahlen                          71,95
+Bar                               200,00
+Rückgeld                         -128,05
+ MWST%       MWST  +  Netto  =  Brutto
+A  7 %       3,88     55,49     59,37
+B 19 %       2,01     10,57     12,58
+Summe        5,89     66,06     71,95
+         Gesamter Preisvorteil
+           11,24 EUR gespart
+             Mit Lidl Plus
+            6,74 EUR gespart
+<Filiale entfernt>                02.11.26   19:09

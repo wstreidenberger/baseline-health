@@ -1,0 +1,11 @@
+{
+ "care.heute.title": "{name} heute",
+ "care.heute.gruppe": "{name}: Routinen von heute",
+ "care.heute.chip": "{name} {n}/{m}",
+ "care.heute.chip.skip": "{name} ausgelassen",
+ "care.heute.aria": "{name}, {n} von {m} Schritten erledigt",
+ "care.heute.aria.skip": "{name}, heute ausgelassen",
+ "care.heute.note.training": "Fällig nach dem Training.",
+ "care.mehr.sub": "{n, plural, one {# Routine} other {# Routinen}} · heute {m} fällig",
+ "care.mehr.sub.leer": "Noch keine Routinen"
+}

@@ -1,0 +1,9 @@
+{
+ "Letzte 7 Tage: {a} von {b} Einheiten.": "Последние 7 дней: {a} из {b} тренировок.",
+ "Heute entsteht beim Öffnen der App und nach jedem Abruf oder Import aus den lokalen Daten. Die Erholung ist der Score aus Nachtpuls, HRV, Schlaf und Trainingslast und braucht mindestens 14 Nächte. Der Schlaf-Ring misst die letzte Nacht gegen 8 Stunden, der Trainings-Ring die Einheiten der letzten 7 Tage gegen das Wochenziel deines Plans (dieselbe Zahl wie im Training). Pulszonen und Erholungs-Score entstehen aus dem Minutenpuls, sobald du „Körper“ öffnest. „Biologisches Alter“ rechnet die Seite beim Öffnen selbst aus den Blutwerten (Rechenkern des Longevity-World-Cup-Rechners).": "«Сегодня» формируется при открытии приложения и после каждого получения данных или импорта из локальных данных. Восстановление — это оценка из ночного пульса, ВСР, сна и тренировочной нагрузки; для неё нужно не меньше 14 ночей. Кольцо сна измеряет последнюю ночь относительно 8 часов, кольцо тренировок — тренировки за последние 7 дней относительно недельной цели твоего плана (то же число, что и в «Тренировке»). Пульсовые зоны и оценка восстановления строятся по поминутному пульсу, как только ты откроешь «Тело». «Биологический возраст» страница рассчитывает сама при открытии по показателям крови (расчётное ядро калькулятора Longevity World Cup).",
+ "kein Wochenziel": "нет недельной цели",
+ "Einheiten in den letzten 7 Tagen: {trained}, kein Wochenziel": "Тренировок за последние 7 дней: {trained}, недельной цели нет",
+ "Tagesuhr": "Часы дня",
+ "Dein Tag": "Твой день",
+ "Bereiche ändern": "Изменить разделы"
+}

@@ -1,0 +1,36 @@
+# FIXTURE: erfundener, anonymer REWE-eBon (Textform, wie sie pdf.js aus einer eBon-PDF liefert). Keine echten Adressen, Bon- oder Kundennummern.
+# Layout nach öffentlich bekannten Beispielen: ungeprüft gegen eine echte eBon-PDF. Zeilen mit # am Anfang entfernen die Tests vor dem Parsen.
+            REWE Markt GmbH
+      Musterstraße 1 · 12345 Musterstadt
+           Tel.: 0000 / 000000
+                REWE eBon
+ ---------------------------------------------
+EUR
+JA! SKYR NATUR 500G                 5,16 B
+  4 Stk x             1,29
+BIO BANANEN                         2,19 B
+  0,732 kg x   2,99 EUR/kg
+HAFERFLOCKEN KERNIG 500G            1,19 B
+FREILAND EIER M 10ER                3,29 B
+MILBONA H-MILCH 1,5% 1L             2,18 B
+  2 Stk x             1,09
+TOMATEN ROMA 500G                   1,99 B
+TOMATEN ROMA 500G                   1,99 B
+COCA-COLA ZERO 1,5L                 1,19 A
+PFAND 0,25 EINWEG                   0,25 A
+PAPIERTRAGETASCHE                   0,15 A
+PREISVORTEIL AKTION                -0,30 B
+ ---------------------------------------------
+SUMME                       EUR    19,28
+Geg. EC-Cash                       19,28
+
+Steuer      %      Netto    Steuer    Brutto
+A          19,0      0,00      0,00      0,00
+B           7,0      0,00      0,00      0,00
+
+PAYBACK Punkte: 12
+Ihr Bonus-Guthaben: 0,00 EUR
+
+Datum: 02.11.2026   Uhrzeit: 14:23
+Markt: 0000   Kasse: 1   Bon-Nr. 0000
+Vielen Dank für Ihren Einkauf!

@@ -1,0 +1,12 @@
+{
+ "stg.theme.intro": "Dunkel ist die Vorgabe. Hell ist eine Vorschau: nicht alle Bildschirme sind schon darauf abgestimmt.",
+ "stg.theme.dark": "Dunkel",
+ "stg.theme.dark.sub": "Vorgabe",
+ "stg.theme.light": "Hell (Vorschau)",
+ "stg.theme.light.sub": "Einige Bildschirme sehen noch nicht fertig aus",
+ "stg.theme.system": "System",
+ "stg.theme.system.sub": "Folgt dem Thema deines Geräts",
+ "stg.theme.light.note": "Hell ist eine Vorschau. Fehlerhafte Stellen bitte melden.",
+ "stg.theme.saved": "Thema gespeichert.",
+ "stg.theme.fehler": "Das Thema konnte nicht gespeichert werden: {fehler}"
+}

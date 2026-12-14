@@ -1,0 +1,16 @@
+{
+ "hc.nur_haupt": "Gesundheitsdaten gibt es nur im Hauptprofil",
+ "hc.manuell_bleibt": "Von Hand eingetragene Werte bleiben erhalten: an {n} Tagen weicht das Gerät ab und wurde nicht übernommen.",
+ "hc.vo2.einheit": "VO2max in ml/kg/min",
+ "hc.hoehe.einheit": "Körpergröße in cm",
+ "hc.glu.kurve": "Glukosekurve des Tages in mg/dl",
+ "hc.glu.tag": "Glukose am {datum}",
+ "hc.glu.mittel": "Mittelwert",
+ "hc.glu.cv": "Variabilität (CV)",
+ "hc.glu.tir": "Zeit im Bereich 70–180",
+ "hc.glu.spanne": "Spanne in mg/dl",
+ "hc.glu.gmi": "GMI (geschätzter HbA1c)",
+ "hc.glu.tage": "{n, plural, one {# Tag} other {# Tage}}",
+ "hc.glu.hinweis": "Selbst erfasste Daten, keine ärztliche Bewertung. Der Bereich 70–180 mg/dl ist ein gebräuchlicher Referenzbereich für Sensorwerte.",
+ "hc.abruf.titel": "Abruf"
+}

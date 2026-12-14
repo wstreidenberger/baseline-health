@@ -1,0 +1,20 @@
+<div class="wrap">
+  <!-- Statuszeile; Texte setzt script.js aus den Sprachdateien (cloud.*) -->
+  <div id="clStatus" class="msg" role="status"></div>
+  <!-- Segmente: BL.ui.panels (die Hülle bindet sie nach dem Start) -->
+  <div class="seg full" data-panels data-default="cloud" role="group" aria-label="Cloud" id="clSeg">
+    <button type="button" data-panel-for="cloud" aria-pressed="false" id="segCloud">Cloud</button>
+    <button type="button" data-panel-for="claude" aria-pressed="false" id="segClaude">Claude</button>
+    <button type="button" data-panel-for="chatgpt" aria-pressed="false" id="segChatgpt">ChatGPT</button>
+    <button type="button" data-panel-for="mehr" aria-pressed="false" id="segMehr">Mehr</button>
+  </div>
+
+  <!-- Cloud: Einrichten, Anmelden, Sync, Körperwerte, Vorschläge aus der Cloud, Beenden -->
+  <div data-panel="cloud" class="panel" id="clCloud" hidden></div>
+  <!-- Claude: Chat starten (Link), Connector einrichten (Adresse, Schritte) -->
+  <div data-panel="claude" class="panel" id="clClaude" hidden></div>
+  <!-- ChatGPT: dasselbe für ChatGPT -->
+  <div data-panel="chatgpt" class="panel" id="clChatgpt" hidden></div>
+  <!-- Mehr: ohne Cloud (Datei), Serverdaten, Fehlerbehebung -->
+  <div data-panel="mehr" class="panel" id="clMehr" hidden></div>
+</div>

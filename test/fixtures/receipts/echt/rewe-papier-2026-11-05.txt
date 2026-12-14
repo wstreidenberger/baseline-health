@@ -1,0 +1,26 @@
+# ABSCHRIFT eines echten REWE-Papierbons (Foto vom 07.11.2026), anonymisiert.
+# Entfernt: Adresse, UID-Nr., TSE-Daten, Bon-Nr., Markt-Nr., Bediener. Spaltenabstände nachgebildet, nicht pixelgenau.
+# Digitale Fassung (eBon-PDF) kann abweichen. Zeilen mit # am Anfang entfernen die Tests vor dem Parsen.
+                 REWE
+            <Straße entfernt>
+              <PLZ> Musterstadt
+
+         UID Nr.: <entfernt>
+                                     EUR
+KAROTTENSCHEIBEN                    1,98 B
+  2 Stk x    0,99
+CHURROS                             3,49 B
+---------------------------------------------
+SUMME                    EUR        5,47
+=============================================
+Geg. VISA                EUR        5,47
+
+Steuer  %        Netto    Steuer    Brutto
+B=   7,0%         5,11      0,36      5,47
+Gesamtbetrag      5,11      0,36      5,47
+
+TSE-Signatur:            <entfernt>
+05.11.2026      18:30     Bon-Nr.:<entfernt>
+Markt:<entfernt>  Kasse:1  Bed.:<entfernt>
+
+              REWE Markt GmbH

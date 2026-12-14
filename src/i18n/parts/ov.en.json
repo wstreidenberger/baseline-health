@@ -1,0 +1,15 @@
+{
+ "Letzte 7 Tage: {a} von {b} Einheiten.": "Last 7 days: {a} of {b} sessions.",
+ "Heute entsteht beim Öffnen der App und nach jedem Abruf oder Import aus den lokalen Daten. Die Erholung ist der Score aus Nachtpuls, HRV, Schlaf und Trainingslast und braucht mindestens 14 Nächte. Der Schlaf-Ring misst die letzte Nacht gegen 8 Stunden, der Trainings-Ring die Einheiten der letzten 7 Tage gegen das Wochenziel deines Plans (dieselbe Zahl wie im Training). Pulszonen und Erholungs-Score entstehen aus dem Minutenpuls, sobald du „Körper“ öffnest. „Biologisches Alter“ rechnet die Seite beim Öffnen selbst aus den Blutwerten (Rechenkern des Longevity-World-Cup-Rechners).": "Today is built when you open the app and after every sync or import, from the local data. Recovery is the score from night heart rate, HRV, sleep and training load and needs at least 14 nights. The sleep ring measures last night against 8 hours, the training ring measures the sessions of the last 7 days against your plan's weekly goal (the same number as in Training). Heart rate zones and the recovery score are computed from minute-level heart rate once you open \"Body\". \"Biological age\" is calculated by the page itself from your blood markers when it opens (calculation core of the Longevity World Cup calculator).",
+ "kein Wochenziel": "no weekly goal",
+ "Einheiten in den letzten 7 Tagen: {trained}, kein Wochenziel": "Sessions in the last 7 days: {trained}, no weekly goal",
+ "ov.fold.sig": "{n, plural, one {# notice} other {# notices}}",
+ "ov.fold.sig.none": "none",
+ "ov.fold.sig.warn": "{n, plural, one {# warning} other {# warnings}}",
+ "ov.fold.sig.ruhig": "{n} calm",
+ "ov.fold.ziele": "{n} active",
+ "ov.fold.doors": "{n, plural, one {# module} other {# modules}}",
+ "Tagesuhr": "Day clock",
+ "Dein Tag": "Your day",
+ "Bereiche ändern": "Change areas"
+}

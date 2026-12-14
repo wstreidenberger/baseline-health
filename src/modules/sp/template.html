@@ -1,0 +1,102 @@
+<div class="wrap">
+<div id="status" class="status hidden" role="status"></div>
+<!-- Segmente: BL.ui.panels (Hülle bindet sie nach dem Start); Standard ist „Heute“ (Einnahme-Pakete zum Abhaken) -->
+<div class="seg full" data-panels data-default="heute" role="group" aria-label="Supplements und Medikamente">
+  <button type="button" data-panel-for="heute" aria-pressed="false">Heute</button>
+  <button type="button" data-panel-for="aktuell" aria-pressed="false">Aktuell</button>
+  <button type="button" data-panel-for="verwalten" aria-pressed="false">Verwalten</button>
+  <button type="button" data-panel-for="injektionen" aria-pressed="false">Injektionen</button>
+</div>
+
+<!-- Heute: Antwort-Satz, kleine Tagesuhr, Hauptaktion, Pakete (das nächste offen, übrige als Faltzeilen), Einnahme 7 gegen 30 Tage, Faltzeilen (Erweiterungspunkt supplements:heute bleibt für weitere Blöcke) -->
+<div data-panel="heute" class="panel" hidden>
+  <header class="kopf"><h2 class="bl2-say" id="heuteSay" tabindex="-1"></h2><p class="bl2-sm" id="heuteSub" hidden></p></header>
+  <div id="heuteAktion"></div>
+  <div id="heutePakete" class="pakete"></div>
+  <div id="heuteUhr" class="uhr" hidden></div>
+  <div id="heuteAdh"></div>
+  <details class="bl2-fold" id="heuteVerlauf" hidden>
+    <summary><span id="heuteVerlaufT">Letzte 30 Tage</span><span class="fk" id="heuteVerlaufK"></span><i class="bl2-chev" aria-hidden="true"></i></summary>
+    <div class="bl2-fold-b"><div id="heuteGrid"></div></div>
+  </details>
+  <details class="bl2-fold" id="heuteAutoFold" hidden>
+    <summary><span id="heuteAutoT">Automatisch eintragen</span><span class="fk" id="heuteAutoK"></span><i class="bl2-chev" aria-hidden="true"></i></summary>
+    <div class="bl2-fold-b"><div data-ext-host="supplements:heute" id="extHeute"></div></div>
+  </details>
+</div>
+
+<!-- Aktuell: aktive Einträge, gruppiert nach Einnahmezeit -->
+<div data-panel="aktuell" class="panel" hidden>
+  <header class="kopf"><h2 class="bl2-say" id="aktuellSay"></h2><p class="bl2-sm" id="sub" hidden></p></header>
+  <div id="aktuellAktion"></div>
+  <section id="plan"></section>
+  <details class="bl2-fold" id="exportFold">
+    <summary><span id="exportT">Export</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+    <div class="bl2-fold-b"><button class="bl2-btn side" id="csv" type="button">CSV exportieren</button></div>
+  </details>
+</div>
+
+<!-- Verwalten: Liste nach Einnahmezeit, Detail mit Käufen, Formulare (aufklappbar) -->
+<div data-panel="verwalten" class="panel" hidden>
+<header class="kopf"><h2 class="bl2-say" id="verwaltenSay"></h2><p class="bl2-sm" id="verwaltenSub" hidden></p></header>
+<div id="verwaltenAktion"></div>
+<div class="filters" id="filters"></div>
+<div class="grid">
+  <aside id="list" aria-label="Einträge"></aside>
+  <main>
+    <section id="detail"><p class="meta">Links einen Eintrag auswählen.</p></section>
+    <!-- Eintrag anlegen/bearbeiten: das Formular liegt hier verborgen und wandert beim Öffnen in ein Blatt (BL.ui.sheet), danach zurück -->
+    <div id="fhost" hidden>
+      <form id="f" novalidate>
+        <label class="wide">Name<input id="fname" autocomplete="off" aria-describedby="fnameErr"></label>
+        <p class="msg warn wide ferr" id="fnameErr" role="alert" hidden></p>
+        <label>Kategorie<select id="fkat"><option value="Supplement">Supplement</option><option value="Medikament">Medikament</option></select></label>
+        <label>Status<select id="fstatus">
+          <option value="aktiv">aktiv</option>
+          <option value="unregelmaessig">unregelmäßig</option>
+          <option value="pausiert">pausiert</option>
+          <option value="geplant">geplant</option>
+          <option value="gestrichen">gestrichen</option>
+        </select></label>
+        <label>Dosierung<input id="fdos" placeholder="z. B. 400 mg abends"></label>
+        <label>Form<input id="fform" placeholder="Pulver / Tabletten / Spray …"></label>
+        <label>Seit<input id="fseit" placeholder="z. B. 01.03.2026"></label>
+        <label class="wide">Einnahmezeit<span class="ckgroup" id="fzeit-group"></span></label>
+        <div class="wide wt" id="fwt"></div>
+        <label class="wide">Zweck<input id="fzweck"></label>
+        <label class="wide">Zutaten/Inhaltsstoffe (eine pro Zeile, Menge nach Komma)<textarea id="fzutaten" data-i18n-attr="placeholder:sp.zutaten.ph" placeholder="z. B.&#10;Magnesiumbisglycinat, 1000 mg&#10;L-Tryptophan, 500 mg"></textarea></label>
+        <label class="wide">Notizen<textarea id="fnotiz"></textarea></label>
+        <p class="msg warn wide ferr" id="fmsg" role="alert" hidden></p>
+        <div class="wide"><button class="btn primary wide" type="submit">Speichern</button></div>
+        <p class="note wide">Status „gestrichen" = nie angekommen / storniert / nicht mehr genutzt. „unregelmäßig" = wird nicht mehr regelmäßig genommen.</p>
+      </form>
+    </div>
+    <details class="bl2-fold" id="kdet">
+      <summary><span>Bestellung/Kauf erfassen</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+      <div class="bl2-fold-b">
+      <form id="kf">
+        <label class="wide">Für Eintrag<select id="kitem" required></select></label>
+        <label>Datum<input type="date" id="kdatum" required></label>
+        <label>Shop<input id="kshop" placeholder="Amazon / Sunday Natural / MoleQlar"></label>
+        <label>Marke<input id="kmarke"></label>
+        <label>Produkt<input id="kprodukt"></label>
+        <label>Preis (EUR)<input id="kpreis" inputmode="decimal"></label>
+        <label>Packungsgröße<input id="kpack"></label>
+        <label class="wide">Notiz<input id="knotiz"></label>
+        <div><button class="btn primary" type="submit">Speichern</button></div>
+      </form>
+      </div>
+    </details>
+  </main>
+</div>
+</div>
+
+<!-- Injektionen: Satz, letzte Injektion, Hauptaktion, Rotation und Fälligkeit; Präparate und Verlauf in Faltzeilen (Erweiterungspunkt supplements:injektionen bleibt für weitere Blöcke) -->
+<div data-panel="injektionen" class="panel" hidden>
+  <header class="kopf"><h2 class="bl2-say" id="injSay"></h2></header>
+  <div id="injHero"></div>
+  <div data-ext-host="supplements:injektionen" id="extInj"></div>
+  <details class="bl2-fold" id="injPrep" hidden></details>
+  <details class="bl2-fold" id="injListe" hidden></details>
+</div>
+</div>

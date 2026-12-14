@@ -1,0 +1,9 @@
+{
+ "sp3.zeit.gruppe": "Momento di assunzione",
+ "sp3.blatt.neu": "Aggiungi voce",
+ "sp3.blatt.bearbeiten": "Modifica voce",
+ "sp3.gespeichert": "Salvato",
+ "sp3.paket.nurTraining": "solo nei giorni di allenamento",
+ "sp3.pf.abHinweis": "Il cambio A/B si imposta nel ritmo della routine.",
+ "intake.sheet.titelAus": "{zeit} · {n, plural, one {# voce} other {# voci}}"
+}

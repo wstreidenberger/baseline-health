@@ -1,0 +1,32 @@
+{
+  "_synthetic": true,
+  "_hinweis": "Synthetische Testdaten fuer test/e2e/cloud.spec.mjs: Antworten des gemockten Cloud-Servers und Beispiel fuer den Koerper von PUT /api/cache. Keine echten Daten, kein echter Server.",
+  "user": { "id": "u-test", "email": "test@example.test" },
+  "cacheBeispiel": {
+    "stand": "2026-01-15T08:00:00.000Z",
+    "app": { "version": "0.0.0", "platform": "web" },
+    "koerperdaten": false,
+    "items": [
+      { "tool": "get_profile", "variant": "-", "hash": "5d41402abc4b2a76b9719d911017c592", "data": { "name": "Testperson", "alter": 40 } },
+      { "tool": "get_goals", "variant": "alle=0", "hash": "7d793037a0760186574b0282f2f435e7", "data": { "ziele": [] } }
+    ]
+  },
+  "proposals": [
+    {
+      "id": "a1b2c3d4", "tool": "set_config", "source": "Claude", "status": "offen", "created": null,
+      "input": { "patch": { "modules": { "training": { "label": "Mein Training" } } } }
+    },
+    {
+      "id": "e5f6a7b8", "tool": "log_wellbeing", "source": "ChatGPT", "status": "offen", "created": null,
+      "input": { "werte": { "energie": 4, "stress": 2 }, "notiz": "Vorschlag aus der Cloud (Test)" }
+    },
+    {
+      "id": "c9d0e1f2", "tool": "add_note", "source": "Claude", "status": "offen", "created": null,
+      "input": { "text": "Testnotiz aus der Cloud" }
+    },
+    {
+      "id": "a3b4c5d6", "tool": "get_profile", "source": "Claude", "status": "offen", "created": null,
+      "input": {}
+    }
+  ]
+}

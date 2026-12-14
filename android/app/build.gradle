@@ -1,0 +1,78 @@
+apply plugin: 'com.android.application'
+
+import groovy.json.JsonSlurper
+
+// Version: versionName aus package.json; versionCode daraus berechnet: Haupt × 1.000.000 + Neben × 1.000 + Patch (1.4.1 → 1004001),
+// steigt also mit jeder neuen Nummer. VERSION_CODE in der Umgebung überschreibt das nur, wenn ausdrücklich gesetzt.
+def blPackage = new JsonSlurper().parse(file('../../package.json'))
+def blParts = (blPackage.version =~ /^(\d+)\.(\d+)\.(\d+)/)
+if (!blParts.find()) throw new GradleException("package.json version '${blPackage.version}' ist keine Nummer der Form 1.2.3")
+def blDerived = blParts.group(1).toInteger() * 1000000 + blParts.group(2).toInteger() * 1000 + blParts.group(3).toInteger()
+def blVersionCode = System.getenv('VERSION_CODE') ? System.getenv('VERSION_CODE').toInteger() : blDerived
+
+android {
+    namespace = "app.baselinehealth"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "app.baselinehealth"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode blVersionCode
+        versionName blPackage.version
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // Release-Signatur nur, wenn alle vier Umgebungsvariablen gesetzt sind (CI: android-release.yml). Ohne sie entsteht ein unsigniertes Release-Paket.
+    def blKeystore = System.getenv('BL_KEYSTORE_PATH')
+    def blSigning = blKeystore && System.getenv('BL_KEYSTORE_PASSWORD') && System.getenv('BL_KEY_ALIAS') && System.getenv('BL_KEY_PASSWORD')
+    if (blSigning) {
+        signingConfigs {
+            release {
+                storeFile file(blKeystore)
+                storePassword System.getenv('BL_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('BL_KEY_ALIAS')
+                keyPassword System.getenv('BL_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (blSigning) { signingConfig signingConfigs.release }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

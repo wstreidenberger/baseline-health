@@ -1,0 +1,17 @@
+{
+ "mehr.suche": "Bereich, Einstellung oder Aktion suchen …",
+ "mehr.grp.bereiche": "Weitere Bereiche",
+ "mehr.grp.auswertung": "Auswertung & Berichte",
+ "mehr.grp.daten": "Daten & Verbindungen",
+ "mehr.grp.app": "App",
+ "mehr.row.abruf": "Geräte & Gesundheitsdaten",
+ "mehr.row.einstellungen.sub": "Startseite, Schlaf, Erinnerungen, Sicherheit",
+ "mehr.row.ueber": "Über Baseline",
+ "mehr.row.ueber.sub": "Version {v} · Datenschutz · Lizenzen",
+ "mehr.row.supps.sub": "Supplements & Medikamente",
+ "mehr.row.supps.sub2": "Supplements & Medikamente · {x}",
+ "mehr.row.beide": "Baseline-Check & Einrichtung",
+ "mehr.row.beide.sub": "Check {a} von {b} · Einrichtung {c} von {d}",
+ "mehr.row.koerper.sub": "Erholung, Schlaf, Maße, Daten",
+ "mehr.row.beide.fertig": "Check {a} von {b} · Einrichtung abgeschlossen"
+}

@@ -1,0 +1,9 @@
+{
+ "sp3.zeit.gruppe": "Pora przyjmowania",
+ "sp3.blatt.neu": "Dodaj wpis",
+ "sp3.blatt.bearbeiten": "Edytuj wpis",
+ "sp3.gespeichert": "Zapisano",
+ "sp3.paket.nurTraining": "tylko w dni treningowe",
+ "sp3.pf.abHinweis": "Zmianę A/B ustawiasz w rytmie rutyny.",
+ "intake.sheet.titelAus": "{zeit} · {n, plural, one {# pozycja} few {# pozycje} many {# pozycji} other {# pozycji}}"
+}

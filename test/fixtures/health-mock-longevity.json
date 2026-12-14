@@ -1,0 +1,314 @@
+{
+ "_kommentar": "Synthetische Testdaten für longevity.spec.mjs (keine echten Messwerte). Form wie health-mock.json, nur die Longevity-Typen vo2Max, bloodGlucose und height. Zeitzone der Tests: Europe/Berlin (MEZ, UTC+1). Rechenbeispiel Glukose 30.10.: 20 Werte (10 x 100, 5 x 150, 3 x 200, 2 x 60 mg/dL) ergeben Mittel 123,5 und GMI 3,31 + 0,02392 x 123,5 = 6,26; Zeit im Bereich 70 bis 180: 15 von 20 = 75 %, 70 bis 140: 10 von 20 = 50 %.",
+ "now": "2026-11-01T12:00:00+01:00",
+ "platform": "android",
+ "samples": {
+  "vo2Max": [
+   {
+    "dataType": "vo2Max",
+    "value": 44.2,
+    "unit": "mL/kg/min",
+    "startDate": "2026-10-28T08:00:00Z",
+    "endDate": "2026-10-28T08:00:00Z",
+    "measurementMethod": 2,
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "vo2Max",
+    "value": 44.8,
+    "unit": "mL/kg/min",
+    "startDate": "2026-10-30T08:00:00Z",
+    "endDate": "2026-10-30T08:00:00Z",
+    "measurementMethod": 2,
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "vo2Max",
+    "value": 45.1,
+    "unit": "mL/kg/min",
+    "startDate": "2026-10-30T18:00:00Z",
+    "endDate": "2026-10-30T18:00:00Z",
+    "measurementMethod": 2,
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "vo2Max",
+    "value": 40.0,
+    "unit": "mL/kg/min",
+    "startDate": "2026-10-20T08:00:00Z",
+    "endDate": "2026-10-20T08:00:00Z",
+    "measurementMethod": 2,
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   }
+  ],
+  "bloodGlucose": [
+   {
+    "dataType": "bloodGlucose",
+    "value": 100,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T07:00:00Z",
+    "endDate": "2026-10-30T07:00:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 100,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T07:15:00Z",
+    "endDate": "2026-10-30T07:15:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 100,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T07:30:00Z",
+    "endDate": "2026-10-30T07:30:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 100,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T07:45:00Z",
+    "endDate": "2026-10-30T07:45:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 100,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T08:00:00Z",
+    "endDate": "2026-10-30T08:00:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 100,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T08:15:00Z",
+    "endDate": "2026-10-30T08:15:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 100,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T08:30:00Z",
+    "endDate": "2026-10-30T08:30:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 100,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T08:45:00Z",
+    "endDate": "2026-10-30T08:45:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 100,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T09:00:00Z",
+    "endDate": "2026-10-30T09:00:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 100,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T09:15:00Z",
+    "endDate": "2026-10-30T09:15:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 150,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T09:30:00Z",
+    "endDate": "2026-10-30T09:30:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 150,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T09:45:00Z",
+    "endDate": "2026-10-30T09:45:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 150,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T10:00:00Z",
+    "endDate": "2026-10-30T10:00:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 150,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T10:15:00Z",
+    "endDate": "2026-10-30T10:15:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 150,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T10:30:00Z",
+    "endDate": "2026-10-30T10:30:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 200,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T10:45:00Z",
+    "endDate": "2026-10-30T10:45:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 200,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T11:00:00Z",
+    "endDate": "2026-10-30T11:00:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 200,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T11:15:00Z",
+    "endDate": "2026-10-30T11:15:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 60,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T11:30:00Z",
+    "endDate": "2026-10-30T11:30:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 60,
+    "unit": "mg/dL",
+    "startDate": "2026-10-30T11:45:00Z",
+    "endDate": "2026-10-30T11:45:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 5.5,
+    "unit": "mmol/L",
+    "startDate": "2026-10-31T07:00:00Z",
+    "endDate": "2026-10-31T07:00:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 5.5,
+    "unit": "mmol/L",
+    "startDate": "2026-10-31T07:30:00Z",
+    "endDate": "2026-10-31T07:30:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 5.5,
+    "unit": "mmol/L",
+    "startDate": "2026-10-31T08:00:00Z",
+    "endDate": "2026-10-31T08:00:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 5.5,
+    "unit": "mmol/L",
+    "startDate": "2026-10-31T08:30:00Z",
+    "endDate": "2026-10-31T08:30:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 5.5,
+    "unit": "mmol/L",
+    "startDate": "2026-10-31T09:00:00Z",
+    "endDate": "2026-10-31T09:00:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 5.5,
+    "unit": "mmol/L",
+    "startDate": "2026-10-31T09:30:00Z",
+    "endDate": "2026-10-31T09:30:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 5.5,
+    "unit": "mmol/L",
+    "startDate": "2026-10-31T10:00:00Z",
+    "endDate": "2026-10-31T10:00:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   },
+   {
+    "dataType": "bloodGlucose",
+    "value": 5.5,
+    "unit": "mmol/L",
+    "startDate": "2026-10-31T10:30:00Z",
+    "endDate": "2026-10-31T10:30:00Z",
+    "sourceId": "com.dexcom.g7",
+    "sourceName": "Dexcom G7"
+   }
+  ],
+  "height": [
+   {
+    "dataType": "height",
+    "value": 1.8,
+    "unit": "meter",
+    "startDate": "2026-10-30T06:00:00Z",
+    "endDate": "2026-10-30T06:00:00Z",
+    "sourceId": "com.google.android.apps.fitness",
+    "sourceName": "Google Fit"
+   }
+  ]
+ }
+}

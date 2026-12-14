@@ -1,0 +1,165 @@
+/* Heute (Redesign R1, PLAN-REDESIGN 5.1): Score-Reihe, Hauptaktion, Hinweise, Ziele kompakt, Tür-Kacheln, Fußzeile.
+   Ring, Tür-Kachel, Hinweis, Zeile und Hero-Karte kommen aus components.css; hier steht nur das Gerüst und das Aussehen der Renderer aus dem Kern
+   (Ziele: core/50-goals.js, Altersuhren: data/clocks.js, Fitness-Tests: data/dontdie.js), die in feste IDs schreiben. */
+.wrap{display:flex;flex-direction:column;gap:16px;padding-block:0 8px;min-width:0}
+.blk{display:flex;flex-direction:column;gap:8px;min-width:0}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.dim{color:var(--g1)}
+.lbl{font:var(--t-label);color:var(--mu)}
+
+/* Tagesuhr (D2): Uhr mit Antwort-Satz, Als Nächstes, Zeitliste. Bauteile bl2-* aus components.css; hier nur das Gerüst von Heute */
+.hd-dial{padding-top:2px}
+.hd-next .bl2-next.is-done{background:var(--sf);color:var(--ink);border:1px solid var(--tr)}
+.hd-next .bl2-next-t b{font:var(--t-h2)}
+/* H-6: Knopf unter dem Titel über die ganze Breite: die Kopfzeile bricht nicht mehr um, das Tippziel wird größer */
+.hd-next .bl2-next{flex-direction:column;align-items:stretch;gap:10px}
+.hd-next .bl2-next .bl2-btn{width:100%}
+.bl2-time{display:flex;flex-direction:column}
+.bl2-li{cursor:pointer;font:500 15px/1.3 var(--f-ui)}
+.bl2-li:hover{background:var(--sf2)}
+.bl2-li.is-done b{text-decoration:line-through;color:var(--mu);font-weight:500}
+.bl2-li.is-done time,.bl2-li.is-done>span{color:var(--old-t)}
+.bl2-dot.is-offen{background:var(--gr)}
+/* Leiste „Diese Woche“ (Paket A, A6, E18): sieben Tage Mo bis So; Zustand durch Form, nicht nur Farbe: erledigt = gefüllt mit Haken, heute = Ring mit Punkt, frei = kleiner Punkt */
+.hd-week{padding:2px 0}
+.hdw-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.hdw-h span{font:var(--t-label);color:var(--mu)}
+.hdw-d{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none}
+.hdw-t{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;font:500 12px/1.2 var(--f-ui);color:var(--mu)}
+.hdw-t.is-heute{color:var(--ink);font-weight:700}
+.hdw-p{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px;border-radius:50%;color:var(--gr)}
+.hdw-t.is-erledigt .hdw-p{background:var(--ok)}
+.hdw-t.is-heute .hdw-p{border:2.5px solid var(--ink)}
+.hdw-t.is-heute .hdw-p::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.hdw-t.is-frei .hdw-p{width:8px;height:8px;margin:9px;background:var(--mu)}
+.hd-hint{display:flex;flex-direction:column;gap:8px}
+.hd-hint .bl2-hint{cursor:pointer}
+.bl2-hint.is-ok{background:var(--okl);color:var(--ok)}
+.pick .bl2-li{border-top:1px solid var(--tr)}
+
+/* Faltzeilen: Titel links, Kurzwert und Pfeil rechts; keine Karte um den Block */
+.folds{display:flex;flex-direction:column}
+.fz .bl2-fold>summary{gap:10px}
+.fz-t{flex:1;min-width:0;font:600 15px/1.3 var(--f-ui)}
+.fz-sum{flex:0 1 auto;min-width:0;font:500 13px/1.3 var(--f-ui);color:var(--mu);text-align:right}
+.fz-sum:empty{display:none}
+.fz .bl2-fold-b{padding-top:2px}
+.cmps{display:flex;flex-direction:column;gap:6px}
+.cmp-row{display:flex;align-items:center;gap:8px}
+.cmp-a{flex:1;min-width:0;display:block;color:inherit;text-decoration:none;padding:4px 0}
+.cmp-sub{display:block;margin-left:94px;font:500 12px/1.3 var(--f-ui);color:var(--mu)}
+.cmp-row .src-chip{flex:none}
+
+/* Quellen-Chip der Schlaf-Zeile (Gerät/Puls), eigener Button neben dem Balken */
+.src-chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:0 12px;border:1px solid var(--tr2);border-radius:999px;background:var(--sf2);color:var(--ink);font:600 12px var(--f-ui);cursor:pointer}
+.src-chip.fallback{border-style:dashed}
+
+/* Hinweise (Reihen aus components.css: .signal) */
+.signals .signal.none{cursor:default}
+.sig-sheet{display:flex;flex-direction:column;gap:8px}
+.sig-sheet .signal .st{display:block;-webkit-line-clamp:unset;overflow:visible}
+
+/* Ziele: Kompaktliste aus core/50-goals.js (max. 3 Zeilen), Balken 6 px */
+.gov{display:flex;flex-direction:column;padding:2px 14px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px}
+.gline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:baseline;min-height:44px;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.gline:first-child{border-top:0}
+.gline .gt{font-weight:600;letter-spacing:-.01em;overflow-wrap:anywhere;min-width:0}
+.gline .gv{font:500 .78rem var(--f-mono);color:var(--g1);text-align:right}
+.gline .gbar{grid-column:1/-1}
+.gline .gm{grid-column:1/-1;font:var(--t-small);color:var(--g1)}
+.gbar{height:6px;background:var(--surface2);border:0;border-radius:3px;overflow:hidden}
+.gbar i{display:block;height:100%;min-width:3px;border-radius:3px;background:var(--accent)}
+.gbar.done i{background:var(--mint)}
+.gempty,.gmore{margin:0;font-size:.92rem;color:var(--g1)}
+.gempty{padding:12px 14px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px}
+.gmore{padding:0 4px}
+.gempty a,.gmore a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-t)}
+
+/* Tür-Kacheln */
+.ext-host{display:contents}
+/* Heute-Zeilen (heute:rows): Karten (Supps & Meds heute, Ernährungs-Check) und Zeilen stehen einzeln, nicht in einer gemeinsamen Rahmenliste (kein doppelter Rand um Karten) */
+#extRows{gap:10px;background:none;border:0;border-radius:0;overflow:visible}
+#extRows .row{margin-top:0;border:1.5px solid var(--line);border-radius:16px;background:var(--surface)}
+.doors{display:flex;flex-direction:column;gap:0}
+.doors .door{font:inherit;display:grid;grid-template-columns:minmax(0,1fr) auto 12px;align-items:center;gap:0 10px;min-height:48px;padding:6px 0;border:0;border-top:1px solid var(--tr);border-radius:0;background:none;box-shadow:none;text-align:left;text-decoration:none;color:var(--ink)}
+.doors .door:first-child{border-top:0}
+.doors .door .eyebrow{grid-column:1;font:600 15px/1.3 var(--f-ui);letter-spacing:0;text-transform:none;color:var(--ink)}
+.doors .door .dv{grid-column:2;grid-row:1;font:600 14px/1.3 var(--f-ui);color:var(--ink);text-align:right}
+.doors .door .dc{grid-column:1/3;font:500 12px/1.3 var(--f-ui);color:var(--mu)}
+.doors .door .chev{grid-column:3;grid-row:1}
+.doors button.door{color:inherit}
+.door .dv .ic{width:1em;height:1em;vertical-align:-.12em;stroke-width:2.6}   /* Haken der Supplements-Tür (SVG statt Zeichen) */
+
+/* Fußzeile */
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.foot-r{display:flex;align-items:center;gap:4px}
+
+/* Inhalte der Sheets (Altersuhren, Fitness-Tests, Datenstand) */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.tile{display:grid;gap:4px;align-content:start;background:var(--wash);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.tile .lbl{order:-1}
+.tile .v{font:var(--t-val);letter-spacing:var(--ls-val);font-variant-numeric:tabular-nums}
+.tile .v small{margin-left:4px;font:500 .8rem var(--f-mono);letter-spacing:0;color:var(--g1)}
+.tile .d{font:var(--t-small);color:var(--g1)}
+.d .up{color:var(--mint)} .d .dn{color:var(--coral)}
+.bio-note{margin:10px 0 0;font:var(--t-small);color:var(--g1);line-height:1.5}.bio-note a{color:var(--accent-t)}
+.dd{margin-top:12px;background:var(--wash);border:1.5px solid var(--line);border-radius:14px;padding:4px 14px}
+.dd>summary{font-weight:700;letter-spacing:-.01em}
+.dd[open]>summary{margin-bottom:10px}
+.ddrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.ddrow:last-child{border-bottom:0}
+.ddr,.ddz{grid-column:1/-1;font-size:.8rem;color:var(--g1)}
+.ddv{text-align:right;font-variant-numeric:tabular-nums}
+.ddn{font-weight:700}
+.ddst{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--line2)}
+.ddst.ok{background:var(--mint)}.ddst.warn{background:var(--amber)}.ddst.bad{background:var(--coral)}
+.ddf{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px 14px;margin-top:12px}
+.ddf label{display:grid;grid-template-rows:1fr auto;align-items:end;gap:4px;font:500 .68rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--g1)}
+.ddf input{min-height:44px}
+.ddb{grid-column:1/-1;display:flex;gap:12px;align-items:center}
+.sources{display:flex;flex-wrap:wrap;gap:8px}
+.src{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:5px 11px;border:1.5px solid var(--line);border-radius:8px;background:var(--wash);color:var(--ink2);font-size:.8rem;text-decoration:none}
+.src::after{content:"";position:absolute;inset:-6px -2px}
+.src i{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none}
+.src.old i{background:var(--amber)}
+a.src:hover{border-color:var(--accent)}
+.how{margin:0;font:var(--t-small);line-height:1.6;color:var(--g1)}
+.how b{color:var(--ink2)}
+.msg{font-size:.9rem}
+a.d{display:inline-flex;align-items:center;min-height:44px}
+/* 2.35.0 (B11, Entwurf Nutzer 22.11.): Satz, Balken und Kacheln statt Tagesuhr; Liste in „Offen“ und „Erledigt“ */
+.h3-sum{display:grid;gap:4px;padding-top:4px}
+.h3-kopf{margin:0;font:750 1.75rem/1.15 var(--f-ui);letter-spacing:-.02em;color:var(--ink)}
+.h3-stand{margin:0;font-size:.95rem;color:var(--mu)}
+.h3-bar{height:10px;border-radius:6px;background:var(--tr);overflow:hidden;margin-top:8px}
+.h3-bar i{display:block;height:100%;background:var(--night);border-radius:6px}
+.h3-ks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}   /* H-8: bleiben auch bei großer Schrift nebeneinander, erst auf sehr schmalen Bildschirmen eine Spalte */
+@media (max-width:299px){.h3-ks{grid-template-columns:minmax(0,1fr)}}
+.h3-k{position:relative;display:flex;flex-direction:column;gap:2px;min-width:0;padding:12px 14px;border:1.5px solid var(--tr2);border-radius:16px;color:var(--ink);text-decoration:none;background:var(--sf)}
+.h3-k small{font-size:.8rem;color:var(--mu);overflow-wrap:break-word}
+.h3-k b{font-size:1rem;font-weight:650;overflow-wrap:break-word}
+.h3-k b.ok{color:var(--ok)}
+.h3-k{padding-right:34px}
+.h3-pf{position:absolute;top:12px;right:10px;width:18px;height:18px;color:var(--mu)}
+.h3-pf svg{width:18px;height:18px;transform:rotate(180deg);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.h3-mb{display:block;height:4px;margin:6px 0 2px;border-radius:2px;background:var(--tr);overflow:hidden}
+.h3-mb i{display:block;height:100%;border-radius:2px;background:var(--night)}
+.h3-mb.ok i{background:var(--ok)}
+.h3-k:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.h3-lh{margin:18px 0 4px;font:600 .8rem var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.h3-lh:first-child{margin-top:4px}
+/* 2.38.0 (PA-10, PA-13, PA-21): Kreis als eigener Knopf, Schlafen als Info, Warnung mit Knopf.
+   Zeitspalte wächst mit der Schrift (bei großer Schrift lief die Uhrzeit über den Kreis). */
+.bl2-time .bl2-li,.bl2-lw{grid-template-columns:minmax(48px,max-content) 26px minmax(min(8.5em,45%),1fr) minmax(0,auto)}
+.bl2-time .bl2-dot{box-sizing:border-box;width:18px;height:18px}
+.bl2-lw{display:grid;align-items:center;border-top:1px solid var(--tr)}
+.bl2-lw>.bl2-li{grid-column:1/-1;grid-row:1;border-top:0}
+@supports (grid-template-columns:subgrid){.bl2-lw>.bl2-li{grid-template-columns:subgrid}}
+.bl2-ck{grid-column:2;grid-row:1;justify-self:start;width:44px;height:44px;margin:0 0 0 -13px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bl2-ck:hover{background:var(--sf2);opacity:.6}
+.bl2-ck:active{background:var(--tr)}
+.bl2-ck:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.h3-info{margin-top:14px}
+.h3-info .bl2-li,.h3-info .bl2-li b{color:var(--mu);font-weight:500}
+#msgRefresh{display:flex;margin-top:8px}
+.bl2-time .bl2-li time{padding-right:8px}

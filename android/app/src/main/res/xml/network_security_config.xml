@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Klartext (http) ist grundsätzlich verboten, alles andere läuft nur per https.
+     Ausnahme: lokales Gerät und Heimnetz-Namen (z. B. ein selbst betriebener KI-Server im eigenen Netz).
+     Hinweis: Android kennt hier keine IP-Bereiche (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 lassen sich nicht ausdrücken);
+     erlaubt sind deshalb nur die unten genannten Namen. Siehe docs/ARCHITECTURE.md. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <domain includeSubdomains="true">local</domain>
+        <domain includeSubdomains="true">lan</domain>
+        <domain includeSubdomains="true">home.arpa</domain>
+        <domain includeSubdomains="true">fritz.box</domain>
+    </domain-config>
+</network-security-config>

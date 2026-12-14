@@ -1,0 +1,9 @@
+{
+ "sp3.zeit.gruppe": "Hora de toma",
+ "sp3.blatt.neu": "Añadir entrada",
+ "sp3.blatt.bearbeiten": "Editar entrada",
+ "sp3.gespeichert": "Guardado",
+ "sp3.paket.nurTraining": "solo en días de entrenamiento",
+ "sp3.pf.abHinweis": "El cambio A/B se ajusta en el ritmo de la rutina.",
+ "intake.sheet.titelAus": "{zeit} · {n, plural, one {# elemento} other {# elementos}}"
+}

@@ -1,0 +1,12 @@
+<div class="wrap">
+  <!-- Protokolle (Auftrag Nutzer 22.11.2026): Heute, Alle (Reihen je Bereich und Phasen), Verlauf. Texte setzt script.js aus pk.* -->
+  <p class="pt-satz" id="ptSatz"></p>
+  <div class="seg full" data-panels data-default="heute" role="group" aria-label="Protokolle" id="ptSeg">
+    <button type="button" data-panel-for="heute" aria-pressed="false">Heute</button>
+    <button type="button" data-panel-for="reihen" aria-pressed="false">Alle</button>
+    <button type="button" data-panel-for="verlauf" aria-pressed="false">Verlauf</button>
+  </div>
+  <div data-panel="heute" class="panel" hidden><div id="ptHeute" class="pt-col"></div></div>
+  <div data-panel="reihen" class="panel" hidden><div id="ptReihen" class="pt-col"></div></div>
+  <div data-panel="verlauf" class="panel" hidden><div id="ptVerlauf" class="pt-col"></div></div>
+</div>

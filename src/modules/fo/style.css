@@ -1,0 +1,45 @@
+/* Fotos (Redesign R3): Hauptaktion „Foto aufnehmen“ oben, Anleitungen in <details>, danach Verlauf, Vergleich, Auswertung */
+.wrap{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding-block:0 8px}
+.wrap>*{min-width:0}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+h2{font-size:1.15rem;font-weight:700;letter-spacing:-.02em}
+.stand{font:500 .78rem var(--f-mono);color:var(--g1)}
+.card{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.card>*{min-width:0}
+.hero-action{gap:8px}
+.hero-action .sub{margin:0}
+.hero-action h2{margin:0}
+.hero-action .field{margin-top:4px}
+.tips{min-width:0}
+.tips>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:var(--accent-t);font:600 .9rem var(--f-ui);list-style:none}
+.tips>summary::-webkit-details-marker{display:none}
+.tips>summary::before{content:"";flex:none;width:7px;height:7px;margin-right:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.tips[open]>summary::before{transform:rotate(45deg)}
+details.card.tips{padding-block:2px}
+details.card.tips[open]{padding-block:2px 14px}
+.hero-action .tips{margin-top:2px}
+.prog{margin-top:-4px}
+.hint{margin:0;font-size:.88rem;line-height:1.5;color:var(--g1)}
+.btn[disabled],.btn[aria-disabled="true"]{pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=url]{min-height:44px}
+select{min-height:44px;max-width:100%;min-width:0}
+.row>select{flex:1 1 200px}
+input.grow{flex:1 1 220px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.cmp figure{margin:0;display:grid;gap:6px;align-content:start}
+.cmp img{display:block;width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line);background:var(--wash)}
+.cmp figcaption{font:500 .72rem var(--f-mono);color:var(--g1)}
+.day{display:grid;gap:10px;border-top:1.5px solid var(--line);padding-top:12px}
+.day:first-child{border-top:0;padding-top:0}
+.dayh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;letter-spacing:-.01em}
+.dayh span{font:500 .78rem var(--f-mono);color:var(--g1)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.thumbs button{flex:none;display:grid;gap:4px;justify-items:center;padding:0;border:0;background:none;color:var(--g1);font:500 .68rem var(--f-mono);letter-spacing:.04em;cursor:pointer}
+.thumbs img{display:block;height:96px;width:auto;border-radius:10px;border:1.5px solid var(--line)}
+.out{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);border:1.5px solid var(--line);border-radius:12px;padding:14px;font-size:.92rem;line-height:1.55;color:var(--ink2)}
+.prog i{display:block;width:0;height:100%;border-radius:999px;background:repeating-linear-gradient(135deg,var(--mint) 0 8px,#1FA97A 8px 16px);transition:width .3s var(--pop)}
+.lb{position:fixed;inset:0;z-index:70;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;background:rgba(6,9,14,.94);padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink);font:500 .78rem var(--f-mono)}
+.lb img{display:block;max-width:100%;max-height:100%;margin:auto;object-fit:contain}
+.lb .imgwrap{min-height:0;display:grid}

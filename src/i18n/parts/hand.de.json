@@ -1,0 +1,13 @@
+{
+ "hand.short": "Meine Daten-Zusammenfassung liegt in meiner Zwischenablage und kommt als nächste Nachricht.",
+ "hand.toast.kopiert": "Daten kopiert. In Claude: lang drücken, „Einfügen“, dann senden. Der Link enthält nur deine Frage.",
+ "hand.toast.fehler": "Kopieren hat nicht geklappt. Die Daten kommen nicht mit. Versuch es noch einmal.",
+ "hand.info.titel": "Daten an Claude übergeben",
+ "hand.info.text": "Die App kopiert deine Frage und eine Zusammenfassung deiner Daten in die Zwischenablage und öffnet Claude nur mit deiner Frage. Die Daten stehen nie im Link. Du fügst sie in Claude selbst ein. Der Text geht in deinen eigenen Claude-Chat bei Anthropic, nicht an den Entwickler dieser App.",
+ "hand.info.enthalten": "Enthalten sind:",
+ "hand.info.koerper.ja": "Körperwerte (Schlaf, Puls, Gewicht, Blutdruck): ja, weil der Körperdaten-Schalter der KI-Einwilligung an ist.",
+ "hand.info.koerper.nein": "Körperwerte (Schlaf, Puls, Gewicht, Blutdruck): nein. Du kannst sie unter Einstellungen, KI freigeben.",
+ "hand.info.regeln": "Für die Antworten gelten die Regeln von Anthropic; die App hat darauf keinen Einfluss. Dieser Hinweis erscheint nur einmal.",
+ "hand.info.weiter": "Weiter",
+ "hand.info.abbrechen": "Abbrechen"
+}

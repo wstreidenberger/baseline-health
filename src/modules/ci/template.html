@@ -1,0 +1,37 @@
+<div class="wrap">
+  <div id="status" class="status hidden" role="status"></div>
+  <!-- Segmente: BL.ui.panels (Hülle bindet sie nach dem Start); Beschriftungen setzt script.js aus den Sprachdateien (wb.*) -->
+  <div class="seg full" data-panels data-default="checkin" role="group" aria-label="Check-in">
+    <button type="button" data-panel-for="checkin" aria-pressed="false" id="segCi">Check-in</button>
+    <button type="button" data-panel-for="verlauf" aria-pressed="false" id="segVl">Verlauf</button>
+  </div>
+
+  <!-- Check-in: Befinden (1 bis 5), Symptome, Notiz, Morgen-Check; speichert befinden/{datum} und pz_morgen/{datum} -->
+  <div data-panel="checkin" class="panel" hidden>
+    <div class="ci-datum" id="ciDatum" role="group"></div>
+    <p class="note" id="ciHint"></p>
+    <section class="card" id="ciWerte" aria-labelledby="ciWerteT"></section>
+    <section class="card" id="ciSym" aria-labelledby="ciSymT"></section>
+    <section class="card" id="ciNotizCard">
+      <div class="field"><label for="ciNotiz" id="ciNotizL">Notiz</label><textarea id="ciNotiz" class="input" rows="3" maxlength="600"></textarea></div>
+    </section>
+    <details class="fold" id="ciMorgen">
+      <summary id="ciMorgenT">Morgen-Check</summary>
+      <div id="ciMorgenB"></div>
+    </details>
+    <div id="ciMsg" class="msg warn" role="alert" hidden></div>
+    <button id="ciSave" class="btn primary wide" type="button">Speichern</button>
+    <button id="ciAnpassen" class="btn ghost wide" type="button">Check-in anpassen</button>
+  </div>
+
+  <!-- Verlauf: Mittelwerte, Verläufe, Symptome, Einträge -->
+  <div data-panel="verlauf" class="panel" hidden>
+    <div class="ci-datum" id="vlRange" role="group"></div>
+    <div id="vlLeer" class="empty act" hidden></div>
+    <section class="card" id="vlMittel" hidden></section>
+    <section class="card" id="vlSpark" hidden></section>
+    <section class="card" id="vlSym" hidden></section>
+    <section class="vl-tage" id="vlTage" hidden></section>
+    <p class="note" id="vlNote"></p>
+  </div>
+</div>

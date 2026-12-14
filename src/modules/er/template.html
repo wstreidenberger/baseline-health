@@ -1,0 +1,228 @@
+<div class="bodyp">
+
+<div class="status-banner loading show" id="statusBanner">
+  <span id="statusText">Lade Datenbank …</span>
+  <button class="ghost" id="statusRetry" hidden>Neu laden</button>
+</div>
+
+<nav class="seg full tabs" role="group" aria-label="Ernährung">
+  <button type="button" class="active on" data-tab="heute" aria-pressed="true">Heute</button>
+  <button type="button" data-tab="verlauf" aria-pressed="false">Verlauf</button>
+  <button type="button" data-tab="tag" aria-pressed="false">Plan</button>
+  <button type="button" data-tab="lebensmittel" aria-pressed="false">Lebensmittel</button>
+</nav>
+
+<section class="panel active" id="panel-heute">
+  <div class="hd-card" id="hdToday" aria-live="polite"></div>
+  <div class="hd-auto" id="hdAuto" hidden></div>
+  <div class="hd-supp" id="hdSupp" data-ext="einnahme" hidden></div>
+  <details class="bl2-fold hd-chartfold" id="hdChartBox" hidden>
+    <summary><span>Kalorien, letzte 7 Tage</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+    <div class="bl2-fold-b"><div class="vl-chart" id="hdChart"></div></div>
+  </details>
+  <details class="bl2-fold hd-check" id="hdCheck">
+    <summary><span>Nährstoff-Check</span><span class="pill" id="hdCheckSum">–</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+    <div class="bl2-fold-b">
+      <h2 class="section-label" id="checkHeading">Nährstoff-Check · inkl. Supplements</h2>
+      <div class="bt" id="vsCheck"></div>
+    </div>
+  </details>
+  <div class="rows" id="hdRows"></div>
+</section>
+
+<section class="panel" id="panel-tag">
+  <div class="rows" id="planExt" hidden></div>
+  <div id="tagProps"></div>
+  <div class="rows pl-sp-row" id="spPlanRow" hidden></div>
+  <div class="hd-kopf pl-kopf"><h2 class="bl2-say" id="tagHeading">Mein typischer Tag</h2><p class="bl2-sub" id="tagSub"></p></div>
+  <div class="chips pl-vorlagen" id="tagChips" role="group" aria-label="Vorlage"></div>
+  <button type="button" class="bl2-btn big" id="tagEditBtn"><span>Standardtag bearbeiten</span></button>
+  <div class="pl-sek"><button type="button" class="ghost" id="tagCopyBtn">+ Kopieren</button><button class="info" type="button" data-info="tagHelp" aria-label="So bearbeitest du den Tag">i</button></div>
+  <div class="editbar"><button class="ghost" id="tagUndoBtn" disabled>↶ Rückgängig</button><button class="primary" id="tagSaveDraftBtn" disabled>Speichern</button><span id="tagDirtyNote" class="clean-note"></span></div>
+  <div id="tagHelp" hidden data-title="Typischen Tag bearbeiten"><p class="summary">Lebensmittel am Griff <b style="font-family:inherit">⠿</b> ziehen, um sie zu verschieben. Menge direkt ändern, 0 oder × entfernt. Änderungen werden erst mit „Speichern“ geschrieben; „Rückgängig“ nimmt sie schrittweise zurück.</p></div>
+  <div id="tagMeals"></div>
+  <div class="bt" id="tagMeters"></div>
+  <section class="sp-plan" id="spPlanBox" aria-live="polite" hidden></section>
+</section>
+
+<section class="panel" id="panel-verlauf">
+  <div class="hd-kopf" id="vlKopf" aria-live="polite"><h2 class="bl2-say" id="vlSay"></h2><p class="bl2-sub" id="vlSub"></p></div>
+  <button type="button" class="bl2-btn big" id="vlAddBtn" hidden><span>Tag erfassen</span></button>
+  <div id="vlWeek"></div>
+  <div id="vlExt" class="vl-ext"></div>
+  <div class="head-row vl-steuer" id="vlSteuer">
+    <div class="seg" role="group" aria-label="Zeitraum" id="vlRange">
+      <button type="button" class="on" data-days="7" aria-pressed="true">7 Tage</button>
+      <button type="button" data-days="14" aria-pressed="false">14 Tage</button>
+      <button type="button" data-days="30" aria-pressed="false">30 Tage</button>
+    </div>
+  </div>
+  <div class="vl-cmps" id="vlCmp"></div>
+  <details class="bl2-fold vl-chartfold" id="vlChartFold">
+    <summary><span>Diagramme und Kennzahlen</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+    <div class="bl2-fold-b">
+      <div class="vl-stats" id="vlStats"></div>
+      <h2 class="section-label">Kalorien pro Tag</h2>
+      <div class="vl-chart" id="vlChartK"></div>
+      <h2 class="section-label" style="margin-top:14px">Protein pro Tag</h2>
+      <div class="vl-chart small" id="vlChartP"></div>
+      <div class="legend" id="vlLegend"></div>
+    </div>
+  </details>
+  <h2 class="section-label" style="margin-top:18px" id="vlListHeading">Erfasste Tage</h2>
+  <div class="lm-list" id="vlList"></div>
+  <div id="vlMore"></div>
+</section>
+
+<section class="panel" id="panel-lebensmittel">
+  <div class="hd-kopf lm-kopf"><h2 class="bl2-say" id="lmSay"></h2><p class="summary" id="lmStats"></p></div>
+  <div class="toolbar">
+    <input type="search" id="lmSearch" placeholder="Suchen, z. B. Skyr, Vitamin C, Magnesium …" aria-label="Lebensmittel suchen">
+    <select id="lmSort" aria-label="Sortierung">
+      <option value="name">A–Z</option>
+      <option value="pd">Protein pro 100 kcal</option>
+      <option value="protein">Protein</option>
+      <option value="kcal">Kalorien</option>
+      <option value="bought">Zuletzt gekauft</option>
+    </select>
+  </div>
+  <button type="button" class="bl2-btn big" id="lmAddBtn"><span>Lebensmittel anlegen</span></button>
+  <div id="lmActs"></div>
+  <div class="chips" id="lmChips"></div>
+  <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:14px;">
+    <label class="toggle"><input type="checkbox" id="lmOnlyBought" checked> Nur gekaufte</label>
+    <label class="toggle"><input type="checkbox" id="lmShowExcl"> Ausgeblendete zeigen</label>
+  </div>
+  <div class="lm-list" id="lmList"></div>
+  <details class="legend-box"><summary>Legende &amp; Datenqualität</summary>
+    Werte pro angegebener Portion (meist 100 g/ml). Kohlenhydrate nach EU-Etikettkonvention ohne Ballaststoffe.
+    <span class="badge ok">Etikett</span> / <span class="badge ok">Hersteller</span> = Produktangabe (fddb-Einträge sind oft nutzergepflegt und unbestätigt).
+    <span class="badge est">Richtwert</span> = Tabellenwert (USDA FoodData Central) für frische bzw. generische Lebensmittel.
+    <span class="badge guess">Annahme</span> = Marke unklar, Werte eines vergleichbaren Produkts.
+    „Vitamine &amp; Mineralien – Richtwert" sind typische Tabellenwerte der Lebensmittelgruppe, keine Etikettangaben. Leeres Feld heißt „nicht deklariert", nicht „enthält nichts". Mit „Nicht für mich" blendest du Produkte aus, die du für andere kaufst; sie bleiben gespeichert und lassen sich jederzeit wieder einblenden.
+  </details>
+</section>
+
+<section class="panel" id="panel-einkaeufe">
+  <button type="button" class="linkbtn" data-tab-go="heute">‹ Heute</button>
+  <p class="summary" id="ekStats"></p>
+  <div class="rows ek-actions" id="ekActions" hidden></div>
+  <div class="toolbar">
+    <select id="ekShopFilter" aria-label="Laden"><option value="">Alle Läden</option></select>
+    <select id="ekDatumFilter" aria-label="Datum"><option value="">Alle Termine</option></select>
+  </div>
+  <div class="lm-list" id="ekList"></div>
+</section>
+<section class="panel" id="panel-vorschlaege">
+  <button type="button" class="linkbtn" data-tab-go="heute">‹ Heute</button>
+  <div class="chips" id="vsChips"></div>
+  <div id="vsList"></div>
+  <details class="vx-bef" id="vsBefundBox"><summary>Analyse deines Einkaufs</summary><div id="vsBefunde"></div></details>
+</section>
+
+
+
+<div class="modal-backdrop" id="lmModalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="lmModalTitle">
+    <h3 id="lmModalTitle">Lebensmittel</h3>
+    <div class="field"><label for="lmName">Name</label><input id="lmName" type="text"></div>
+    <div class="row2">
+      <div class="field"><label for="lmKategorie">Kategorie</label>
+        <select id="lmKategorie">
+          <option value="Gemüse">Gemüse</option><option value="Obst">Obst</option><option value="Protein">Protein</option><option value="Milchprodukt">Milchprodukt</option>
+          <option value="Getreide">Getreide</option><option value="Nüsse/Samen">Nüsse/Samen</option><option value="Fett/Öl">Fett/Öl</option><option value="Getränk">Getränk</option><option value="Süßes/Snack">Süßes/Snack</option><option value="Sonstiges">Sonstiges</option>
+        </select>
+      </div>
+      <div class="field"><label for="lmPortion">Portion</label><input id="lmPortion" type="text" placeholder="100 g"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="lmKcal">kcal</label><input id="lmKcal" type="number" step="1"></div>
+      <div class="field"><label for="lmProtein">Protein g</label><input id="lmProtein" type="number" step="0.1"></div>
+      <div class="field"><label for="lmFett">Fett g</label><input id="lmFett" type="number" step="0.1"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="lmGesFett">ges. Fettsäuren g</label><input id="lmGesFett" type="number" step="0.1"></div>
+      <div class="field"><label for="lmKh">KH g</label><input id="lmKh" type="number" step="0.1"></div>
+      <div class="field"><label for="lmZucker">davon Zucker g</label><input id="lmZucker" type="number" step="0.1"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="lmBallaststoffe">Ballaststoffe g</label><input id="lmBallaststoffe" type="number" step="0.1"></div>
+      <div class="field"><label for="lmSalz">Salz g</label><input id="lmSalz" type="number" step="0.01"></div>
+    </div>
+    <div class="field"><label for="lmQuelle">Quelle</label><input id="lmQuelle" type="text" placeholder="Etikett / Hersteller / Richtwert"></div>
+    <div class="field"><label for="lmMikro">Vitamine &amp; Mineralien – deklariert</label><textarea id="lmMikro" placeholder="Calcium: 1155 mg; Vitamin C: 30 mg" data-i18n-attr="placeholder:Calcium: 1155 mg; Vitamin C: 30 mg"></textarea></div>
+    <div class="field"><label for="lmMikroR">Vitamine &amp; Mineralien – Richtwert</label><textarea id="lmMikroR" placeholder="Typische Tabellenwerte" data-i18n-attr="placeholder:Typische Tabellenwerte"></textarea></div>
+    <div class="field"><label for="lmNotiz">Notiz</label><textarea id="lmNotiz"></textarea></div>
+    <div class="modal-actions">
+      <button class="ghost" id="lmDeleteBtn" style="margin-right:auto; color:var(--danger); border-color:var(--danger);" hidden>Löschen</button>
+      <button class="ghost" id="lmCancelBtn">Abbrechen</button>
+      <button class="primary" id="lmSaveBtn">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="tagModalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tagModalTitle">
+    <h3 id="tagModalTitle">Tag</h3>
+    <div class="field"><label for="tagNameInp">Name</label><input id="tagNameInp" type="text" maxlength="80" placeholder="z. B. Defizit, Erhalt, Aufbau"></div>
+    <div class="row3">
+      <div class="field"><label for="tagZielKcal">Ziel kcal</label><input id="tagZielKcal" type="number" step="10"></div>
+      <div class="field"><label for="tagZielProtein">Ziel Protein g</label><input id="tagZielProtein" type="number" step="1"></div>
+      <div class="field"><label for="tagZielBallaststoffe">Ziel Ballaststoffe g</label><input id="tagZielBallaststoffe" type="number" step="1"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="tagZielGesFett">Max. ges. Fettsäuren g</label><input id="tagZielGesFett" type="number" step="1"></div>
+    </div>
+    <div class="field"><label for="tagHinweisInp">Hinweis</label><textarea id="tagHinweisInp"></textarea></div>
+    <div class="modal-actions">
+      <button class="ghost" id="tagDeleteBtn" style="margin-right:auto; color:var(--danger); border-color:var(--danger);" hidden>Löschen</button>
+      <button class="ghost" id="tagCancelBtn">Abbrechen</button>
+      <button class="primary" id="tagSaveBtn">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="vlModalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="vlModalTitle">
+    <h3 id="vlModalTitle">Tag erfassen</h3>
+    <div class="row2">
+      <div class="field"><label for="vlDatum">Datum</label><input id="vlDatum" type="date"></div>
+      <div class="field"><label for="vlRef">Referenztag</label><select id="vlRef"></select></div>
+    </div>
+    <div class="status-banner" id="vlOverwrite" role="status"></div>
+    <div class="field"><label>Mahlzeiten (gegessen = Haken)</label><div id="vlMeals"></div></div>
+    <div class="note" id="vlExtras" hidden></div>
+    <div class="field"><label for="vlNotiz">Notiz</label><textarea id="vlNotiz"></textarea></div>
+    <p class="summary vl-sum" id="vlSum" aria-live="polite"></p>
+    <div class="modal-actions">
+      <button class="ghost" id="vlDeleteBtn" style="margin-right:auto; color:var(--danger); border-color:var(--danger);" hidden>Löschen</button>
+      <button class="ghost" id="vlCancelBtn">Abbrechen</button>
+      <button class="primary" id="vlSaveBtn">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="tplModalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tplModalTitle">
+    <h3 id="tplModalTitle">Als Vorlage speichern</h3>
+    <div class="field"><label for="tplNameInp">Name</label><input id="tplNameInp" type="text" maxlength="80"></div>
+    <div class="note" id="tplNameHint" hidden></div>
+    <div class="row3">
+      <div class="field"><label for="tplZielKcal">Ziel kcal</label><input id="tplZielKcal" type="number" step="10"></div>
+      <div class="field"><label for="tplZielProtein">Ziel Protein g</label><input id="tplZielProtein" type="number" step="1"></div>
+      <div class="field"><label for="tplZielBallaststoffe">Ziel Ballaststoffe g</label><input id="tplZielBallaststoffe" type="number" step="1"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="tplZielGesFett">Max. ges. Fettsäuren g</label><input id="tplZielGesFett" type="number" step="1"></div>
+    </div>
+    <div class="field" id="tplExtraRow" hidden><label for="tplExtraSlot">Extras kommen in</label><select id="tplExtraSlot"></select></div>
+    <p class="summary vl-sum" id="tplInfo" aria-live="polite"></p>
+    <div class="modal-actions">
+      <button class="ghost" id="tplCancelBtn">Abbrechen</button>
+      <button class="primary" id="tplSaveBtn">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<div id="nutTip" role="tooltip"></div>
+<div class="toast" id="toast" role="status"></div></div>

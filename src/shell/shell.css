@@ -1,0 +1,146 @@
+/* shell.css – Hülle: App-Bar mit Marker-Titel, Seitenspalte, Dock (5 Plätze), Mini-Leiste, Toasts (PLAN-REDESIGN 5.0).
+   Jedes Modul läuft isoliert in einem Shadow-Root (host-XX); hier steht nur, was außerhalb liegt. */
+.app{max-width:var(--page-w,720px);margin:0 auto;display:flex;flex-direction:column;gap:16px;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) max(var(--gut),env(safe-area-inset-right,0px)) calc(var(--dockh,76px) + var(--minih,0px) + 34px) max(var(--gut),env(safe-area-inset-left,0px))}
+.app[data-wide]{--page-w:1040px}
+.app[data-narrow]{--page-w:560px}
+.host{min-width:0}
+.page{min-width:0;display:block}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* App-Bar (D2): links Datum oder Bereichsname in normaler Schrift (kein Marker, keine Großbuchstaben, kein Mono), rechts Suche und Avatar; die Kontextzeile steht unter der Kopfzeile (nie abgeschnitten); bis zu eine Bereichs-Aktion; nicht sticky */
+.appbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;min-height:52px}
+/* 2.37.0 (M-2): Zurück-Knopf links vor dem Titel, nur auf Unterseiten (60-nav.js renderHead) */
+.ab-back{flex:none;margin-left:-8px}
+.ab-back[hidden],.ab-suche[hidden]{display:none}
+/* Titel: Umbruch nur an Wortgrenzen (NP-1); passt ein Wort nicht, verkleinert sich die Schrift (60-nav.js fitTitle) statt mitten im Wort zu brechen. */
+.appbar h1{margin:0;flex:1 1 0;min-width:4.5rem;font:var(--t-h1);letter-spacing:var(--ls-h1);text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:manual}
+.appbar h1.is-date{font:500 15px/1.3 var(--f-ui);letter-spacing:0;color:var(--mu)}
+.appbar h1.fit-clip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark{display:inline}   /* früher Marker-Sweep; seit D2 nur noch ein Rahmen für den Titeltext (Tests und Fit-Logik lesen ihn) */
+.ab-r{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0}   /* Mindestbreite setzt fitTitle() auf die Breite der Knöpfe */
+.ctx{order:3;flex:1 0 100%;min-width:0;font:500 13px/1.3 var(--f-ui);color:var(--mu);margin:-6px 0 2px;overflow-wrap:anywhere}
+.ctx:empty{display:none}
+.ab-actions{display:flex;gap:6px}
+.ab-btn{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0;border:0;border-radius:22px;background:none;color:var(--ink);font:700 .88rem var(--f-ui);cursor:pointer}
+.ab-btn.txt{padding:0 14px;background:var(--sf);font:600 .88rem var(--f-ui)}
+.ab-btn svg,.ab-back svg,.ab-profil svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ab-btn:hover,.ab-profil:hover{background:var(--sf2)}
+.ab-btn{position:relative}
+.ab-btn .bdg{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--ok);border:2px solid var(--gr);box-sizing:content-box}
+.appbar[data-firstrun] .ab-profil,.appbar[data-firstrun] .ab-actions,.appbar[data-firstrun] .ab-suche{display:none}
+.ab-profil{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--sf);color:var(--ink);font:700 15px var(--f-ui);cursor:pointer;box-shadow:inset 0 0 0 1px var(--tr)}
+.ab-profil[aria-current="page"]{background:var(--ink);color:var(--gr)}
+.ab-profil{position:relative}
+.ab-ini{position:absolute;right:-3px;bottom:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--ink);color:var(--gr);font:700 10px/18px var(--f-ui);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--gr)}
+.ab-profil[aria-current="page"] .ab-ini{background:var(--gr);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+@media (max-width:320px){.appbar h1{font-size:1.2rem}.appbar h1.is-date{font-size:14px}}
+
+/* Einrichtungs-Banner (core/94-onboarding.js): ca. 44 px, im Fluss zwischen App-Bar und Seite, kein Schatten; "Weiter" links davon der Stand, "×" blendet für die Sitzung aus */
+.onb-banner{display:flex;align-items:stretch;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--g1);font:500 .82rem/1.2 var(--f-ui);animation:fade .25s ease both}
+.onb-banner[hidden]{display:none}
+.onb-go{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 6px 0 14px;border:0;border-radius:10px 0 0 10px;background:none;color:var(--g1);font:inherit;text-align:left;cursor:pointer}
+.onb-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.onb-w{flex:none;color:var(--accent-t);font-weight:700}
+.onb-x{flex:none;display:grid;place-items:center;width:44px;min-height:44px;padding:0;border:0;border-radius:0 10px 10px 0;background:none;color:var(--g1);font:400 1.3rem/1 var(--f-ui);cursor:pointer}
+.onb-go:hover .onb-w,.onb-x:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.onb-banner{animation:none}}
+
+/* Dock (D2): schwebende Leiste mit bis zu fünf Plätzen. V4 (22.11.): Jeder Platz zeigt Symbol und Namen darunter; der aktive ist hell hinterlegt. --dockh = Abstand vom unteren Rand bis zur Oberkante (60-nav.js) */
+.dock{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;justify-content:center;padding:0 max(8px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px));pointer-events:none}
+.dock[data-off]{display:none}                           /* D3 T: in der Einheit (Training) aus; 60-nav.js applyDock */
+.dock[data-firstrun]{display:none}                     /* Erststart: Import-Screen allein, bis "firstrun:done" */
+html.kbd .dock,html.kbd .minibar{display:none}          /* 2.35.0 (B7): Bildschirmtastatur offen (60-nav.js kbdCheck) */
+.dock-in{pointer-events:auto;display:inline-flex;align-items:center;gap:2px;max-width:100%;height:60px;padding:0 6px;border-radius:30px;background:var(--ink);box-shadow:var(--sh)}
+.dk{position:relative;flex:0 1 auto;width:64px;min-width:0;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;height:50px;padding:0 4px;border:0;border-radius:22px;background:none;color:var(--gr);opacity:.78;
+  font:600 10.5px/1.25 var(--f-ui);cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.dk svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dk span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* V4: Name immer sichtbar */
+.dk[aria-selected="true"]{background:var(--gr);color:var(--ink);opacity:1}
+.dk[aria-selected="true"] span{font-weight:700}
+.dk:hover{opacity:1}
+.dk:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.dk .bdg{position:absolute;top:4px;right:calc(50% - 18px);width:9px;height:9px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);box-sizing:content-box}
+.dk[aria-selected="true"] .bdg{border-color:var(--gr)}
+@media (max-width:340px){.dock{padding:0 8px}.dock-in{gap:0;padding:0 4px}.dk{width:57px;padding:0 1px;font-size:10px;letter-spacing:-.01em}}
+@media (max-width:300px){.dk{font-size:9.5px;letter-spacing:-.02em}.dk svg{width:20px;height:20px}}
+
+/* Mini-Leiste über dem Dock: offene Trainingseinheit, solange ein anderer Bereich aktiv ist */
+.minibar{position:fixed;left:0;right:0;bottom:calc(var(--dockh,76px) + 8px);z-index:35;display:flex;align-items:center;gap:10px;width:calc(100% - 24px);max-width:600px;min-height:48px;margin:0 auto;padding:0 18px;
+  background:var(--ink);border:0;border-radius:24px;box-shadow:var(--sh);color:var(--gr);font:600 14px/1.3 var(--f-ui);text-align:left;cursor:pointer;animation:up .25s var(--pop) both}
+.minibar .mdot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--sun)}
+.minibar .mdot.rt{width:26px;height:26px;border-radius:0;background:none}
+.minibar .bl2-rt{position:relative;display:block;width:26px;height:26px}
+.minibar .bl2-rt-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.minibar .bl2-rt-trk,.minibar .bl2-rt-arc{fill:none;stroke-width:6;stroke-linecap:round}
+.minibar .bl2-rt-trk{stroke:var(--gr);opacity:.3}
+.minibar .bl2-rt-arc{stroke:var(--sun)}
+.minibar .bl2-rt-t{display:none}
+.minibar .mt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.minibar .mt span{opacity:.75}
+.minibar .mgo{flex:none;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.dock[data-firstrun]~.minibar{display:none}
+
+/* Hinweise (Toast), Light DOM, über allen Sheets */
+.toasts{position:fixed;left:0;right:0;bottom:calc(var(--dockh,76px) + var(--minih,0px) + 12px);z-index:70;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 16px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:12px;max-width:560px;padding:10px 14px;border:1.5px solid var(--line2);border-radius:12px;background:var(--surface2);box-shadow:var(--sh);color:var(--ink);font:600 .9rem/1.35 var(--f-ui);pointer-events:auto;animation:up .25s var(--pop) both}
+.toast.bad{border-color:var(--coral)} .toast.ok{border-color:var(--mint)}
+.toast button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--accent-t);font:700 .9rem var(--f-ui);cursor:pointer}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{transform:translateY(30%);opacity:.6}to{transform:none;opacity:1}}
+
+/* ---------- Light-DOM-Sheets der Kernmodule ----------
+   Einwilligung (.blg-*, core/33-guardrails.js) und Premium (.blp-*, core/80-premium.js) bringen eigenes CSS mit Rückfall-Farben mit,
+   das nach diesem Block in den Kopf kommt. Die doppelte Klasse hebt die Spezifität, damit Form und Farben dem Dock-Sheet gleichen. */
+.blg-bg.blg-bg,.blp-bg.blp-bg{background:rgba(6,9,14,.66);animation:fade .2s ease both}
+.blg-bg .blg-sheet,.blp-bg .blp-sheet{border:1.5px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;background:var(--surface);box-shadow:0 -10px 30px rgba(0,0,0,.45);
+  padding:12px 20px calc(20px + env(safe-area-inset-bottom,0px));animation:up .3s var(--pop) both;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.blg-bg .blg-sheet::before,.blp-bg .blp-sheet::before{content:"";display:block;flex:none;width:40px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 2px}
+.blg-bg .blg-sheet>*,.blp-bg .blp-sheet>*{margin-block:0}
+.blg-bg .blg-sheet a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-t);text-decoration:underline;text-underline-offset:2px}
+.blg-bg .blg-sheet h2,.blp-bg .blp-sheet h3{font-size:1.4rem;line-height:1.2;letter-spacing:-.025em}
+.blg-bg .blg-eyebrow,.blp-bg .blp-eyebrow{font:500 .72rem/1.2 var(--f-mono);letter-spacing:.08em}
+.blg-bg .blg-box{border-radius:14px;background:var(--wash);border:1.5px solid var(--line2);padding:12px 14px}
+.blg-bg .blg-box strong{font-weight:700;letter-spacing:-.01em}
+.blg-bg .blg-row,.blp-bg .blp-row{margin-top:4px;gap:10px;justify-content:flex-end}
+/* Lange Einwilligung: Knöpfe bleiben beim Scrollen am unteren Rand sichtbar */
+.blg-bg .blg-row{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom,0px));z-index:1;margin:0 -20px calc(-20px - env(safe-area-inset-bottom,0px));padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1.5px solid var(--line)}
+.blg-bg .blg-btn,.blp-bg .blp-btn{min-height:44px;padding:10px 18px;border-radius:12px;font:700 1rem/1.2 var(--f-ui);letter-spacing:-.01em;transition:transform .15s var(--pop)}
+.blg-bg .blg-btn:active,.blp-bg .blp-btn:active{transform:scale(.98)}
+.blg-bg .blg-btn.ghost,.blp-bg .blp-btn{background:var(--surface);color:var(--ink);border-color:var(--line2)}
+.blp-bg .blp-btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.blg-bg .blg-btn:focus-visible,.blp-bg .blp-btn:focus-visible{outline:3px solid var(--accent-t);outline-offset:2px}
+.blp-bg .blp-stamp{align-self:flex-start;border-width:3px;border-radius:6px;font-weight:500;font-size:.8rem;transform:rotate(-4deg);margin-block:4px}
+@media (max-width:420px){.blg-bg .blg-row .blg-btn,.blp-bg .blp-row .blp-btn{flex:1 1 100%}}
+/* Kontrollkästchen wie in components.css: 22 px sichtbar, 44 px Tippfläche */
+.blg-bg .blg-chk{align-items:center;min-height:44px;gap:12px;cursor:pointer}
+.blg-bg .blg-chk input{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:44px;height:44px;margin:-11px;border:0;background:none;cursor:pointer}
+.blg-bg .blg-chk input::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;translate:-50% -50%;border:1.5px solid var(--line2);border-radius:7px;background:var(--wash);transition:background .15s,border-color .15s}
+.blg-bg .blg-chk input:checked::before{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%2308111F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--accent)}
+.blg-bg .blg-chk input:focus-visible{outline:none}
+.blg-bg .blg-chk input:focus-visible::before{outline:2px solid var(--accent-t);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.blg-bg.blg-bg,.blp-bg.blp-bg,.blg-bg .blg-sheet,.blp-bg .blp-sheet{animation:none}}
+
+/* Beta-Marke (core/22-beta.js, docs/PLAN-BETA-MARKE.md): Kreis mit β, das Zeichen kommt aus dem Stil, das Element ist leer. Farbe = Schriftfarbe der Umgebung (currentColor), damit sie auf jedem Grund (auch im aktiven Segment) so lesbar ist wie der Text daneben; 
+   Fest (span, nicht bedienbar) und Knopf (.is-btn): die Trefferfläche des Knopfs ist 44 px über ::after (inset -15px: 18 px plus 2 x 13,5 px), ohne das Layout zu verschieben. Gleicher Block in components.css (Module) und shell.css (App-Bar). */
+.bl2-beta{position:relative;display:inline-grid;place-items:center;flex:none;box-sizing:border-box;width:18px;height:18px;margin:0 0 0 6px;padding:0;vertical-align:-3px;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;font:700 11px/1 var(--f-ui);font-style:normal;text-transform:none;letter-spacing:0;text-decoration:none}
+.bl2-beta::before{content:"\03B2"}
+.bl2-beta.is-btn{appearance:none;-webkit-appearance:none;cursor:pointer}
+.bl2-beta.is-btn::after{content:"";position:absolute;inset:-15px}
+/* BM-4: feste Form in einer Zeile (.row b) dehnt die Zeilenhöhe nicht: die senkrechten Ränder ziehen die 18 px aus dem Zeilenkasten, die Lage bleibt */
+.row b .bl2-beta{margin-top:-6px;margin-bottom:-6px}
+.bl2-beta-row{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 4px;color:var(--mu);font:500 .85rem/1.3 var(--f-ui)}
+.bl2-beta-row .bl2-beta{margin:0;color:inherit}
+.beta-text{margin:0;color:var(--ink2)}
+#brand-beta{align-self:center;margin:0;vertical-align:baseline;color:var(--mu)}
+
+/* 2.35.0 (B5, Meldung Nutzer 22.11.): Fläche unter der Statusleiste des Geräts; ohne sie liefen Inhalt und Knöpfe beim Scrollen unter Uhr und Akku-Anzeige */
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:45;pointer-events:none}
+/* 2.35.0 (B10, Meldung Nutzer 22.11.): Fläche vom unteren Rand bis über das schwebende Dock; Inhalt scrollt nicht mehr sichtbar unter und neben dem Dock durch */
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:var(--dockh,0px);background:linear-gradient(to bottom,transparent,var(--paper) 18px);z-index:34;pointer-events:none}
+html.kbd body::after{display:none}
+
+/* 2.38.0 (Nutzer 23.11.): laufende Einheit kompakt: App-Bar einzeilig und klein, ohne Kontextzeile */
+html[data-tllive] .appbar{min-height:44px}
+html[data-tllive] .appbar h1{font-size:1.15rem}
+html[data-tllive] .ctx{display:none}

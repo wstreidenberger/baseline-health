@@ -1,0 +1,344 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 5 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/Contents 10 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+5 0 obj
+<<
+/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+6 0 obj
+<<
+/Contents 11 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+7 0 obj
+<<
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
+>>
+endobj
+8 0 obj
+<<
+/Author (Labor Beispiel Nord \(fiktiv\)) /CreationDate (D:20000101000000+00'00') /Creator (Baseline Testfixture) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (Synthetischer Beispielbefund f\374r Tests) /Title (Befundbericht \(fiktiv, Testdaten\)) /Trapped /False
+>>
+endobj
+9 0 obj
+<<
+/Count 2 /Kids [ 4 0 R 6 0 R ] /Type /Pages
+>>
+endobj
+10 0 obj
+<<
+/Length 3102
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.117647 .227451 .372549 rg
+BT /F2 16 Tf 19.2 TL ET
+BT 1 0 0 1 50 781.8898 Tm (Labor Beispiel Nord) Tj T* ET
+0 0 0 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 50 767.8898 Tm (Institut f\374r Labormedizin \(fiktiv\) \267 Musterweg 1 \267 00000 Beispielstadt) Tj T* ET
+.117647 .227451 .372549 RG
+1.2 w
+n 50 759.8898 m 545.2756 759.8898 l S
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 50 735.8898 Tm (Befundbericht Nr. B-2026-10-0042) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 50 717.8898 Tm (Patient: Testperson, geb. 01.01.1980 \(fiktiv\)) Tj T* ET
+BT 1 0 0 1 50 703.8898 Tm (Probenentnahme: 14.10.2026, 07:45 Uhr \(n\374chtern\)) Tj T* ET
+BT 1 0 0 1 330 717.8898 Tm (Befunddatum: 15.10.2026) Tj T* ET
+BT 1 0 0 1 330 703.8898 Tm (Einsender: Praxis Beispiel \(fiktiv\)) Tj T* ET
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 50 666.8898 Tm (Hormone und Schilddr\374se) Tj T* ET
+.909804 .933333 .960784 rg
+n 50 639.8898 495.2756 18 re f*
+0 0 0 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 56 644.8898 Tm (Parameter) Tj T* ET
+BT 1 0 0 1 250 644.8898 Tm (Ergebnis) Tj T* ET
+BT 1 0 0 1 320 644.8898 Tm (Einheit) Tj T* ET
+BT 1 0 0 1 400 644.8898 Tm (Referenzbereich) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 56 622.8898 Tm (Testosteron gesamt) Tj T* ET
+BT 1 0 0 1 286.1 622.8898 Tm (5,2) Tj T* ET
+BT 1 0 0 1 320 622.8898 Tm (ng/ml) Tj T* ET
+BT 1 0 0 1 400 622.8898 Tm (2,49 - 8,36) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 616.8898 m 545.2756 616.8898 l S
+BT 1 0 0 1 56 601.8898 Tm (Estradiol \(E2\)) Tj T* ET
+BT 1 0 0 1 288.88 601.8898 Tm (28) Tj T* ET
+BT 1 0 0 1 320 601.8898 Tm (pg/ml) Tj T* ET
+BT 1 0 0 1 400 601.8898 Tm (11 - 44) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 595.8898 m 545.2756 595.8898 l S
+BT 1 0 0 1 56 580.8898 Tm (SHBG) Tj T* ET
+BT 1 0 0 1 288.88 580.8898 Tm (34) Tj T* ET
+BT 1 0 0 1 320 580.8898 Tm (nmol/l) Tj T* ET
+BT 1 0 0 1 400 580.8898 Tm (18 - 54) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 574.8898 m 545.2756 574.8898 l S
+BT 1 0 0 1 56 559.8898 Tm (TSH) Tj T* ET
+BT 1 0 0 1 286.1 559.8898 Tm (1,8) Tj T* ET
+BT 1 0 0 1 320 559.8898 Tm (mIU/l) Tj T* ET
+BT 1 0 0 1 400 559.8898 Tm (0,27 - 4,2) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 553.8898 m 545.2756 553.8898 l S
+BT 1 0 0 1 56 538.8898 Tm (fT4 \(freies Thyroxin\)) Tj T* ET
+BT 1 0 0 1 280.54 538.8898 Tm (12,5) Tj T* ET
+BT 1 0 0 1 320 538.8898 Tm (ng/l) Tj T* ET
+BT 1 0 0 1 400 538.8898 Tm (9,3 - 17,0) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 532.8898 m 545.2756 532.8898 l S
+BT 1 0 0 1 56 517.8898 Tm (25-OH-Vitamin D) Tj T* ET
+BT 1 0 0 1 288.88 517.8898 Tm (38) Tj T* ET
+BT 1 0 0 1 320 517.8898 Tm (ng/ml) Tj T* ET
+BT 1 0 0 1 400 517.8898 Tm (30 - 100) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 511.8898 m 545.2756 511.8898 l S
+BT 1 0 0 1 56 496.8898 Tm (CRP hs) Tj T* ET
+BT 1 0 0 1 277.48 496.8898 Tm (< 0,3) Tj T* ET
+BT 1 0 0 1 320 496.8898 Tm (mg/l) Tj T* ET
+BT 1 0 0 1 400 496.8898 Tm (< 5,0) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 490.8898 m 545.2756 490.8898 l S
+BT /F1 8 Tf 9.6 TL ET
+.333333 .333333 .333333 rg
+BT 1 0 0 1 50 40 Tm (Fiktiver Befund zu Testzwecken. Alle Namen, Werte und Adressen sind erfunden.) Tj T* ET
+BT 1 0 0 1 498.5796 40 Tm (Seite 1 von 2) Tj T* ET
+0 0 0 rg
+ 
+endstream
+endobj
+11 0 obj
+<<
+/Length 5868
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.117647 .227451 .372549 rg
+BT /F2 16 Tf 19.2 TL ET
+BT 1 0 0 1 50 781.8898 Tm (Labor Beispiel Nord) Tj T* ET
+0 0 0 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 50 767.8898 Tm (Institut f\374r Labormedizin \(fiktiv\) \267 Musterweg 1 \267 00000 Beispielstadt) Tj T* ET
+.117647 .227451 .372549 RG
+1.2 w
+n 50 759.8898 m 545.2756 759.8898 l S
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 50 735.8898 Tm (Befundbericht Nr. B-2026-10-0042) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 50 717.8898 Tm (Patient: Testperson, geb. 01.01.1980 \(fiktiv\)) Tj T* ET
+BT 1 0 0 1 50 703.8898 Tm (Probenentnahme: 14.10.2026, 07:45 Uhr \(n\374chtern\)) Tj T* ET
+BT 1 0 0 1 330 717.8898 Tm (Befunddatum: 15.10.2026) Tj T* ET
+BT 1 0 0 1 330 703.8898 Tm (Einsender: Praxis Beispiel \(fiktiv\)) Tj T* ET
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 50 666.8898 Tm (Stoffwechsel, Blutbild, Leber und Niere) Tj T* ET
+.909804 .933333 .960784 rg
+n 50 639.8898 495.2756 18 re f*
+0 0 0 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 56 644.8898 Tm (Parameter) Tj T* ET
+BT 1 0 0 1 250 644.8898 Tm (Ergebnis) Tj T* ET
+BT 1 0 0 1 320 644.8898 Tm (Einheit) Tj T* ET
+BT 1 0 0 1 400 644.8898 Tm (Referenzbereich) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 56 622.8898 Tm (Glucose n\374chtern) Tj T* ET
+BT 1 0 0 1 286.1 622.8898 Tm (5,1) Tj T* ET
+BT 1 0 0 1 320 622.8898 Tm (mmol/l) Tj T* ET
+BT 1 0 0 1 400 622.8898 Tm (3,9 - 5,6) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 616.8898 m 545.2756 616.8898 l S
+BT 1 0 0 1 56 601.8898 Tm (HbA1c) Tj T* ET
+BT 1 0 0 1 286.1 601.8898 Tm (5,3) Tj T* ET
+BT 1 0 0 1 320 601.8898 Tm (%) Tj T* ET
+BT 1 0 0 1 400 601.8898 Tm (4,0 - 5,6) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 595.8898 m 545.2756 595.8898 l S
+BT 1 0 0 1 56 580.8898 Tm (Cholesterin gesamt) Tj T* ET
+BT 1 0 0 1 286.1 580.8898 Tm (4,9) Tj T* ET
+BT 1 0 0 1 320 580.8898 Tm (mmol/l) Tj T* ET
+BT 1 0 0 1 400 580.8898 Tm (< 5,2) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 574.8898 m 545.2756 574.8898 l S
+BT 1 0 0 1 56 559.8898 Tm (HDL-Cholesterin) Tj T* ET
+BT 1 0 0 1 286.1 559.8898 Tm (1,4) Tj T* ET
+BT 1 0 0 1 320 559.8898 Tm (mmol/l) Tj T* ET
+BT 1 0 0 1 400 559.8898 Tm (> 1,0) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 553.8898 m 545.2756 553.8898 l S
+BT 1 0 0 1 56 538.8898 Tm (LDL-Cholesterin) Tj T* ET
+BT 1 0 0 1 286.1 538.8898 Tm (2,9) Tj T* ET
+BT 1 0 0 1 320 538.8898 Tm (mmol/l) Tj T* ET
+BT 1 0 0 1 400 538.8898 Tm (< 3,0) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 532.8898 m 545.2756 532.8898 l S
+BT 1 0 0 1 56 517.8898 Tm (Triglyceride) Tj T* ET
+BT 1 0 0 1 286.1 517.8898 Tm (1,1) Tj T* ET
+BT 1 0 0 1 320 517.8898 Tm (mmol/l) Tj T* ET
+BT 1 0 0 1 400 517.8898 Tm (< 1,7) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 511.8898 m 545.2756 511.8898 l S
+BT 1 0 0 1 56 496.8898 Tm (Lp\(a\)) Tj T* ET
+BT 1 0 0 1 288.88 496.8898 Tm (12) Tj T* ET
+BT 1 0 0 1 320 496.8898 Tm (mg/dl) Tj T* ET
+BT 1 0 0 1 400 496.8898 Tm (< 30) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 490.8898 m 545.2756 490.8898 l S
+BT 1 0 0 1 56 475.8898 Tm (H\344matokrit) Tj T* ET
+BT 1 0 0 1 280.54 475.8898 Tm (46,2) Tj T* ET
+BT 1 0 0 1 320 475.8898 Tm (%) Tj T* ET
+BT 1 0 0 1 400 475.8898 Tm (40 - 52) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 469.8898 m 545.2756 469.8898 l S
+BT 1 0 0 1 56 454.8898 Tm (H\344moglobin) Tj T* ET
+BT 1 0 0 1 280.54 454.8898 Tm (15,2) Tj T* ET
+BT 1 0 0 1 320 454.8898 Tm (g/dl) Tj T* ET
+BT 1 0 0 1 400 454.8898 Tm (13,5 - 17,5) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 448.8898 m 545.2756 448.8898 l S
+BT 1 0 0 1 56 433.8898 Tm (Erythrozyten) Tj T* ET
+BT 1 0 0 1 286.1 433.8898 Tm (5,1) Tj T* ET
+BT 1 0 0 1 320 433.8898 Tm (/pl) Tj T* ET
+BT 1 0 0 1 400 433.8898 Tm (4,3 - 5,7) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 427.8898 m 545.2756 427.8898 l S
+BT 1 0 0 1 56 412.8898 Tm (Leukozyten) Tj T* ET
+BT 1 0 0 1 286.1 412.8898 Tm (6,4) Tj T* ET
+BT 1 0 0 1 320 412.8898 Tm (/nl) Tj T* ET
+BT 1 0 0 1 400 412.8898 Tm (3,9 - 10,5) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 406.8898 m 545.2756 406.8898 l S
+BT 1 0 0 1 56 391.8898 Tm (GPT \(ALT\)) Tj T* ET
+BT 1 0 0 1 288.88 391.8898 Tm (28) Tj T* ET
+BT 1 0 0 1 320 391.8898 Tm (U/l) Tj T* ET
+BT 1 0 0 1 400 391.8898 Tm (< 50) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 385.8898 m 545.2756 385.8898 l S
+BT 1 0 0 1 56 370.8898 Tm (GOT \(AST\)) Tj T* ET
+BT 1 0 0 1 288.88 370.8898 Tm (24) Tj T* ET
+BT 1 0 0 1 320 370.8898 Tm (U/l) Tj T* ET
+BT 1 0 0 1 400 370.8898 Tm (< 50) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 364.8898 m 545.2756 364.8898 l S
+BT 1 0 0 1 56 349.8898 Tm (Gamma-GT) Tj T* ET
+BT 1 0 0 1 288.88 349.8898 Tm (19) Tj T* ET
+BT 1 0 0 1 320 349.8898 Tm (U/l) Tj T* ET
+BT 1 0 0 1 400 349.8898 Tm (< 60) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 343.8898 m 545.2756 343.8898 l S
+BT 1 0 0 1 56 328.8898 Tm (Harnstoff) Tj T* ET
+BT 1 0 0 1 286.1 328.8898 Tm (5,0) Tj T* ET
+BT 1 0 0 1 320 328.8898 Tm (mmol/l) Tj T* ET
+BT 1 0 0 1 400 328.8898 Tm (2,8 - 8,1) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 322.8898 m 545.2756 322.8898 l S
+BT 1 0 0 1 56 307.8898 Tm (Kreatinin) Tj T* ET
+BT 1 0 0 1 280.54 307.8898 Tm (0,95) Tj T* ET
+BT 1 0 0 1 320 307.8898 Tm (mg/dl) Tj T* ET
+BT 1 0 0 1 400 307.8898 Tm (0,70 - 1,20) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 301.8898 m 545.2756 301.8898 l S
+BT 1 0 0 1 56 286.8898 Tm (Cystatin C) Tj T* ET
+BT 1 0 0 1 280.54 286.8898 Tm (0,82) Tj T* ET
+BT 1 0 0 1 320 286.8898 Tm (mg/l) Tj T* ET
+BT 1 0 0 1 400 286.8898 Tm (0,60 - 1,00) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 280.8898 m 545.2756 280.8898 l S
+BT 1 0 0 1 56 265.8898 Tm (Albumin) Tj T* ET
+BT 1 0 0 1 288.88 265.8898 Tm (45) Tj T* ET
+BT 1 0 0 1 320 265.8898 Tm (g/l) Tj T* ET
+BT 1 0 0 1 400 265.8898 Tm (35 - 52) Tj T* ET
+.8 .8 .8 RG
+.4 w
+n 50 259.8898 m 545.2756 259.8898 l S
+BT /F3 9 Tf 10.8 TL ET
+BT 1 0 0 1 50 234.8898 Tm (Alle Ergebnisse liegen im Referenzbereich der Methode. Bewertung durch die einsendende Praxis.) Tj T* ET
+BT /F1 8 Tf 9.6 TL ET
+.333333 .333333 .333333 rg
+BT 1 0 0 1 50 40 Tm (Fiktiver Befund zu Testzwecken. Alle Namen, Werte und Adressen sind erfunden.) Tj T* ET
+BT 1 0 0 1 498.5796 40 Tm (Seite 2 von 2) Tj T* ET
+0 0 0 rg
+ 
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000331 00000 n 
+0000000535 00000 n 
+0000000650 00000 n 
+0000000854 00000 n 
+0000000922 00000 n 
+0000001272 00000 n 
+0000001337 00000 n 
+0000004491 00000 n 
+trailer
+<<
+/ID 
+[<58c685bcd474457330b8c80fd9e274f9><58c685bcd474457330b8c80fd9e274f9>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 8 0 R
+/Root 7 0 R
+/Size 12
+>>
+startxref
+10411
+%%EOF

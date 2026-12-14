@@ -1,0 +1,83 @@
+<main>
+  <section class="dhead conn" aria-labelledby="h-conn">
+    <h2 class="bl2-say" id="h-conn">Gesundheitsdaten</h2>
+    <p class="bl2-sm" id="connText">Prüfe Verbindung …</p>
+    <div class="chips" id="connChips"></div>
+    <div class="actions">
+      <button class="bl2-btn main" id="btnConnect" type="button" hidden>Verbinden</button>
+      <button class="bl2-btn main" id="btnFetch" type="button">Jetzt abrufen</button>
+      <button class="bl2-btn side more" id="btnMore" type="button" aria-label="Weitere Aktionen">Mehr</button>
+    </div>
+    <div class="num status" id="last">Letzter Abruf: –</div>
+    <div id="msg" class="msg" hidden></div>
+    <p class="note" id="mockNote" hidden>Testdaten aktiv: Die Werte kommen aus einer Test-Vorlage, nicht vom Gerät.</p>
+  </section>
+
+  <details class="bl2-fold" id="fBp" open>
+    <summary><span id="h-bp">Blutdruck</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+    <div class="bl2-fold-b">
+      <div class="sech"><span class="bl2-lbl" id="bpSub"></span><button class="btn ghost sm" id="btnBp" type="button">Eintragen</button></div>
+      <div id="bp"><p class="bl2-empty">Noch keine Blutdruckmessungen.</p></div>
+    </div>
+  </details>
+
+  <details class="bl2-fold dsec" id="sleepBox">
+    <summary id="h-sleep"><span>Schlaf der letzten Nächte</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+    <div class="bl2-fold-b">
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:var(--deep)"></i>Tief</span>
+      <span><i style="background:var(--rem)"></i>REM</span>
+      <span><i style="background:var(--light)"></i>Leicht</span>
+      <span><i style="background:var(--awake)"></i>Wach</span>
+    </div>
+    <div id="sleep"><p class="bl2-empty">Noch keine Schlafdaten. Tippe auf „Jetzt abrufen“.</p></div>
+    </div>
+  </details>
+
+  <details class="bl2-fold" id="fOther">
+    <summary><span id="h-other">Weitere Daten <small>Tageswerte der letzten 7 Tage</small></span><i class="bl2-chev" aria-hidden="true"></i></summary>
+    <div class="bl2-fold-b"><div id="other"><p class="bl2-empty">Noch keine weiteren Datentypen.</p></div></div>
+  </details>
+
+  <details class="bl2-fold" id="gluSec" hidden>
+    <summary><span id="h-glu">Glukose</span><i class="bl2-chev" aria-hidden="true"></i></summary>
+    <div class="bl2-fold-b"><div id="glu"></div></div>
+  </details>
+
+  <!-- Blätter (BL.ui.sheet): Blutdruck eintragen und Weitere Aktionen. Knoten wandern ins Sheet und zurück -->
+  <div id="bpBox" hidden data-title="Blutdruck eintragen">
+    <form id="bpForm" autocomplete="off">
+      <div class="bpgrid">
+        <div class="field"><label for="bpDate">Datum</label><input class="input" id="bpDate" type="date" required></div>
+        <div class="field"><label for="bpTime">Uhrzeit</label><input class="input" id="bpTime" type="time" required></div>
+        <div class="field"><label for="bpSys">Systolisch</label><input class="input" id="bpSys" type="number" inputmode="numeric" min="60" max="260" placeholder="mmHg" required></div>
+        <div class="field"><label for="bpDia">Diastolisch</label><input class="input" id="bpDia" type="number" inputmode="numeric" min="30" max="160" placeholder="mmHg" required></div>
+        <div class="field"><label for="bpPuls">Puls (optional)</label><input class="input" id="bpPuls" type="number" inputmode="numeric" min="25" max="230" placeholder="bpm"></div>
+      </div>
+      <div id="bpMsg" class="msg warn" hidden></div>
+      <button class="btn primary wide" id="bpSave" type="submit">Speichern</button>
+    </form>
+  </div>
+
+  <div id="hcMenu" hidden data-title="Weitere Aktionen">
+    <p class="note">Liest Schlaf, Ruhepuls, HRV, Schritte, Gewicht, Atmung, SpO2 und Blutdruck aus <span id="srcName">Health Connect</span> und speichert sie nur auf diesem Gerät. Die App liest ausschließlich und schreibt nichts zurück.</p>
+    <div class="menubtns">
+      <button class="btn ghost wide" id="btnFull" type="button">Alles neu einlesen</button>
+      <button class="btn ghost wide" id="btnPerm" type="button" hidden>Berechtigungen prüfen</button>
+      <button class="btn ghost wide" id="btnSettings" type="button">Einstellungen öffnen</button>
+    </div>
+    <p class="note">Der Abruf läuft beim Start der App und wenn du sie wieder öffnest (höchstens einmal pro Stunde), nicht im Hintergrund. „Alles neu einlesen“ lädt den gewählten Zeitraum (Standard 120 Tage) neu.</p>
+    <div class="abrufbox" id="hcAbrufBox" hidden>
+      <div class="eyebrow" data-i18n="hc.abruf.titel">Abruf</div>
+      <label class="chk"><input type="checkbox" class="switch" id="hcAuto"><span>Beim Öffnen der App automatisch abrufen (höchstens stündlich)</span></label>
+      <div class="field"><label for="hcDays">Zeitraum beim Abruf</label><select class="input" id="hcDays"><option value="30">30 Tage</option><option value="60">60 Tage</option><option value="90">90 Tage</option><option value="120">120 Tage</option><option value="180">180 Tage</option><option value="365">365 Tage</option></select></div>
+      <div id="hcAbrufMsg" class="msg" role="status" hidden></div>
+    </div>
+    <div class="csvbox">
+      <div class="eyebrow">Datei-Import</div>
+      <p class="note">CSV importieren (Health Sync): für ältere Daten oder Geräte, die nicht in Health Connect schreiben. CSV-Dateien der App „Health Sync“ wählen (Schlaf, Blutdruck, Tageswerte). Werte direkt vom Gerät haben Vorrang und werden nie überschrieben.</p>
+      <button class="btn ghost wide" id="btnCsv" type="button">CSV-Dateien wählen</button>
+      <div id="csvMsg" class="msg" hidden></div>
+    </div>
+  </div>
+</main>

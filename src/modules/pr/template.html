@@ -1,0 +1,23 @@
+<div class="wrap">
+  <div class="rows suche-box" id="pSucheBox" hidden>
+    <button class="row" id="pSuche" type="button" data-row="suche"><span class="row-ic" id="pSucheIc" aria-hidden="true"></span><span class="row-t"><b id="pSucheT" data-i18n="mehr.suche">Bereich, Einstellung oder Aktion suchen …</b></span></button>
+  </div>
+
+  <section class="card pcard" aria-label="Profil">
+    <div class="pc-top">
+      <span class="avatar" id="pAvatar" aria-hidden="true"></span>
+      <div class="pc-t"><b id="pName">Profil</b><small id="pPreset"></small><small id="pBer" class="pc-line" hidden></small><small id="pLine" class="pc-line" hidden></small></div>
+    </div>
+    <div class="pc-act"><button class="btn ghost sm" id="pPresetBtn" type="button">Voreinstellung wechseln</button><button class="btn ghost sm" id="pBerBtn" type="button" data-i18n="bereiche.aendern" hidden>Bereiche ändern</button><span id="pExt" class="pc-ext"></span></div>
+  </section>
+
+  <!-- Vier Gruppen (Plan 1.7, Abschnitt 7): feste Zeilen und Erweiterungen (profil:rows) werden nach Gruppe und Reihenfolge einsortiert; leere Gruppen samt Titel sind versteckt. -->
+  <p class="eyebrow grp-t" id="gtBereiche" role="heading" aria-level="2" data-i18n="mehr.grp.bereiche" hidden>Weitere Bereiche</p>
+  <div class="rows" id="grpBereiche" hidden></div>
+  <p class="eyebrow grp-t" id="gtAuswertung" role="heading" aria-level="2" data-i18n="mehr.grp.auswertung" hidden>Auswertung &amp; Berichte</p>
+  <div class="rows" id="grpAuswertung" hidden></div>
+  <p class="eyebrow grp-t" id="gtDaten" role="heading" aria-level="2" data-i18n="mehr.grp.daten" hidden>Daten &amp; Verbindungen</p>
+  <div class="rows" id="grpDaten" hidden></div>
+  <p class="eyebrow grp-t" id="gtApp" role="heading" aria-level="2" data-i18n="mehr.grp.app" hidden>App</p>
+  <div class="rows" id="grpApp" hidden></div>
+</div>

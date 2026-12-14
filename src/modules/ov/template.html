@@ -1,0 +1,90 @@
+<div class="wrap">
+  <div id="msg" class="msg" hidden></div>
+
+  <!-- Heute als Tagesuhr (Design 2.0, D2, docs/PLAN-2.0-DESIGN-D2.md): Uhr mit Antwort-Satz, Als Nächstes, Zeitliste, Hinweis-Zeile, vier Faltzeilen. Texte setzt script.js (Namensraum heute2.*). -->
+  <section class="hd-dial" id="dialSec" aria-label="Dein Tag"><div id="dialBox"></div></section>
+  <section class="hd-next" id="nextSec" aria-live="polite"><div id="nextBox"></div></section>
+  <section class="hd-week" id="weekSec" hidden><div id="weekBox"></div></section>
+  <section class="hd-time" id="timeSec" aria-labelledby="h-time">
+    <h2 class="sr-only" id="h-time"></h2>
+    <div class="bl2-time" id="timeList"></div>
+  </section>
+  <section class="hd-hint" aria-labelledby="h-sig">
+    <h2 class="sr-only" id="h-sig">Worauf achten</h2>
+    <div id="hintBox"></div>
+    <button class="bl2-hint is-dv" id="erHint" type="button" hidden></button>
+  </section>
+
+  <div class="folds">
+    <section class="blk fz" aria-labelledby="h-vals">
+      <details class="bl2-fold" id="fold-vals"><summary><span class="fz-t" id="h-vals"></span> <span class="fz-sum" id="fs-vals"></span><i class="bl2-chev" aria-hidden="true"></i></summary>
+        <div class="bl2-fold-b">
+          <div class="cmps" id="cmpBox"></div>
+          <!-- Erweiterungspunkt heute:rows (BL.ui.ext), erscheint nur mit Einträgen -->
+          <div class="rows" id="extRows" hidden></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="blk fz" aria-labelledby="h-ziele">
+      <details class="bl2-fold" id="fold-ziele"><summary><span class="fz-t" id="h-ziele">Ziele</span> <span class="fz-sum" id="fs-ziele"></span><i class="bl2-chev" aria-hidden="true"></i></summary>
+        <div class="bl2-fold-b"><div id="ziele-ov"></div></div>
+      </details>
+    </section>
+
+    <section class="blk fz" aria-labelledby="h-door">
+      <details class="bl2-fold" id="fold-doors"><summary><span class="fz-t" id="h-door">Module</span> <span class="fz-sum" id="fs-doors"></span><i class="bl2-chev" aria-hidden="true"></i></summary>
+        <div class="bl2-fold-b">
+        <div class="doors" id="doors" data-grid>
+          <a class="door" id="dr-food" href="#ernaehrung" data-goto="ernaehrung" data-sec="food">
+            <span class="eyebrow" id="h-food">Ernährung</span><b class="dv" id="dv-food">–</b><span class="dc" id="dc-food"></span><i class="chev" aria-hidden="true"></i>
+          </a>
+          <a class="door" id="dr-blood" href="#blutwerte" data-goto="blutwerte" data-sec="blood">
+            <span class="eyebrow" id="h-blood">Blutwerte</span><b class="dv" id="dv-blood">–</b><span class="dc" id="dc-blood"></span><i class="chev" aria-hidden="true"></i>
+          </a>
+          <a class="door" id="dr-supp" href="#supplements" data-goto="supplements" data-sec="supp">
+            <span class="eyebrow" id="h-supp">Supps &amp; Meds</span><b class="dv" id="dv-supp">–</b><span class="dc" id="dc-supp"></span><i class="chev" aria-hidden="true"></i>
+          </a>
+          <button class="door" id="dr-bio" type="button" data-sec="bioage" data-sheet="bioBox" data-sheet-title="Biologisches Alter">
+            <span class="eyebrow" id="h-bio">Biologisches Alter</span><b class="dv" id="dv-bio">–</b><span class="dc" id="bio-sub">Bortz Age und PhenoAge</span><i class="chev" aria-hidden="true"></i>
+          </button>
+          <a class="door" id="dr-body" href="#koerper" data-goto="koerper" data-sec="body">
+            <span class="eyebrow" id="h-body">Körper</span><b class="dv" id="dv-body">–</b><span class="dc" id="dc-body"></span><i class="chev" aria-hidden="true"></i>
+          </a>
+          <a class="door" id="dr-foto" href="#fotos" data-goto="fotos">
+            <span class="eyebrow">Fotos</span><b class="dv" id="dv-foto">–</b><span class="dc" id="dc-foto"></span><i class="chev" aria-hidden="true"></i>
+          </a>
+          <!-- Erweiterungspunkt heute:doors -->
+          <div class="ext-host" id="doorsExt"></div>
+        </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="blk fz" aria-labelledby="h-data">
+      <details class="bl2-fold" id="fold-data"><summary><span class="fz-t" id="h-data"></span> <span class="fz-sum" id="fs-data"></span><i class="bl2-chev" aria-hidden="true"></i></summary>
+        <div class="bl2-fold-b">
+          <div class="foot">
+            <span class="small" id="stand">lädt …</span>
+            <span class="foot-r">
+              <button class="btn sm ghost" id="refresh" type="button" hidden>Aktualisieren</button>
+              <button class="info" id="infoBtn" type="button" data-info="howBox" aria-label="So wird gerechnet und Datenstand je Quelle">i</button>
+            </span>
+          </div>
+          <div class="foot"><button class="linkbtn" id="ovEdit" type="button" data-goto="einstellungen:darstellung" data-i18n="stg.heute.bearbeiten">Startseite bearbeiten</button></div>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <!-- Inhalte der Sheets: werden beim Öffnen hineingeschoben und danach zurückgesetzt (IDs und Listener bleiben) -->
+  <div id="bioBox" hidden data-title="Biologisches Alter">
+    <div id="bio-ov"></div>
+    <div id="dd-ov"></div>
+  </div>
+  <div id="howBox" hidden data-title="So wird gerechnet">
+    <p class="how" id="howT"></p>
+    <h3 class="sec-t">Datenstand je Quelle</h3>
+    <div class="sources" id="sources" aria-label="Datenstand je Quelle"></div>
+  </div>
+</div>

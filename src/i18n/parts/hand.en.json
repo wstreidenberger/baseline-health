@@ -1,0 +1,13 @@
+{
+ "hand.short": "My data summary is in my clipboard and follows as the next message.",
+ "hand.toast.kopiert": "Data copied. In Claude: long-press, tap Paste, then send. The link contains only your question.",
+ "hand.toast.fehler": "Copying failed. The data does not come along. Try again.",
+ "hand.info.titel": "Hand data to Claude",
+ "hand.info.text": "The app copies your question and a summary of your data to the clipboard and opens Claude with your question only. The data is never in the link. You paste it into Claude yourself. The text goes to your own Claude chat at Anthropic, not to the developer of this app.",
+ "hand.info.enthalten": "Included:",
+ "hand.info.koerper.ja": "Body data (sleep, pulse, weight, blood pressure): yes, because the body data switch in the AI consent is on.",
+ "hand.info.koerper.nein": "Body data (sleep, pulse, weight, blood pressure): no. You can allow it under Settings, AI.",
+ "hand.info.regeln": "Anthropic's rules apply to the answers; the app has no influence on them. This notice appears only once.",
+ "hand.info.weiter": "Continue",
+ "hand.info.abbrechen": "Cancel"
+}

@@ -1,0 +1,71 @@
+<div class="wrap">
+  <!-- Kopf: Stand links, Hochladen als Kopfaktion rechts (die Hülle zeigt den Titel „Fotos“) -->
+  <header><span class="stand" id="stand">lädt …</span><button class="btn sm ghost" id="pick" type="button">Fotos hochladen</button></header>
+  <div class="msg" id="msg" hidden></div>
+
+  <!-- Hauptaktion: Foto aufnehmen. Kamera und Galerie laufen über BL.files (nativ: Plugins, Web: Dateiauswahl mit capture) -->
+  <section class="card hero-action" aria-labelledby="foH">
+    <span class="eyebrow">Neue Aufnahme</span>
+    <h2 id="foH">Foto aufnehmen</h2>
+    <p class="sub">Pose wählen, Foto aufnehmen und bestätigen. Es wird mit Datum, Uhrzeit und Pose benannt und gleich einsortiert.</p>
+    <div class="field"><label for="foPose">Pose</label><select id="foPose"></select></div>
+    <button class="btn primary wide" id="foCam" type="button">Foto aufnehmen</button>
+    <button class="btn ghost wide" id="foGal" type="button">Aus Galerie</button>
+    <button class="btn ghost wide" id="foCamPage" type="button" hidden></button>
+    <details class="tips">
+      <summary>Tipps für vergleichbare Fotos</summary>
+      <p class="hint">Handy im Hochformat anlehnen, etwa 2 m Abstand, immer gleiches Licht, gleiche Uhrzeit und gleiche Kleidung.</p>
+      <p class="hint" id="foCamTip" hidden></p>
+    </details>
+  </section>
+
+  <!-- Fortschritt beim Hochladen (erscheint nur dann) -->
+  <input id="file" type="file" accept="image/*" multiple hidden>
+  <div class="prog" id="progw" hidden><i id="progb"></i></div>
+  <div class="hint" id="upinfo"></div>
+
+  <section class="card">
+    <h2>Verlauf</h2>
+    <div id="days"><p class="hint">Noch keine Fotos.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Vergleich</h2>
+    <div class="row">
+      <label class="hint" for="cmppose">Pose:</label>
+      <select id="cmppose"></select>
+    </div>
+    <div class="cmp" id="cmp"><p class="hint">Noch keine Fotos.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Auswertung</h2>
+    <details class="tips">
+      <summary>Wie die Auswertung arbeitet</summary>
+      <p class="hint">Die KI vergleicht die neueste Session pose für pose mit einem früheren Stand und beschreibt sichtbare Veränderungen. Läuft nur auf Knopfdruck.</p>
+    </details>
+    <div class="row">
+      <select id="evmode" aria-label="Vergleichsbasis">
+        <option value="start">Neueste gegen Start</option>
+        <option value="prev">Neueste gegen vorherige Session</option>
+      </select>
+      <button class="btn ghost" id="eval" type="button">Auswerten</button>
+    </div>
+    <div class="hint" id="evinfo"></div>
+    <div class="out" id="evout" hidden></div>
+  </section>
+
+  <details class="card tips" id="upOpt">
+    <summary>Hochladen: Zuordnung ohne erkennbaren Dateinamen</summary>
+    <p class="hint">Mehrere Fotos auf einmal wählen. Dateinamen mit Datum und Pose (zum Beispiel aus dieser App) werden automatisch zugeordnet. Bei anderen Dateien zählt das Änderungsdatum und die Pose hier.</p>
+    <div class="row">
+      <label class="hint" for="fallpose">Pose für Fotos ohne erkennbaren Namen:</label>
+      <select id="fallpose"></select>
+    </div>
+  </details>
+
+  <div class="lb" id="lb" hidden>
+    <div class="bar"><span id="lbt"></span><span><button class="btn sm danger" id="lbdel" type="button">Löschen</button> <button class="btn sm ghost" id="lbx" type="button">Schließen</button></span></div>
+    <div class="imgwrap"><img id="lbi" alt=""></div>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+{
+ "sleep.grund.fitbit_teile": "Fitbit ({n} Teile)",
+ "sleep.grund.ohne_daten": "{min} min ohne Daten",
+ "sleep.grund.withings_luecke": "Withings – Fitbit-Nacht unvollständig ({min} min ohne Daten)",
+ "sleep.grund.withings_kurz": "Withings – Fitbit-Nacht zu kurz",
+ "sleep.grund.withings_passiv": "Withings – nur passiv",
+ "sleep.quellen": "Schlafquellen im letzten Abruf: {liste}",
+ "sleep.neu_eingelesen": "Schlaf einmalig neu eingelesen (Nächte aus Teilen zusammengeführt, Withings-Nächte ergänzt)."
+}

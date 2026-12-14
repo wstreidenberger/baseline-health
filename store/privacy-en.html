@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Privacy Policy – Baseline</title>
+<style>
+:root{--bg:#F7F8FA;--ink:#111827;--ink2:#374151;--line:#D1D5DB;--accent:#1D4ED8;--wash:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#10151C;--ink:#F3F4F6;--ink2:#D1D5DB;--line:#2B3644;--accent:#7AA7FF;--wash:#1A222D}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:1.6rem;line-height:1.25;margin:0 0 4px}
+h2{font-size:1.15rem;margin:30px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+p,li{color:var(--ink2)}
+ul{padding-left:20px}
+li{margin:4px 0}
+a{color:var(--accent)}
+.meta{color:var(--ink2);font-size:.9rem;margin:0 0 16px}
+.box{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0}
+.box p{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;color:var(--ink2)}
+th{background:var(--wash);color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy Policy for the app “Baseline”</h1>
+<p class="meta">As of: 6 November 2026 · applies to Baseline from version 1.4 · package name app.baselinehealth</p>
+
+<div class="box">
+<p><strong>In short:</strong> Everything stays on your phone. We see nothing, and there is no database on the internet. There is no advertising, no audience measurement and no tracking service. Only if you switch on cloud or AI, or open an AI session yourself, does anything leave the phone, and only to where you send it: when you export a backup or a report, when you open a link (including a link that opens a Claude or ChatGPT session with a pre-written instruction), when you look up a barcode number at Open Food Facts in the app (the number only), when you ask an AI coach with your own key (separate consent) and, only if you explicitly switch on “Baseline Cloud”, as summaries on the Baseline server at Cloudflare in the EU so that you can query them with your own Claude or ChatGPT account.</p>
+</div>
+
+<h2>1. Controller</h2>
+<p>{{OWNER_NAME}}<br>{{OWNER_ADDRESS}}<br>E-mail: {{OWNER_EMAIL}}</p>
+<p>You can contact this address with any question about data protection.</p>
+
+<h2>2. Which data the app processes</h2>
+<p>Baseline is a personal health and training log. The app processes what you enter yourself or let it read in:</p>
+<ul>
+<li>Training: plans, sessions, sets, weights, repetitions, feedback.</li>
+<li>Body and recovery: weight, body fat, height, blood pressure, heart rate, resting heart rate, heart rate variability, sleep, oxygen saturation, respiratory rate, steps, calorie expenditure, VO2max, blood glucose (for example from a CGM sensor).</li>
+<li>Blood tests and lab reports: measured values, units, reference ranges, laboratory and date.</li>
+<li>Skin and care: care products with name, brand, body area, ingredient list (INCI), optionally a photo, and care routines with their completion entries. This data stays on the device. The app does not rate the ingredients. A photo of the label leaves the device only if you send it to the AI provider you chose for reading it (sections 5 and 6).</li>
+<li>Nutrition and supplements: meals, foods, purchases (also from a receipt that you import, see section 10), supplements and medications with intake times, intake and injection log.</li>
+<li>Nutrition profile (questionnaire and setup): diet type, dietary concepts, allergies and intolerances, dislikes, meal rhythm, cooking and budget, goal direction and the reference values calculated from them. Allergies and intolerances are health data (Art. 9 GDPR).</li>
+<li>Well-being and longevity: check-ins (for example energy, mood, symptoms, notes), grip strength, fitness tests, body composition, experiments (comparison of measurement series) and notes.</li>
+<li>Goals, tasks, progress photos, profile details (for example name, date of birth, sex, height), reminders and settings, and the state of the setup (which steps are done or skipped).</li>
+<li>Coach: chat histories and attached files, if you use the coach.</li>
+</ul>
+<p>The legal basis is your consent, which you give by actively entering, importing and releasing data (Art. 6(1)(a) and Art. 9(2)(a) GDPR), where the GDPR applies to the processing. Without Baseline Cloud the developer does not receive this data.</p>
+<p>The nutrition profile with allergies and intolerances stays on your device and is only passed on in these cases, each at your initiative: (a) Baseline Cloud is switched on and the switch “Include body measurements” is also on (section 6); (b) without a cloud connection you hand data to a Claude session and the switch “Body data” of the AI consent is on (section 5, route A); (c) you have set up your own API key and the coach retrieves nutrition (section 5, route B). The nutrient values of the built-in base food database (German Federal Food Code 4.0, see the app's licence page) are part of the app; nothing is looked up on the internet for them. Only when you yourself look up a single product by barcode number does section 12a apply.</p>
+
+<h2>3. Where the data is stored</h2>
+<ul>
+<li>By default all data is stored in the app's local database in the private app storage of your device (IndexedDB of the app WebView). Other apps cannot access it as long as your device is not tampered with (Android app isolation). On current Android devices the device encryption of the system additionally protects the storage. Baseline does not add encryption of its own to the database, and the app lock (section 7) does not encrypt it either; please protect your device with a screen lock.</li>
+<li>The API key for the AI coach, the app PIN (as a salted hash) and a backup password, if any, are kept in the device's protected storage, which uses the Android KeyStore, not in the normal database and not in the export.</li>
+<li>Android cloud backup and device-to-device transfer are switched off for the app. Data is therefore not silently copied to Google or to a new device.</li>
+<li>Without Baseline Cloud there is no developer server to which the app sends data. With Baseline Cloud, section 6 applies.</li>
+</ul>
+
+<h2>4. Health Connect</h2>
+<p>When you choose “Connect” in the setup or in the settings, Android asks which data types Baseline may read from Health Connect. The app reads exactly these types, and read-only:</p>
+<p>Steps, heart rate, resting heart rate, heart rate variability, sleep, oxygen saturation, respiratory rate, weight, body fat, blood pressure, total calories burned, VO2max, blood glucose and height, and access to past data (up to 120 days on the first retrieval so that trends and calibration are correct from the start).</p>
+<ul>
+<li>Use: overview, trends, goals, heart rate zones, training load and recovery score inside the app. VO2max and height complete the longevity figures. Blood glucose is used only to display your own CGM data as a daily curve and summary figures; the app gives no dosing or treatment advice.</li>
+<li>The data is stored locally. The app writes nothing to Health Connect.</li>
+<li>Sleep: if several sources provide sleep (for example Fitbit and a Withings sensor), the app stores both side by side on the device, merges the parts of one night locally and picks one source for display. This happens on the device only; nothing is passed on for it.</li>
+<li>The data is not used for advertising, not sold, not used for credit or lending decisions and not passed on to data brokers.</li>
+<li>It is only transmitted to an AI provider if you have explicitly enabled access to body data and either set up the coach with your own key and given consent, or handed data to a Claude session without a cloud connection (see section 5). Otherwise it stays on the device. If you switch on Baseline Cloud, section 6 applies in addition: body measurements go to the server as daily summaries only with a switch of their own (off by default).</li>
+<li>The use of data from Health Connect follows the Google Play policies for Health Connect, including the restrictions on permitted use.</li>
+<li>You can withdraw every permission at any time in the Health Connect settings. Values already stored in Baseline are removed with “Delete all data”.</li>
+<li>The retrieval only runs in the main profile (section 7).</li>
+<li>If Health Connect is not installed on the device, the setup shows a button “Install Health Connect”. Only when you tap it does the app open the Health Connect page in the Google Play Store; no health data is transmitted in doing so. Google's privacy policy applies to the Play Store. The permission prompt comes from Android, not from Baseline; if you decline, the app remains usable without this data.</li>
+</ul>
+
+<h2>5. AI session and AI coach (optional)</h2>
+<p>The app sends nothing to an AI provider on its own. There are two routes, both only when you trigger them.</p>
+<p><strong>Route A: your own Claude or ChatGPT session (default route, no key in the app)</strong></p>
+<ul>
+<li>What happens: when you tap a button that opens an AI session (for example in the coach, for imports and in nutrition), the app opens a link such as <code>https://claude.ai/new?q=…</code> (for ChatGPT <code>https://chatgpt.com/?q=…</code>) in the Claude app or the browser. The text after “q=” is a pre-written instruction or question and thus goes into your own account at Anthropic PBC (USA) or OpenAI (USA), not to the developer and not through the developer's server.</li>
+<li>Imports (receipt or shopping, blood test report, nutrition label, care product label, training plan): the link contains only a fixed instruction, for example to read a document and create the result as a proposal, and no data from the app. You attach the document or photo in the session yourself. This only works if Baseline Cloud is connected (section 6); otherwise the app opens no link and explains the connection instead (for shopping it copies the instruction to the clipboard).</li>
+<li>Questions about your data with Baseline Cloud connected: the link contains your question and the fixed instruction to use the Baseline connector. Claude reads the data itself through the connector from the summaries on the Baseline server (section 6). The app triggers a sync on the side.</li>
+<li>Questions about your data without a cloud connection: the app builds a summary from your local data (training, blood values, nutrition, supplements, intake and injections, goals, profile and configuration), copies it to the clipboard and opens Claude with your question only. The summary is never in the link; you paste it into Claude yourself from the clipboard. This route therefore contains health data (in the clipboard). Body measurements (sleep, heart rate, weight, blood pressure, well-being, longevity measurements) and the nutrition profile with allergies are only included if you switched on “Body data” under Settings, AI. The first time, an information sheet shows beforehand what is included; you can cancel. Instead of opening Claude you can also hand the text to an app of your choice through the share menu. Depending on the Android version, other apps can read the clipboard.</li>
+<li>Return path: through the connector, Claude and ChatGPT can only read data and create proposals. A proposal is only saved once you confirm it in the Baseline app. Without the connector you transfer results yourself.</li>
+<li>What Anthropic or OpenAI do with your input is governed by their own privacy terms (Anthropic: <a href="https://www.anthropic.com/privacy" rel="noopener">https://www.anthropic.com/privacy</a>). Both are independent controllers; the transfer to the USA is based on your consent given by tapping and, the first time, confirming the information sheet. Baseline cannot retrieve input that has already been transmitted.</li>
+</ul>
+<p><strong>Route B: your own API key (Settings, AI, Advanced)</strong></p>
+<p>The coach in the app is switched off until you enter your own API key and confirm the consent. Without both, the app sends nothing to an AI provider on this route.</p>
+<ul>
+<li>Provider: either Anthropic PBC (USA, <a href="https://www.anthropic.com/privacy" rel="noopener">https://www.anthropic.com/privacy</a>) or a service with a compatible interface whose address you enter yourself. For your own service, its privacy policy applies; please check it beforehand.</li>
+<li>What is sent: your message, files and photos that you attach or select for evaluation, a system instruction from the app, and the data the coach looks up through tools to answer your question: training, blood tests, nutrition (this includes the nutrition profile with allergies and intolerances, if you created one; the “Body data” switch does not apply to it), supplements, intake and injections, experiments, goals, profile and configuration. Body measurements and further health data (sleep, heart rate, weight, well-being, longevity measurements) are only sent if you switched on “Body data”. The language of the answers follows the language of the app.</li>
+<li>The transmission is encrypted (HTTPS) and goes directly from your device to the provider, not through developer servers.</li>
+<li>The providers are located in the USA or other third countries. There may be no level of data protection equivalent to EU law. The transfer takes place only on the basis of your explicit consent. How long the provider stores data is governed by its own privacy policy.</li>
+<li>The coach enters simple records directly when you ask it to (meals, well-being, intake, injections, measurements, training sets, notes). Every entry appears as an “Entered” card and can be taken back with “Undo” for 24 hours; for that the app keeps the state before the entry locally (30 days). Under Settings, AI, you can switch direct saving off; then even a simple entry only appears as a proposal. Changes and deletions of existing entries, medication and supplement master data, the training plan, goals, configuration, nutrition profile, anything that comes from files or photos, and every proposal from the connector (section 6) are only saved after “Apply”.</li>
+<li>Withdrawal: under Settings, AI, you can withdraw consent and delete the key at any time. Baseline cannot retrieve requests the provider has already processed; deletion there follows the provider's rules.</li>
+<li>Report a response: you can report any coach response in the app (e.g. wrong or concerning). The report stays on your device. Only if you explicitly choose “Send by email” does an email draft to the developer open, containing the reported response, the reason and your note, not your question or other data. You decide whether to send it.</li>
+</ul>
+
+<h2>6. Baseline Cloud and AI connector (optional)</h2>
+<p>Baseline Cloud is switched off. It only takes effect if you set it up in the app under “Cloud &amp; AI connector” and explicitly consent there (Art. 9(2)(a) GDPR). No function of the app depends on it. Purpose: you can query your summaries with your own Claude or ChatGPT account without opening the app.</p>
+<ul>
+<li>What is transmitted: summaries, that is the finished outputs of the coach tools in fixed variants (profile and configuration without AI key and consents, latest blood values, biological age, nutrition without the nutrition profile, supplements and medications, intake and injection log, training, goals, experiments, notes). Only with a separate switch “Include body measurements” (off by default; requires the body data switch of the AI consent) sleep, heart rate, heart rate variability, weight, blood pressure, well-being and longevity measurements are added as daily values, as well as the nutrition profile with allergies and intolerances (health data, Art. 9 GDPR).</li>
+<li>What is not transmitted: raw data and measurement series, photos, chat histories of the coach, API keys, consent and purchase data, files.</li>
+<li>When: when you open the app and when you return to it (at most once an hour), shortly after changes and when you tap “Sync now”. There is no background retrieval. The device is the source of truth; every transmission replaces the stock on the server completely.</li>
+<li>Where: the server runs as a Cloudflare Worker at {{CLOUD_HOST}}. The health content (summaries and proposals) is stored in Durable Objects with EU jurisdiction; the account, sign-in codes (as hashes only), abuse counters and the log are kept in a D1 database with EU jurisdiction. The sign-in state (registrations, access grants, tokens as hashes only) is stored in the globally replicated Workers KV, without health content. The EU jurisdiction binds the storage; a request may be processed briefly in the nearest Cloudflare data center, also outside the EU.</li>
+<li>No end-to-end encryption: the transmission is encrypted with HTTPS and Cloudflare encrypts the storage, but the server can read the summaries in plain text. This is necessary so that Claude or ChatGPT can retrieve them.</li>
+<li>Processing on behalf: Cloudflare, Inc. (USA) processes the data on behalf of the developer under its Data Processing Addendum with EU Standard Contractual Clauses (<a href="https://www.cloudflare.com/en-us/dpa/" rel="noopener">https://www.cloudflare.com/en-us/dpa/</a>).</li>
+<li>Sign-in: with Google or with an e-mail code. The server stores your e-mail address, an internal user ID, for Google also the Google account ID, and times of sign-ins. Google LLC (USA) is an independent controller for the Google sign-in; the server receives only identity and e-mail address (scopes “openid” and “email”), no other Google data. E-mail delivery of the sign-in code: {{EMAIL_PROVIDER}}; only your address and the code go there, if a service is set up.</li>
+<li>Access by Claude or ChatGPT: only if you add the connector in your own account and sign in there. Anthropic PBC (Claude) and OpenAI (ChatGPT) then receive what you let them query in your account, in the USA and under their own privacy terms; they are independent controllers, the legal basis is your consent. Both services may only read data and create proposals. A proposal is only saved once you confirm it in the Baseline app; until then its content is stored on the server.</li>
+<li>Log: event, time, internal user ID, name of the client (for example “Claude”) and name of the tool, never contents, codes or tokens. Purpose: security and abuse prevention (Art. 6(1)(f) GDPR). Retention 90 days.</li>
+<li>Retention: until you delete. Accounts without sign-in and sync for 18 months are deleted.</li>
+<li>Deletion and withdrawal: in the app under “Cloud &amp; AI connector” with “Stop sync and delete server data”, or in the browser at <a href="https://{{CLOUD_HOST}}/account/delete" rel="noopener">https://{{CLOUD_HOST}}/account/delete</a>. Summaries, proposals, access grants (also those of Claude and ChatGPT) and the account are deleted; the log is anonymized and removed after 90 days. Baseline cannot retrieve requests already processed by Anthropic or OpenAI. The data on your device stays unchanged.</li>
+<li>Access and data portability: in the app, “Download server data” downloads everything stored for your account on the server. Rectification: with the next sync.</li>
+</ul>
+
+<h2>7. Security on the device: app lock, encryption, profiles</h2>
+<ul>
+<li>App lock (optional): when you open the app and after a configurable time in the background, the app can require a fingerprint, face recognition or the device PIN. Android's sign-in system handles this (permission “Biometrics”). Baseline receives no biometric data, only the answer “confirmed” or “declined”; no biometric data is stored or transmitted. Without a device lock you can use an app PIN; only a salted hash (PBKDF2) is stored, in the protected storage. The lock prevents looking into the open app, it does not encrypt the database. Optionally “Hide content” blocks screenshots and the preview in the app switcher.</li>
+<li>Encrypted export (optional): backups can be encrypted with a password (AES-GCM, 256 bit; key derivation PBKDF2-SHA-256 with 600,000 iterations). The password stays with you: Baseline sends it nowhere and cannot open an encrypted backup without it. If it is lost, the backup cannot be restored. For automatic backups the password can be kept in the device's protected storage.</li>
+<li>Multiple profiles (local): you can keep separate data sets on the same device, for example for a second person. Each profile has its own local database; none of it is transmitted. Health Connect retrieval and Baseline Cloud exist only in the main profile; the API key and the app lock apply to all profiles of the device. Profiles are not an access barrier between each other: whoever unlocks the app can switch profile. Deleting a profile removes its database.</li>
+</ul>
+
+<h2>8. Reminders and notifications</h2>
+<p>Reminders (for example intake, injection, training, check-in, blood test) are local notifications: your device schedules and shows them itself. There is no push service, no push identifier and no server. From Android 13 the system asks for the “Notifications” permission when you first switch one on. The app does not use exact alarms; delivery can differ by up to about 10 minutes. Depending on the system settings the text of a reminder may be visible on the lock screen; choose neutral titles if others can read along. After a restart, scheduled reminders are restored.</p>
+
+<h2>9. Reports, backup and export</h2>
+<ul>
+<li>Doctor report and FHIR export: the report is only created when you request it and is built entirely on the device from your data (blood values, medication and supplements, injections, vital signs, training, well-being, events, questions). It summarizes data you recorded yourself and contains no medical assessment. PDF, HTML file and FHIR bundle (JSON) are generated locally. The report includes name and date of birth only if you switch that on. Nothing is passed on by the app: through your device's share menu you decide where the file goes, for example to your doctor; from there their data protection applies. The optional function “Suggest questions with AI” sends a summary of the report data to the AI provider you set up, only with a key and consent as in section 5; you can edit or delete the questions.</li>
+<li>Backup: an export only exists when you trigger it. You decide through the share menu where the file goes. The backup file contains your data in plain text unless you encrypt it (section 7); it contains no API keys and no purchase status. Keep it safe. In addition, on request the app stores automatic backups in its own app storage; they do not leave the device.</li>
+</ul>
+
+<h2>10. Files, camera and photos</h2>
+<p>The app only accesses files, camera and gallery when you trigger it (for example “Take photo” or “Choose file”). Photos and documents are stored locally. They only leave the device when you give them to the coach for evaluation (section 5) or export and share them yourself. Photos never go to Baseline Cloud.</p>
+<p>Capture page: the “Capture page” link (visible only when set up) opens a separate static page with no account, tracking or upload; photos stay in the phone’s browser.</p>
+<p>Receipt PDF (shopping import): when you choose “Read receipt PDF”, the app reads the file locally with software built into the app (pdf.js) and takes only the text. No network access is involved. The PDF is neither stored nor copied or uploaded; it only sits in working memory while it is being read. Only after “Apply” does the app save the recognised lines (date, shop, item, quantity, price) as a purchase. Shopping through an AI session is described in section 5. The same applies when you send a PDF from another app (for example the REWE app) to Baseline through “Share”: Baseline appears in the share menu only for PDF files, Android briefly places the file in the app's private cache, and the app deletes that copy immediately after reading; any leftovers would be cleaned up at the next share.</p>
+
+<h2>11. Languages and units</h2>
+<p>The app follows the system language or the language you choose in the settings (German, English, Spanish, French, Italian, Brazilian Portuguese, Dutch, Polish, Russian, Turkish). The translations and fonts are part of the app; nothing is sent for translation. Except for German and English, the translations are machine-generated and labelled as such. The language also determines the answer language of the coach and of reports. Units (metric or imperial, mg/dL or mmol/L) are display options only; storage is unchanged.</p>
+
+<h2>12. Referral link to Aniva</h2>
+<p>In the blood tests section and in the Baseline check the app shows a link, labelled as a recommendation, to a blood test provider (Aniva Health). The link is a referral link: if you buy there, the developer may receive a commission; the price does not change for you. The link only opens in the browser when you tap it. By opening it you leave the app; Aniva processes data there under its own responsibility according to its own privacy policy. No health data is passed from the app to Aniva.</p>
+
+<h2>12a. Open Food Facts (optional, only when you tap)</h2>
+<p>In the installed app you can look up a product by its barcode number (EAN) at Open Food Facts, an open product database (operator based in France, data under the Open Database License, ODbL). This happens only when you enter or scan the number and tap “Look up”, and only after a one-time consent in the app. There is no background lookup, no prefetching and no lists.</p>
+<ul>
+<li>What is sent: the barcode number, which fields you need, and the name and version number of the app (as a parameter in the browser request, as the identifier “Baseline/version” in the request header in the native request). No account, no personal identifier, no health data, nothing from your entries. As with any call on the internet, Open Food Facts technically sees your IP address; its own privacy policy applies to that.</li>
+<li>What is stored: the answer is stored only if you tap “Save as food” (as a food of your own on the device, with a source note). Otherwise the app discards it. Locally the app also remembers your consent and the last up to 20 numbers looked up (only to show “recent”); both stay on the device and appear only in a backup that you export yourself.</li>
+<li>Scanning with the camera exists only if your device provides it (the system's barcode detection). The camera image is analysed on the device and neither stored nor sent; only the recognised number goes into the lookup, after you tap.</li>
+<li>Withdrawal: in the “Product by barcode” sheet you withdraw consent at any time with “Withdraw consent”; afterwards the app asks again before it sends anything. Foods you added are deleted like any other food.</li>
+<li>The app limits lookups to at most 15 per minute and tries a lookup only once. This function does not exist in the artifact (view inside Claude).</li>
+</ul>
+
+<h2>13. What does not exist</h2>
+<ul>
+<li>No advertising and no advertising identifiers.</li>
+<li>No analytics, crash reporting or tracking services, no third-party SDKs that collect data, no push services.</li>
+<li>No user account and no developer server unless you switch on Baseline Cloud.</li>
+<li>No disclosure to third parties, except to the AI provider you set up or open through an AI session, at your initiative, and, if you use Baseline Cloud, to Cloudflare as processor and to Anthropic or OpenAI through your own account, and, only when you look up a barcode number, the number to Open Food Facts (section 12a).</li>
+<li>No location access, no access to contacts, calendar or microphone.</li>
+</ul>
+
+<h2>14. Permissions</h2>
+<table>
+<tr><th>Permission</th><th>Purpose</th></tr>
+<tr><td>Internet</td><td>For AI requests to the provider you set up, for links you open (for example an AI session or the Health Connect installation page in the Play Store), for looking up a barcode number at Open Food Facts (only when you tap and after your consent, section 12a) and, only after you switch it on, for Baseline Cloud.</td></tr>
+<tr><td>Camera</td><td>Only for progress photos and photos of lab reports or labels (including care products), when you take them, and for scanning a barcode when you start it (section 12a).</td></tr>
+<tr><td>Notifications</td><td>Only for reminders you set up yourself (section 8). Requested when you first switch one on.</td></tr>
+<tr><td>Biometrics</td><td>Only for the optional app lock (section 7). No biometric data for the app.</td></tr>
+<tr><td>Receive boot completed and keep awake</td><td>Normal system permissions so that scheduled reminders are set again after a restart.</td></tr>
+<tr><td>Health Connect (read only, 14 data types and history)</td><td>Only after your approval, see section 4.</td></tr>
+</table>
+
+<h2>15. Deletion and retention</h2>
+<p>The data stays until you delete it. “Delete all data” in the settings removes the entire local database, the keys and the app's caches; so does uninstalling the app. If you wish, it also deletes your server data (section 6). Export files and reports you shared yourself have to be deleted where you stored them. You can delete individual entries in the respective views.</p>
+
+<h2>16. Age</h2>
+<p>Baseline is intended for people aged 18 and over. The app is not meant for children.</p>
+
+<h2>17. Your rights</h2>
+<p>Under the GDPR you have the right of access, rectification, erasure, restriction of processing, data portability and objection, as well as the right to withdraw a given consent at any time with effect for the future. Because the developer does not receive your data without Baseline Cloud, you exercise most rights directly in the app: viewing and changing in the views, export as data portability, “Delete all data” as erasure, withdrawal in the settings. With Baseline Cloud the following applies in addition: access and data portability through “Download server data”, erasure and withdrawal through “Stop sync and delete server data” or the deletion page of the server (section 6), rectification through the next sync; you may object to the logging. For questions write to the address in section 1. You can also lodge a complaint with a data protection supervisory authority.</p>
+
+<h2>18. Medical note</h2>
+<p>Baseline is not a medical device and makes no diagnoses. The app gives no treatment and no dosing recommendations. Reference ranges are laboratory values or general guideline values for orientation, not a medical assessment. Evaluations, reports and answers of the AI coach do not replace medical advice and may contain mistakes. In case of symptoms or an emergency contact a doctor or your local emergency number.</p>
+
+<h2>19. Changes</h2>
+<p>If functions or data flows change, this policy is updated and the date above is revised. The current version is available at the address from which you opened this page and in the app under Settings, About.</p>
+</main>
+</body>
+</html>

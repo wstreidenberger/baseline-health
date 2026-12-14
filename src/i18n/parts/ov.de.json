@@ -1,0 +1,8 @@
+{
+ "ov.fold.sig": "{n, plural, one {# Hinweis} other {# Hinweise}}",
+ "ov.fold.sig.none": "keine",
+ "ov.fold.sig.warn": "{n, plural, one {# Warnung} other {# Warnungen}}",
+ "ov.fold.sig.ruhig": "{n} ruhig",
+ "ov.fold.ziele": "{n} aktiv",
+ "ov.fold.doors": "{n, plural, one {# Modul} other {# Module}}"
+}

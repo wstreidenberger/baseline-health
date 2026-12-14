@@ -1,0 +1,9 @@
+{
+ "Letzte 7 Tage: {a} von {b} Einheiten.": "Laatste 7 dagen: {a} van {b} trainingen.",
+ "Heute entsteht beim Öffnen der App und nach jedem Abruf oder Import aus den lokalen Daten. Die Erholung ist der Score aus Nachtpuls, HRV, Schlaf und Trainingslast und braucht mindestens 14 Nächte. Der Schlaf-Ring misst die letzte Nacht gegen 8 Stunden, der Trainings-Ring die Einheiten der letzten 7 Tage gegen das Wochenziel deines Plans (dieselbe Zahl wie im Training). Pulszonen und Erholungs-Score entstehen aus dem Minutenpuls, sobald du „Körper“ öffnest. „Biologisches Alter“ rechnet die Seite beim Öffnen selbst aus den Blutwerten (Rechenkern des Longevity-World-Cup-Rechners).": "Vandaag wordt opgebouwd bij het openen van de app en na elke synchronisatie of import, uit de lokale gegevens. Herstel is de score uit nachtelijke hartslag, HRV, slaap en trainingsbelasting en heeft minstens 14 nachten nodig. De slaapring meet de afgelopen nacht tegen 8 uur, de trainingsring de sessies van de afgelopen 7 dagen tegen het weekdoel van je schema (hetzelfde getal als bij Training). Hartslagzones en herstelscore worden berekend uit de hartslag per minuut zodra je «Lichaam» opent. «Biologische leeftijd» berekent de pagina zelf bij het openen uit de bloedwaarden (rekenkern van de calculator van de Longevity World Cup).",
+ "kein Wochenziel": "geen weekdoel",
+ "Einheiten in den letzten 7 Tagen: {trained}, kein Wochenziel": "Sessies in de afgelopen 7 dagen: {trained}, geen weekdoel",
+ "Tagesuhr": "Dagklok",
+ "Dein Tag": "Jouw dag",
+ "Bereiche ändern": "Gebieden wijzigen"
+}

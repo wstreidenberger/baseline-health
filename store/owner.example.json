@@ -1,0 +1,7 @@
+{
+  "name": "Vorname Nachname",
+  "address": "Musterstraße 1, 12345 Musterstadt",
+  "email": "name@example.org",
+  "cloudUrl": "https://baseline-cloud.example.workers.dev",
+  "camUrl": "https://progress-cam.pages.dev"
+}

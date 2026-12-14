@@ -1,0 +1,58 @@
+/* Cloud & KI-Connector: Cloud, Claude, ChatGPT, Mehr. Segmente: BL.ui.panels; Komponenten kommen aus components.css */
+.wrap{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding-block:0 8px}
+.wrap>*{min-width:0}
+.panel{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);min-width:0}
+.panel[hidden]{display:none}
+.card h2{margin:0 0 6px;font:var(--t-h2);letter-spacing:var(--ls-h2)}
+.card h3{margin:14px 0 4px;font:600 .95rem var(--f-ui);letter-spacing:-.01em}
+.card p{margin:0 0 8px}
+.card p:last-child{margin-bottom:0}
+.cl-card{display:grid;gap:10px}
+.cl-btns{display:flex;flex-wrap:wrap;gap:10px}
+.cl-btns .btn{flex:1 1 200px}
+.cl-line{margin:0;color:var(--ink2);font-size:.92rem;line-height:1.45;overflow-wrap:anywhere}
+.cl-msg{margin:0}
+.cl-msg:empty{display:none}
+/* Schalterzeile */
+.cl-sw{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px}
+.cl-sw>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cl-sw b{font-weight:600;overflow-wrap:anywhere}
+.cl-sw small{color:var(--g1);font-size:.85rem;line-height:1.4}
+.cl-chk{display:flex;align-items:flex-start;gap:14px;padding:6px 0;line-height:1.45}
+.cl-chk>span{min-width:0;overflow-wrap:anywhere}
+/* Schritte */
+ol.cl-steps{margin:0;padding:0 0 0 22px;display:grid;gap:8px;line-height:1.45}
+ol.cl-steps li{padding-left:4px;overflow-wrap:anywhere}
+ol.cl-steps+ul.cl-list{margin-top:14px}
+ul.cl-list{margin:0;padding:0 0 0 20px;display:grid;gap:6px;line-height:1.45}
+ul.cl-list li{overflow-wrap:anywhere}
+/* Adresse */
+.cl-addr{display:flex;gap:8px;align-items:stretch}
+.cl-addr input{flex:1;min-width:0;font:500 .85rem var(--f-mono);overflow:hidden;text-overflow:ellipsis}
+.cl-addr .btn{flex:none}
+/* Fragen für den Chat */
+.cl-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cl-chips .chip{min-height:36px;padding:6px 12px;cursor:pointer}
+.cl-q{width:100%;min-height:96px}
+/* Vorschläge */
+.cl-props{display:grid;gap:10px}
+.cl-prop{display:grid;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}
+.cl-prop.done{background:var(--wash);gap:2px;padding:10px 14px}
+.cl-prop-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.cl-prop-h b{font-weight:700;overflow-wrap:anywhere}
+.cl-prop-q{font:500 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--g1)}
+.cl-prop-z{margin:0;padding:0;list-style:none;display:grid;gap:3px;color:var(--ink2);font-size:.9rem;line-height:1.4}
+.cl-prop-z li{overflow-wrap:anywhere}
+.cl-prop-z li.mehr{color:var(--g1)}
+.cl-prop-b{display:flex;gap:10px;flex-wrap:wrap}
+.cl-prop-b .btn{flex:1 1 120px}
+/* Fehlerbehebung */
+details.cl-fix{border-top:1px solid var(--line)}
+details.cl-fix:first-of-type{border-top:0}
+details.cl-fix summary{display:flex;align-items:center;min-height:48px;font-weight:600;overflow-wrap:anywhere}
+details.cl-fix p{margin:0 0 12px;color:var(--ink2);line-height:1.5;overflow-wrap:anywhere}
+/* Einwilligungs-Sheet */
+.cl-optin{display:grid;gap:2px}
+.cl-optin h3{margin:16px 0 4px;font:600 .95rem var(--f-ui);letter-spacing:-.01em}
+.cl-optin p{margin:0 0 8px;line-height:1.5}
+.cl-optin .cl-btns{margin-top:12px}

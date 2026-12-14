@@ -1,0 +1,2472 @@
+{
+ "start": [
+  {
+   "name": "Beinpresse",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 125×12 erreicht, jetzt 130 kg × 9. Danach 120 kg × 12 (dein Gewicht vom letzten Mal, 1 Wdh mehr).",
+   "rmeta": "Pause 2:00",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "60"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "Aufwärmen, locker60 × 10",
+     "drops": []
+    },
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "90"
+     ],
+     "reps": [
+      "",
+      "5"
+     ],
+     "sub": "Aufwärmen, locker90 × 5",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "130"
+     ],
+     "reps": [
+      "",
+      "9"
+     ],
+     "sub": "zuletzt 125 × 12Ziel 130 × 9Obergrenze erreicht, nächste Gerätestufe.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "120"
+     ],
+     "reps": [
+      "",
+      "12"
+     ],
+     "sub": "zuletzt 120 × 11Ziel 120 × 12Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    },
+    {
+     "tag": "3",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "120"
+     ],
+     "reps": [
+      "",
+      "11"
+     ],
+     "sub": "zuletzt 120 × 10Ziel 120 × 11Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Beinstrecker",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 40×15 erreicht, jetzt 50 kg × 10. Sprung auf 50 kg ist groß (+25 %). Alternative: Dropsatz – 50 kg so viele Wdh wie sauber gehen, direkt danach 40 kg bis 1–2 Reserve. Danach 40 kg × 15 (Mitte 10–15 Wdh bei 1–2 Reserve).",
+   "rmeta": "Pause 1:30",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "20"
+     ],
+     "reps": [
+      "",
+      "8"
+     ],
+     "sub": "Aufwärmen, locker20 × 8",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "50"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 40 × 15Ziel 50 × 10Obergrenze erreicht, nächste Gerätestufe.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "40"
+     ],
+     "reps": [
+      "",
+      "15"
+     ],
+     "sub": "zuletzt 40 × 15Ziel 40 × 15Backoff: aus deinem Bestwert (40×15), Mitte 10–15 Wdh bei 2 Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Beinbeuger liegend",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 30×8 liegt unter 10–15 Wdh, darum 27,5 kg für 10 Wdh. Danach 27,5 kg × 10 (dein Gewicht vom letzten Mal, 1 Wdh mehr).",
+   "rmeta": "Pause 1:30",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "15"
+     ],
+     "reps": [
+      "",
+      "8"
+     ],
+     "sub": "Aufwärmen, locker15 × 8",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "27,5"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 30 × 8Ziel 27,5 × 10Bestwert liegt unter dem Bereich, Gewicht so, dass 10 Wdh gehen.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "27,5"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 27,5 × 9Ziel 27,5 × 10Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Pulldown breit",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 55×10 schlagen, Ziel 55 × 11. Danach 50 kg × 10 (dein Gewicht vom letzten Mal, 1 Wdh mehr).",
+   "rmeta": "Pause 2:00",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "30"
+     ],
+     "reps": [
+      "",
+      "8"
+     ],
+     "sub": "Aufwärmen, locker30 × 8",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "55"
+     ],
+     "reps": [
+      "",
+      "11"
+     ],
+     "sub": "zuletzt 55 × 10Ziel 55 × 11Bestwert um 1 Wdh schlagen.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "50"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 50 × 9Ziel 50 × 10Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    },
+    {
+     "tag": "3",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "50"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 50 × 9Ziel 50 × 10Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Rudern vertikal eng",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 52,5×8 schlagen, Ziel 52,5 × 9. Danach 50 kg × 9 (Mitte 6–12 Wdh bei 1–2 Reserve).",
+   "rmeta": "Pause 2:00",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "20"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "Aufwärmen, locker20 × 10",
+     "drops": []
+    },
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "30"
+     ],
+     "reps": [
+      "",
+      "5"
+     ],
+     "sub": "Aufwärmen, locker30 × 5",
+     "drops": []
+    },
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "40"
+     ],
+     "reps": [
+      "",
+      "3"
+     ],
+     "sub": "Aufwärmen, locker40 × 3",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "52,5"
+     ],
+     "reps": [
+      "",
+      "9"
+     ],
+     "sub": "zuletzt 52,5 × 8Ziel 52,5 × 9Bestwert um 1 Wdh schlagen.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "50"
+     ],
+     "reps": [
+      "",
+      "9"
+     ],
+     "sub": "zuletzt 50 × 8Ziel 50 × 9Backoff: aus deinem Bestwert (52,5×8), Mitte 6–12 Wdh bei 2 Reserve.",
+     "drops": []
+    },
+    {
+     "tag": "3",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "50"
+     ],
+     "reps": [
+      "",
+      "9"
+     ],
+     "sub": "zuletzt 50 × 8Ziel 50 × 9Backoff: aus deinem Bestwert (52,5×8), Mitte 6–12 Wdh bei 2 Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Klimmzug mit Band",
+   "sstag": null,
+   "aim": "Pro Satz 1 Wdh mehr. Schaffst du 12 Wdh, nächstes Mal ein leichteres Band.",
+   "rmeta": "Pause 2:00",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": null,
+     "reps": [
+      "",
+      "9"
+     ],
+     "sub": "zuletzt 8 Wdh, Band mittelZiel 9 Wdh, Band mittelEine Wdh mehr als letztes Mal.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": null,
+     "reps": [
+      "",
+      "8"
+     ],
+     "sub": "zuletzt 7 Wdh, Band mittelZiel 8 Wdh, Band mittelEine Wdh mehr als letztes Mal.",
+     "drops": []
+    },
+    {
+     "tag": "3",
+     "mini": false,
+     "on": false,
+     "kg": null,
+     "reps": [
+      "",
+      "7"
+     ],
+     "sub": "zuletzt 6 Wdh, Band mittelZiel 7 Wdh, Band mittelEine Wdh mehr als letztes Mal.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Brustmaschine eng",
+   "sstag": null,
+   "aim": "Satz 1: letzter Topsatz 42,5×9 schlagen, Ziel 42,5 × 10. Dein Bestwert 50×9 liegt länger zurück, darum zählt erst mal die letzte Einheit. Danach 40 kg × 10 (Mitte 6–12 Wdh bei 1–2 Reserve).",
+   "rmeta": "Pause 2:00",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "25"
+     ],
+     "reps": [
+      "",
+      "8"
+     ],
+     "sub": "Aufwärmen, locker25 × 8",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "42,5"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 42,5 × 9Ziel 42,5 × 10Letzten Topsatz um 1 Wdh schlagen.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "40"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 40 × 9Ziel 40 × 10Backoff: aus deinem letzten Topsatz (42,5×9), Mitte 6–12 Wdh bei 2 Reserve.",
+     "drops": []
+    },
+    {
+     "tag": "3",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "40"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 40 × 8Ziel 40 × 10Backoff: aus deinem letzten Topsatz (42,5×9), Mitte 6–12 Wdh bei 2 Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Aufrechtes Rudern Kabel",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 20×14 schlagen, Ziel 20 × 15. Danach 17,5 kg × 14 (dein Gewicht vom letzten Mal, 1 Wdh mehr).",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "12,5"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "Aufwärmen, locker12,5 × 10",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "20"
+     ],
+     "reps": [
+      "",
+      "15"
+     ],
+     "sub": "zuletzt 20 × 14Ziel 20 × 15Bestwert um 1 Wdh schlagen.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "17,5"
+     ],
+     "reps": [
+      "",
+      "14"
+     ],
+     "sub": "zuletzt 17,5 × 13Ziel 17,5 × 14Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    },
+    {
+     "tag": "3",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "17,5"
+     ],
+     "reps": [
+      "",
+      "14"
+     ],
+     "sub": "zuletzt 17,5 × 13Ziel 17,5 × 14Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Facepull",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 25×15 erreicht, jetzt 30 kg × 10. Sprung auf 30 kg ist groß (+20 %). Alternative: Dropsatz – 30 kg so viele Wdh wie sauber gehen, direkt danach 25 kg bis 1–2 Reserve. Danach 25 kg × 13 (Mitte 10–15 Wdh bei 1–2 Reserve).",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "30"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 25 × 15Ziel 30 × 10Obergrenze erreicht, nächste Gerätestufe.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "25"
+     ],
+     "reps": [
+      "",
+      "13"
+     ],
+     "sub": "zuletzt 20 × 15Ziel 25 × 13Backoff: aus deinem Bestwert (25×15), Mitte 10–15 Wdh bei 2 Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Scaption Kabel",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 6,3×12 erreicht, jetzt 7,5 kg × 10. Sprung auf 7,5 kg ist groß (+20 %). Alternative: Dropsatz – 7,5 kg so viele Wdh wie sauber gehen, direkt danach 6,3 kg bis 1–2 Reserve. Danach 5 kg × 13 (dein Gewicht vom letzten Mal, 1 Wdh mehr).",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "7,5"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 6,3 × 12Ziel 7,5 × 10Obergrenze erreicht, nächste Gerätestufe.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "5"
+     ],
+     "reps": [
+      "",
+      "13"
+     ],
+     "sub": "zuletzt 5 × 12Ziel 5 × 13Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Kurzhantel Seitheben",
+   "sstag": null,
+   "aim": "Myo-Reps: Aktivierung 8 kg × 20, 1 Wdh vor dem Versagen. Dann 3–5 Atemzüge (ca. 15 s) Pause, Mini-Sätze à 5 Wdh mit gleichem Gewicht. Aufhören, sobald du die Wdh des ersten Mini-Satzes nicht mehr schaffst.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "A",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "8"
+     ],
+     "reps": [
+      "",
+      "20"
+     ],
+     "sub": "zuletzt 8 × 19Ziel 8 × 20Aktivierung: eine Wdh mehr als letztes Mal (bis 20), danach mehr Gewicht.",
+     "drops": []
+    },
+    {
+     "tag": "M",
+     "mini": true,
+     "on": false,
+     "kg": [
+      "",
+      "8"
+     ],
+     "reps": [
+      "",
+      "5"
+     ],
+     "sub": "zuletzt 8 × 5Ziel 8 × 5Mini-Satz: gleiches Gewicht wie die Aktivierung, nach etwa 15 s Pause.",
+     "drops": []
+    },
+    {
+     "tag": "M",
+     "mini": true,
+     "on": false,
+     "kg": [
+      "",
+      "8"
+     ],
+     "reps": [
+      "",
+      "5"
+     ],
+     "sub": "zuletzt 8 × 4Ziel 8 × 5Mini-Satz: gleiches Gewicht wie die Aktivierung, nach etwa 15 s Pause.",
+     "drops": []
+    },
+    {
+     "tag": "M",
+     "mini": true,
+     "on": false,
+     "kg": [
+      "",
+      "8"
+     ],
+     "reps": [
+      "",
+      "5"
+     ],
+     "sub": "zuletzt 8 × 3Ziel 8 × 5Mini-Satz: gleiches Gewicht wie die Aktivierung, nach etwa 15 s Pause.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Bizeps Curl Kabel",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 20×13 schlagen, Ziel 20 × 14. Dann direkt 17,5 kg × 12. Danach nochmal 20 kg × 13 (gerader Satz).",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "20"
+     ],
+     "reps": [
+      "",
+      "14"
+     ],
+     "sub": "zuletzt 20 × 13 → 15×11Ziel 20 × 14Bestwert um 1 Wdh schlagen.",
+     "drops": [
+      {
+       "kg": [
+        "",
+        "17,5"
+       ],
+       "reps": [
+        "",
+        "12"
+       ]
+      }
+     ]
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "20"
+     ],
+     "reps": [
+      "",
+      "13"
+     ],
+     "sub": "zuletzt 20 × 12 → 15×9Ziel 20 × 13Gerader Satz: gleiches Gewicht wie Satz 1, höchstens so viele Wdh wie Satz 1.",
+     "drops": [
+      {
+       "kg": [
+        "",
+        "17,5"
+       ],
+       "reps": [
+        "",
+        "12"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Trizeps Pushdown Seil",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 25×13 schlagen, Ziel 25 × 14. Dann direkt 22,5 kg × 12, dann 20 kg × 11. Danach nochmal 25 kg × 13 (gerader Satz).",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "25"
+     ],
+     "reps": [
+      "",
+      "14"
+     ],
+     "sub": "zuletzt 25 × 13 → 20×11 → 15×10Ziel 25 × 14Bestwert um 1 Wdh schlagen.",
+     "drops": [
+      {
+       "kg": [
+        "",
+        "22,5"
+       ],
+       "reps": [
+        "",
+        "12"
+       ]
+      },
+      {
+       "kg": [
+        "",
+        "20"
+       ],
+       "reps": [
+        "",
+        "11"
+       ]
+      }
+     ]
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "25"
+     ],
+     "reps": [
+      "",
+      "13"
+     ],
+     "sub": "zuletzt 25 × 12 → 20×10 → 15×9Ziel 25 × 13Gerader Satz: gleiches Gewicht wie Satz 1, höchstens so viele Wdh wie Satz 1.",
+     "drops": [
+      {
+       "kg": [
+        "",
+        "22,5"
+       ],
+       "reps": [
+        "",
+        "12"
+       ]
+      },
+      {
+       "kg": [
+        "",
+        "20"
+       ],
+       "reps": [
+        "",
+        "11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hammer Curl",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 14×13 schlagen, Ziel 14 × 14. Danach nochmal 14 kg × 13 (gerader Satz).",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "14"
+     ],
+     "reps": [
+      "",
+      "14"
+     ],
+     "sub": "zuletzt 14 × 13Ziel 14 × 14Bestwert um 1 Wdh schlagen.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "14"
+     ],
+     "reps": [
+      "",
+      "13"
+     ],
+     "sub": "zuletzt 14 × 12Ziel 14 × 13Gerader Satz: gleiches Gewicht wie Satz 1, höchstens so viele Wdh wie Satz 1.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Rückenstrecker",
+   "sstag": null,
+   "aim": "Ab 15 Wdh kommt Zusatzgewicht dazu: 2,5 kg, Ziel 12 Wdh.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "2,5"
+     ],
+     "reps": [
+      "",
+      "12"
+     ],
+     "sub": "zuletzt 15 WdhZiel 12 Wdh, +2,5 kg15 Wdh erreicht: Zusatzgewicht 2,5 kg, Ziel 12 Wdh.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "0"
+     ],
+     "reps": [
+      "",
+      "15"
+     ],
+     "sub": "zuletzt 14 WdhZiel 15 WdhEine Wdh mehr als letztes Mal.",
+     "drops": []
+    },
+    {
+     "tag": "3",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "0"
+     ],
+     "reps": [
+      "",
+      "13"
+     ],
+     "sub": "zuletzt 12 WdhZiel 13 WdhEine Wdh mehr als letztes Mal.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Plank",
+   "sstag": null,
+   "aim": "Pro Satz 5 Sekunden länger als letztes Mal.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": null,
+     "reps": [
+      "",
+      "65"
+     ],
+     "sub": "zuletzt 60 sZiel 65 s5 Sekunden länger als letztes Mal.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": null,
+     "reps": [
+      "",
+      "55"
+     ],
+     "sub": "zuletzt 50 sZiel 55 s5 Sekunden länger als letztes Mal.",
+     "drops": []
+    }
+   ]
+  }
+ ],
+ "nachPulldown": [
+  {
+   "name": "Beinpresse",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 125×12 erreicht, jetzt 130 kg × 9. Danach 120 kg × 12 (dein Gewicht vom letzten Mal, 1 Wdh mehr).",
+   "rmeta": "Pause 2:00",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "60"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "Aufwärmen, locker60 × 10",
+     "drops": []
+    },
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "90"
+     ],
+     "reps": [
+      "",
+      "5"
+     ],
+     "sub": "Aufwärmen, locker90 × 5",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "130"
+     ],
+     "reps": [
+      "",
+      "9"
+     ],
+     "sub": "zuletzt 125 × 12Ziel 130 × 9Obergrenze erreicht, nächste Gerätestufe.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "120"
+     ],
+     "reps": [
+      "",
+      "12"
+     ],
+     "sub": "zuletzt 120 × 11Ziel 120 × 12Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    },
+    {
+     "tag": "3",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "120"
+     ],
+     "reps": [
+      "",
+      "11"
+     ],
+     "sub": "zuletzt 120 × 10Ziel 120 × 11Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Beinstrecker",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 40×15 erreicht, jetzt 50 kg × 10. Sprung auf 50 kg ist groß (+25 %). Alternative: Dropsatz – 50 kg so viele Wdh wie sauber gehen, direkt danach 40 kg bis 1–2 Reserve. Danach 40 kg × 15 (Mitte 10–15 Wdh bei 1–2 Reserve).",
+   "rmeta": "Pause 1:30",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "20"
+     ],
+     "reps": [
+      "",
+      "8"
+     ],
+     "sub": "Aufwärmen, locker20 × 8",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "50"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 40 × 15Ziel 50 × 10Obergrenze erreicht, nächste Gerätestufe.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "40"
+     ],
+     "reps": [
+      "",
+      "15"
+     ],
+     "sub": "zuletzt 40 × 15Ziel 40 × 15Backoff: aus deinem Bestwert (40×15), Mitte 10–15 Wdh bei 2 Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Beinbeuger liegend",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 30×8 liegt unter 10–15 Wdh, darum 27,5 kg für 10 Wdh. Danach 27,5 kg × 10 (dein Gewicht vom letzten Mal, 1 Wdh mehr).",
+   "rmeta": "Pause 1:30",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "15"
+     ],
+     "reps": [
+      "",
+      "8"
+     ],
+     "sub": "Aufwärmen, locker15 × 8",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "27,5"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 30 × 8Ziel 27,5 × 10Bestwert liegt unter dem Bereich, Gewicht so, dass 10 Wdh gehen.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "27,5"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 27,5 × 9Ziel 27,5 × 10Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Pulldown breit",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 55×10 schlagen, Ziel 55 × 11. Danach 50 kg × 10 (dein Gewicht vom letzten Mal, 1 Wdh mehr).",
+   "rmeta": "Pause 2:00",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": true,
+     "kg": [
+      "30",
+      "30"
+     ],
+     "reps": [
+      "8",
+      "8"
+     ],
+     "sub": "Aufwärmen, locker30 × 8",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": true,
+     "kg": [
+      "55",
+      "55"
+     ],
+     "reps": [
+      "11",
+      "11"
+     ],
+     "sub": "zuletzt 55 × 10Ziel 55 × 11Bestwert um 1 Wdh schlagen.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": true,
+     "kg": [
+      "50",
+      "50"
+     ],
+     "reps": [
+      "10",
+      "10"
+     ],
+     "sub": "zuletzt 50 × 9Ziel 50 × 10 (an Satz 1 angepasst)Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    },
+    {
+     "tag": "3",
+     "mini": false,
+     "on": true,
+     "kg": [
+      "50",
+      "50"
+     ],
+     "reps": [
+      "10",
+      "10"
+     ],
+     "sub": "zuletzt 50 × 9Ziel 50 × 10 (an Satz 1 angepasst)Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Rudern vertikal eng",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 52,5×8 (bei 0 Sätzen davor) – heute mit 3 Sätzen davor (Latissimus) gleichwertig: Ziel 50 × 7 (Vorermüdung −9 %, Annahme f = 3 %). Danach 50 kg × 5 (dein Gewicht vom letzten Mal, Wdh wegen Vorermüdung −9 %).",
+   "rmeta": "Pause 2:00",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "20"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "Aufwärmen, locker20 × 10",
+     "drops": []
+    },
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "30"
+     ],
+     "reps": [
+      "",
+      "5"
+     ],
+     "sub": "Aufwärmen, locker30 × 5",
+     "drops": []
+    },
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "40"
+     ],
+     "reps": [
+      "",
+      "3"
+     ],
+     "sub": "Aufwärmen, locker40 × 3",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "50"
+     ],
+     "reps": [
+      "",
+      "7"
+     ],
+     "sub": "zuletzt 52,5 × 8Ziel 50 × 7 (Vorerm. −9 %)Bestwert um 1 Wdh schlagen, −9 % wegen Vorermüdung.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "50"
+     ],
+     "reps": [
+      "",
+      "5"
+     ],
+     "sub": "zuletzt 50 × 8Ziel 50 × 5 (Vorerm. −9 %)Backoff: dein Gewicht an dieser Stelle vom letzten Mal, −9 % wegen Vorermüdung.",
+     "drops": []
+    },
+    {
+     "tag": "3",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "50"
+     ],
+     "reps": [
+      "",
+      "5"
+     ],
+     "sub": "zuletzt 50 × 8Ziel 50 × 5 (Vorerm. −9 %)Backoff: dein Gewicht an dieser Stelle vom letzten Mal, −9 % wegen Vorermüdung.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Klimmzug mit Band",
+   "sstag": null,
+   "aim": "Pro Satz 1 Wdh mehr. Schaffst du 12 Wdh, nächstes Mal ein leichteres Band.",
+   "rmeta": "Pause 2:00",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": null,
+     "reps": [
+      "",
+      "9"
+     ],
+     "sub": "zuletzt 8 Wdh, Band mittelZiel 9 Wdh, Band mittelEine Wdh mehr als letztes Mal.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": null,
+     "reps": [
+      "",
+      "8"
+     ],
+     "sub": "zuletzt 7 Wdh, Band mittelZiel 8 Wdh, Band mittelEine Wdh mehr als letztes Mal.",
+     "drops": []
+    },
+    {
+     "tag": "3",
+     "mini": false,
+     "on": false,
+     "kg": null,
+     "reps": [
+      "",
+      "7"
+     ],
+     "sub": "zuletzt 6 Wdh, Band mittelZiel 7 Wdh, Band mittelEine Wdh mehr als letztes Mal.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Brustmaschine eng",
+   "sstag": null,
+   "aim": "Satz 1: letzter Topsatz 42,5×9 schlagen, Ziel 42,5 × 10. Dein Bestwert 50×9 liegt länger zurück, darum zählt erst mal die letzte Einheit. Danach 40 kg × 10 (Mitte 6–12 Wdh bei 1–2 Reserve).",
+   "rmeta": "Pause 2:00",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "25"
+     ],
+     "reps": [
+      "",
+      "8"
+     ],
+     "sub": "Aufwärmen, locker25 × 8",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "42,5"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 42,5 × 9Ziel 42,5 × 10Letzten Topsatz um 1 Wdh schlagen.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "40"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 40 × 9Ziel 40 × 10Backoff: aus deinem letzten Topsatz (42,5×9), Mitte 6–12 Wdh bei 2 Reserve.",
+     "drops": []
+    },
+    {
+     "tag": "3",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "40"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 40 × 8Ziel 40 × 10Backoff: aus deinem letzten Topsatz (42,5×9), Mitte 6–12 Wdh bei 2 Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Aufrechtes Rudern Kabel",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 20×14 schlagen, Ziel 20 × 15. Danach 17,5 kg × 14 (dein Gewicht vom letzten Mal, 1 Wdh mehr).",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "12,5"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "Aufwärmen, locker12,5 × 10",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "20"
+     ],
+     "reps": [
+      "",
+      "15"
+     ],
+     "sub": "zuletzt 20 × 14Ziel 20 × 15Bestwert um 1 Wdh schlagen.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "17,5"
+     ],
+     "reps": [
+      "",
+      "14"
+     ],
+     "sub": "zuletzt 17,5 × 13Ziel 17,5 × 14Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    },
+    {
+     "tag": "3",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "17,5"
+     ],
+     "reps": [
+      "",
+      "14"
+     ],
+     "sub": "zuletzt 17,5 × 13Ziel 17,5 × 14Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Facepull",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 25×15 erreicht, jetzt 30 kg × 10. Sprung auf 30 kg ist groß (+20 %). Alternative: Dropsatz – 30 kg so viele Wdh wie sauber gehen, direkt danach 25 kg bis 1–2 Reserve. Danach 25 kg × 13 (Mitte 10–15 Wdh bei 1–2 Reserve).",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "30"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 25 × 15Ziel 30 × 10Obergrenze erreicht, nächste Gerätestufe.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "25"
+     ],
+     "reps": [
+      "",
+      "13"
+     ],
+     "sub": "zuletzt 20 × 15Ziel 25 × 13Backoff: aus deinem Bestwert (25×15), Mitte 10–15 Wdh bei 2 Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Scaption Kabel",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 6,3×12 erreicht, jetzt 7,5 kg × 10. Sprung auf 7,5 kg ist groß (+20 %). Alternative: Dropsatz – 7,5 kg so viele Wdh wie sauber gehen, direkt danach 6,3 kg bis 1–2 Reserve. Danach 5 kg × 13 (dein Gewicht vom letzten Mal, 1 Wdh mehr).",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "7,5"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 6,3 × 12Ziel 7,5 × 10Obergrenze erreicht, nächste Gerätestufe.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "5"
+     ],
+     "reps": [
+      "",
+      "13"
+     ],
+     "sub": "zuletzt 5 × 12Ziel 5 × 13Backoff: dein Gewicht an dieser Stelle vom letzten Mal, 1 Wdh mehr.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Kurzhantel Seitheben",
+   "sstag": null,
+   "aim": "Myo-Reps: Aktivierung 8 kg × 20, 1 Wdh vor dem Versagen. Dann 3–5 Atemzüge (ca. 15 s) Pause, Mini-Sätze à 5 Wdh mit gleichem Gewicht. Aufhören, sobald du die Wdh des ersten Mini-Satzes nicht mehr schaffst.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "A",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "8"
+     ],
+     "reps": [
+      "",
+      "20"
+     ],
+     "sub": "zuletzt 8 × 19Ziel 8 × 20Aktivierung: eine Wdh mehr als letztes Mal (bis 20), danach mehr Gewicht.",
+     "drops": []
+    },
+    {
+     "tag": "M",
+     "mini": true,
+     "on": false,
+     "kg": [
+      "",
+      "8"
+     ],
+     "reps": [
+      "",
+      "5"
+     ],
+     "sub": "zuletzt 8 × 5Ziel 8 × 5Mini-Satz: gleiches Gewicht wie die Aktivierung, nach etwa 15 s Pause.",
+     "drops": []
+    },
+    {
+     "tag": "M",
+     "mini": true,
+     "on": false,
+     "kg": [
+      "",
+      "8"
+     ],
+     "reps": [
+      "",
+      "5"
+     ],
+     "sub": "zuletzt 8 × 4Ziel 8 × 5Mini-Satz: gleiches Gewicht wie die Aktivierung, nach etwa 15 s Pause.",
+     "drops": []
+    },
+    {
+     "tag": "M",
+     "mini": true,
+     "on": false,
+     "kg": [
+      "",
+      "8"
+     ],
+     "reps": [
+      "",
+      "5"
+     ],
+     "sub": "zuletzt 8 × 3Ziel 8 × 5Mini-Satz: gleiches Gewicht wie die Aktivierung, nach etwa 15 s Pause.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Bizeps Curl Kabel",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 20×13 schlagen, Ziel 20 × 14. Dann direkt 17,5 kg × 12. Danach nochmal 20 kg × 13 (gerader Satz).",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "20"
+     ],
+     "reps": [
+      "",
+      "14"
+     ],
+     "sub": "zuletzt 20 × 13 → 15×11Ziel 20 × 14Bestwert um 1 Wdh schlagen.",
+     "drops": [
+      {
+       "kg": [
+        "",
+        "17,5"
+       ],
+       "reps": [
+        "",
+        "12"
+       ]
+      }
+     ]
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "20"
+     ],
+     "reps": [
+      "",
+      "13"
+     ],
+     "sub": "zuletzt 20 × 12 → 15×9Ziel 20 × 13Gerader Satz: gleiches Gewicht wie Satz 1, höchstens so viele Wdh wie Satz 1.",
+     "drops": [
+      {
+       "kg": [
+        "",
+        "17,5"
+       ],
+       "reps": [
+        "",
+        "12"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Trizeps Pushdown Seil",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 25×13 schlagen, Ziel 25 × 14. Dann direkt 22,5 kg × 12, dann 20 kg × 11. Danach nochmal 25 kg × 13 (gerader Satz).",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "25"
+     ],
+     "reps": [
+      "",
+      "14"
+     ],
+     "sub": "zuletzt 25 × 13 → 20×11 → 15×10Ziel 25 × 14Bestwert um 1 Wdh schlagen.",
+     "drops": [
+      {
+       "kg": [
+        "",
+        "22,5"
+       ],
+       "reps": [
+        "",
+        "12"
+       ]
+      },
+      {
+       "kg": [
+        "",
+        "20"
+       ],
+       "reps": [
+        "",
+        "11"
+       ]
+      }
+     ]
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "25"
+     ],
+     "reps": [
+      "",
+      "13"
+     ],
+     "sub": "zuletzt 25 × 12 → 20×10 → 15×9Ziel 25 × 13Gerader Satz: gleiches Gewicht wie Satz 1, höchstens so viele Wdh wie Satz 1.",
+     "drops": [
+      {
+       "kg": [
+        "",
+        "22,5"
+       ],
+       "reps": [
+        "",
+        "12"
+       ]
+      },
+      {
+       "kg": [
+        "",
+        "20"
+       ],
+       "reps": [
+        "",
+        "11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hammer Curl",
+   "sstag": null,
+   "aim": "Satz 1: Bestwert 14×13 schlagen, Ziel 14 × 14. Danach nochmal 14 kg × 13 (gerader Satz).",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "14"
+     ],
+     "reps": [
+      "",
+      "14"
+     ],
+     "sub": "zuletzt 14 × 13Ziel 14 × 14Bestwert um 1 Wdh schlagen.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "14"
+     ],
+     "reps": [
+      "",
+      "13"
+     ],
+     "sub": "zuletzt 14 × 12Ziel 14 × 13Gerader Satz: gleiches Gewicht wie Satz 1, höchstens so viele Wdh wie Satz 1.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Rückenstrecker",
+   "sstag": null,
+   "aim": "Ab 15 Wdh kommt Zusatzgewicht dazu: 2,5 kg, Ziel 12 Wdh.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "2,5"
+     ],
+     "reps": [
+      "",
+      "12"
+     ],
+     "sub": "zuletzt 15 WdhZiel 12 Wdh, +2,5 kg15 Wdh erreicht: Zusatzgewicht 2,5 kg, Ziel 12 Wdh.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "0"
+     ],
+     "reps": [
+      "",
+      "15"
+     ],
+     "sub": "zuletzt 14 WdhZiel 15 WdhEine Wdh mehr als letztes Mal.",
+     "drops": []
+    },
+    {
+     "tag": "3",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "0"
+     ],
+     "reps": [
+      "",
+      "13"
+     ],
+     "sub": "zuletzt 12 WdhZiel 13 WdhEine Wdh mehr als letztes Mal.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Plank",
+   "sstag": null,
+   "aim": "Pro Satz 5 Sekunden länger als letztes Mal.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": null,
+     "reps": [
+      "",
+      "65"
+     ],
+     "sub": "zuletzt 60 sZiel 65 s5 Sekunden länger als letztes Mal.",
+     "drops": []
+    },
+    {
+     "tag": "2",
+     "mini": false,
+     "on": false,
+     "kg": null,
+     "reps": [
+      "",
+      "55"
+     ],
+     "sub": "zuletzt 50 sZiel 55 s5 Sekunden länger als letztes Mal.",
+     "drops": []
+    }
+   ]
+  }
+ ],
+ "live": {
+  "name": "Aufrechtes Rudern Kabel",
+  "sstag": null,
+  "aim": "Satz 1: Bestwert 20×14 schlagen, Ziel 20 × 15. Danach 22,5 kg × 10 (Mitte 10–15 Wdh bei 1–2 Reserve, an Satz 1 angepasst).",
+  "rmeta": "Pause 1:15",
+  "sets": [
+   {
+    "tag": "W",
+    "mini": false,
+    "on": false,
+    "kg": [
+     "",
+     "12,5"
+    ],
+    "reps": [
+     "",
+     "10"
+    ],
+    "sub": "Aufwärmen, locker12,5 × 10",
+    "drops": []
+   },
+   {
+    "tag": "1",
+    "mini": false,
+    "on": false,
+    "kg": [
+     "25",
+     "20"
+    ],
+    "reps": [
+     "12",
+     "15"
+    ],
+    "sub": "zuletzt 20 × 14Ziel 20 × 15Bestwert um 1 Wdh schlagen.",
+    "drops": []
+   },
+   {
+    "tag": "2",
+    "mini": false,
+    "on": false,
+    "kg": [
+     "",
+     "22,5"
+    ],
+    "reps": [
+     "",
+     "10"
+    ],
+    "sub": "zuletzt 17,5 × 13Ziel 22,5 × 10 (an Satz 1 angepasst)Backoff: aus Satz 1 heute (25×12) berechnet, Ziel Mitte des Bereichs mit 2 Wdh Reserve.",
+    "drops": []
+   },
+   {
+    "tag": "3",
+    "mini": false,
+    "on": false,
+    "kg": [
+     "",
+     "22,5"
+    ],
+    "reps": [
+     "",
+     "10"
+    ],
+    "sub": "zuletzt 17,5 × 13Ziel 22,5 × 10 (an Satz 1 angepasst)Backoff: aus Satz 1 heute (25×12) berechnet, Ziel Mitte des Bereichs mit 2 Wdh Reserve.",
+    "drops": []
+   }
+  ]
+ },
+ "deload": [
+  {
+   "name": "Beinpresse",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 110 × 12, 3–4 Wdh Reserve, kein Backoff.",
+   "rmeta": "Pause 2:00",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "60"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "Aufwärmen, locker60 × 10",
+     "drops": []
+    },
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "90"
+     ],
+     "reps": [
+      "",
+      "5"
+     ],
+     "sub": "Aufwärmen, locker90 × 5",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "110"
+     ],
+     "reps": [
+      "",
+      "12"
+     ],
+     "sub": "zuletzt 125 × 12Ziel 110 × 12Leichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Beinstrecker",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 30 × 15, 3–4 Wdh Reserve, kein Backoff.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "20"
+     ],
+     "reps": [
+      "",
+      "8"
+     ],
+     "sub": "Aufwärmen, locker20 × 8",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "30"
+     ],
+     "reps": [
+      "",
+      "15"
+     ],
+     "sub": "zuletzt 40 × 15Ziel 30 × 15Leichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Beinbeuger liegend",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 25 × 10, 3–4 Wdh Reserve, kein Backoff.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "15"
+     ],
+     "reps": [
+      "",
+      "8"
+     ],
+     "sub": "Aufwärmen, locker15 × 8",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "25"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 30 × 8Ziel 25 × 10Leichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Pulldown breit",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 47,5 × 10, 3–4 Wdh Reserve, kein Backoff.",
+   "rmeta": "Pause 2:00",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "30"
+     ],
+     "reps": [
+      "",
+      "8"
+     ],
+     "sub": "Aufwärmen, locker30 × 8",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "47,5"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "zuletzt 55 × 10Ziel 47,5 × 10Leichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Rudern vertikal eng",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 45 × 8, 3–4 Wdh Reserve, kein Backoff.",
+   "rmeta": "Pause 2:00",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "20"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "Aufwärmen, locker20 × 10",
+     "drops": []
+    },
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "30"
+     ],
+     "reps": [
+      "",
+      "5"
+     ],
+     "sub": "Aufwärmen, locker30 × 5",
+     "drops": []
+    },
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "40"
+     ],
+     "reps": [
+      "",
+      "3"
+     ],
+     "sub": "Aufwärmen, locker40 × 3",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "45"
+     ],
+     "reps": [
+      "",
+      "8"
+     ],
+     "sub": "zuletzt 52,5 × 8Ziel 45 × 8Leichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Klimmzug mit Band",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 8 Wdh, Band mittel, 3–4 Wdh Reserve, keine Mini-Sätze, nicht steigern.",
+   "rmeta": "Pause 2:00",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": null,
+     "reps": [
+      "",
+      "8"
+     ],
+     "sub": "zuletzt 8 Wdh, Band mittelZiel 8 Wdh, Band mittelLeichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Brustmaschine eng",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 37,5 × 9, 3–4 Wdh Reserve, kein Backoff. Dein Bestwert 50×9 liegt länger zurück, darum zählt erst mal die letzte Einheit.",
+   "rmeta": "Pause 2:00",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "25"
+     ],
+     "reps": [
+      "",
+      "8"
+     ],
+     "sub": "Aufwärmen, locker25 × 8",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "37,5"
+     ],
+     "reps": [
+      "",
+      "9"
+     ],
+     "sub": "zuletzt 42,5 × 9Ziel 37,5 × 9Leichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Aufrechtes Rudern Kabel",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 17,5 × 14, 3–4 Wdh Reserve, kein Backoff.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "W",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "12,5"
+     ],
+     "reps": [
+      "",
+      "10"
+     ],
+     "sub": "Aufwärmen, locker12,5 × 10",
+     "drops": []
+    },
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "17,5"
+     ],
+     "reps": [
+      "",
+      "14"
+     ],
+     "sub": "zuletzt 20 × 14Ziel 17,5 × 14Leichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Facepull",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 20 × 15, 3–4 Wdh Reserve, kein Backoff.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "20"
+     ],
+     "reps": [
+      "",
+      "15"
+     ],
+     "sub": "zuletzt 25 × 15Ziel 20 × 15Leichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Scaption Kabel",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 5 × 12, 3–4 Wdh Reserve, kein Backoff.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "5"
+     ],
+     "reps": [
+      "",
+      "12"
+     ],
+     "sub": "zuletzt 6,3 × 12Ziel 5 × 12Leichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Kurzhantel Seitheben",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 8 kg × 15, 3–4 Wdh Reserve, keine Mini-Sätze, nicht steigern.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "A",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "8"
+     ],
+     "reps": [
+      "",
+      "15"
+     ],
+     "sub": "zuletzt 8 × 19Ziel 8 × 15Leichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Bizeps Curl Kabel",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 17,5 × 13, 3–4 Wdh Reserve, kein Backoff.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "17,5"
+     ],
+     "reps": [
+      "",
+      "13"
+     ],
+     "sub": "zuletzt 20 × 13 → 15×11Ziel 17,5 × 13Leichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Trizeps Pushdown Seil",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 22,5 × 13, 3–4 Wdh Reserve, kein Backoff.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "22,5"
+     ],
+     "reps": [
+      "",
+      "13"
+     ],
+     "sub": "zuletzt 25 × 13 → 20×11 → 15×10Ziel 22,5 × 13Leichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Hammer Curl",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 12 × 13, 3–4 Wdh Reserve, kein Backoff.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "12"
+     ],
+     "reps": [
+      "",
+      "13"
+     ],
+     "sub": "zuletzt 14 × 13Ziel 12 × 13Leichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Rückenstrecker",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 15 Wdh, 3–4 Wdh Reserve, keine Mini-Sätze, nicht steigern.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": [
+      "",
+      "0"
+     ],
+     "reps": [
+      "",
+      "15"
+     ],
+     "sub": "zuletzt 15 WdhZiel 15 WdhLeichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  },
+  {
+   "name": "Plank",
+   "sstag": null,
+   "aim": "Deload: 1 Satz 60 s, 3–4 Wdh Reserve, keine Mini-Sätze, nicht steigern.",
+   "rmeta": "Pause 1:15",
+   "sets": [
+    {
+     "tag": "1",
+     "mini": false,
+     "on": false,
+     "kg": null,
+     "reps": [
+      "",
+      "60"
+     ],
+     "sub": "zuletzt 60 sZiel 60 sLeichte Woche: nicht steigern, Technik sauber, 3–4 Wdh Reserve.",
+     "drops": []
+    }
+   ]
+  }
+ ]
+}

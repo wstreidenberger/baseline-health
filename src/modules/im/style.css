@@ -1,0 +1,44 @@
+/* Import, Sicherung und Erststart: gemeinsame Komponenten aus components.css, hier nur Anordnung und Feinschliff. */
+.wrap{display:flex;flex-direction:column;gap:16px;padding:0 0 4px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{display:flex;flex-direction:column;gap:12px}
+.card>*{margin-block:0}
+.sec{margin:0;font-size:1.2rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+.intro{border-color:var(--accent);background:linear-gradient(160deg,var(--accent-l),transparent 62%),var(--surface)}
+.intro .eyebrow{color:var(--accent-t)}
+.intro .title{margin:0;font-size:1.6rem;line-height:1.15;letter-spacing:-.025em}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.row.two{margin-top:0}
+.row.two>.btn{flex:1 1 140px}
+@media (max-width:560px){.row>.btn{flex:1 1 100%}.row.two>.btn{flex:1 1 140px}}
+
+/* Auswahl und Bestätigung: Beschriftung ist das Tippziel, das Kästchen kommt aus components.css */
+.check{display:flex;gap:12px;align-items:center;min-height:44px;color:var(--ink2);font-size:.95rem;line-height:1.4;cursor:pointer}
+.radios{display:flex;flex-direction:column;gap:10px}
+.radio{display:flex;gap:14px;align-items:flex-start;min-height:44px;padding:12px 14px;border:1.5px solid var(--line2);border-radius:14px;background:var(--wash);cursor:pointer;transition:border-color .15s,background .15s}
+.radio:has(input:checked){border-color:var(--accent);background:var(--accent-l)}
+.radio span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.radio b{font-weight:700;letter-spacing:-.01em}
+.radio small{color:var(--g1);font-size:.88rem;line-height:1.4}
+.radio:has(input:checked) small{color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+@media (max-width:420px){.grid2{grid-template-columns:minmax(0,1fr)}}
+
+/* Vorschau der Datei: Bereich links, Einträge rechts, Summe in der Fußzeile */
+.scroll{overflow-x:auto;margin-inline:-4px;padding-inline:4px}
+.table td.n,.table th.n{white-space:nowrap;padding-left:16px}
+.table td{overflow-wrap:anywhere}
+.table tfoot td{border-top:1.5px solid var(--line2);border-bottom:0;padding-top:12px}
+.tag{display:block;font-family:var(--f-mono);font-size:.7rem;color:var(--g1);margin-top:2px;letter-spacing:.02em}
+
+/* Fortschritt und Ergebnis */
+.prog{height:16px}
+#l-text{font:500 .85rem var(--f-mono);letter-spacing:.01em}
+.list{gap:0}
+.list .item{align-items:center;min-height:0;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;font-size:.95rem}
+.list .item:last-child{border-bottom:0}
+.list .item b{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:500}
+.list .item small{display:block;color:var(--g1);font-family:var(--f-mono);font-size:.74rem;margin-top:2px}
+.list .item .btn{flex:none}
+.list .item>div{min-width:0;overflow-wrap:anywhere}
+#export-info{padding:10px 12px;background:var(--wash);border:1.5px solid var(--line);border-radius:10px;overflow-wrap:anywhere}

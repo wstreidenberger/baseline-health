@@ -1,0 +1,202 @@
+{
+ "_kommentar": "Acht erfundene Muse-Schlafnächte (eeg_sitzungen, Form nach PLAN-EEG-SCHLAF 1.2) plus eine Meditation; Zahlen frei erfunden, nicht aus echten Messungen. Aufwachtage 22.12.2025–10.01.2026 passen zu sleep-nights-hc.json (07.01. echte Gerätenacht) und den zwölf synthetischen Fitbit-Nächten 26.12.–06.01. aus pz-nights.spec.mjs (23:00–07:00 MEZ). Ohne Gerätenacht: 22.12. und 10.01.; zu kurz (unter 180 min im Bett): 04.01.; 31.12.–02.01. und 28.12. mit Gerätenacht. Zeitzone: MEZ.",
+ "now": "2026-01-10T12:00:00+01:00",
+ "docs": [
+  {
+   "id": "2025-12-21T2240",
+   "datum": "2025-12-21",
+   "zeit": "22:40",
+   "t": 1766353200000,
+   "dauer_min": 495,
+   "art": "schlaf",
+   "quelle": "manuell",
+   "geraet": "muse_s",
+   "schlaf": {
+    "score": 71,
+    "intensitaet": 48,
+    "aufwachtag": "2025-12-22",
+    "start": 1766353200000,
+    "ende": 1766382900000,
+    "bett_min": 495,
+    "schlaf_min": 437,
+    "tief": 52,
+    "rem": 95,
+    "leicht": 290,
+    "wach": 40
+   }
+  },
+  {
+   "id": "2025-12-27T2255",
+   "datum": "2025-12-27",
+   "zeit": "22:55",
+   "t": 1766872500000,
+   "dauer_min": 465,
+   "art": "schlaf",
+   "quelle": "manuell",
+   "geraet": "muse_s",
+   "schlaf": {
+    "score": 74,
+    "intensitaet": 52,
+    "hilfe_min": 6,
+    "aufwachtag": "2025-12-28",
+    "start": 1766872500000,
+    "ende": 1766900400000,
+    "bett_min": 465,
+    "schlaf_min": 430,
+    "tief": 61,
+    "rem": 88,
+    "leicht": 281,
+    "wach": 35
+   }
+  },
+  {
+   "id": "2025-12-30T2250",
+   "datum": "2025-12-30",
+   "zeit": "22:50",
+   "t": 1767131400000,
+   "dauer_min": 480,
+   "art": "schlaf",
+   "quelle": "manuell",
+   "geraet": "muse_s",
+   "schlaf": {
+    "score": 69,
+    "intensitaet": 41,
+    "aufwachtag": "2025-12-31",
+    "start": 1767131400000,
+    "ende": 1767160200000,
+    "bett_min": 480,
+    "schlaf_min": 441,
+    "tief": 44,
+    "rem": 101,
+    "leicht": 296,
+    "wach": 29.5
+   }
+  },
+  {
+   "id": "2026-01-01T2245",
+   "datum": "2026-01-01",
+   "zeit": "22:45",
+   "t": 1767303900000,
+   "dauer_min": 480,
+   "art": "schlaf",
+   "quelle": "manuell",
+   "geraet": "muse_s",
+   "schlaf": {
+    "score": 76,
+    "intensitaet": 55,
+    "stille_pct": 83,
+    "aufwachtag": "2026-01-02",
+    "start": 1767303900000,
+    "ende": 1767332700000,
+    "bett_min": 480,
+    "schlaf_min": 451.5,
+    "tief": 58.5,
+    "rem": 92,
+    "leicht": 301,
+    "wach": 38
+   }
+  },
+  {
+   "id": "2026-01-04T0400",
+   "datum": "2026-01-04",
+   "zeit": "04:00",
+   "t": 1767495600000,
+   "dauer_min": 150,
+   "art": "schlaf",
+   "quelle": "manuell",
+   "geraet": "muse_s",
+   "schlaf": {
+    "aufwachtag": "2026-01-04",
+    "start": 1767495600000,
+    "ende": 1767504600000,
+    "bett_min": 150,
+    "schlaf_min": 120,
+    "tief": 20,
+    "rem": 30,
+    "leicht": 70,
+    "wach": 12
+   }
+  },
+  {
+   "id": "2026-01-05T2258",
+   "datum": "2026-01-05",
+   "zeit": "22:58",
+   "t": 1767650280000,
+   "dauer_min": 460,
+   "art": "schlaf",
+   "quelle": "manuell",
+   "geraet": "muse_s",
+   "schlaf": {
+    "score": 72,
+    "intensitaet": 46,
+    "hf_mittel": 58,
+    "hf_min": 49,
+    "aufwachtag": "2026-01-06",
+    "start": 1767650280000,
+    "ende": 1767677880000,
+    "bett_min": 460,
+    "schlaf_min": 434,
+    "tief": 49,
+    "rem": 97,
+    "leicht": 288,
+    "wach": 33
+   }
+  },
+  {
+   "id": "2026-01-06T2252",
+   "datum": "2026-01-06",
+   "zeit": "22:52",
+   "t": 1767736320000,
+   "dauer_min": 480,
+   "art": "schlaf",
+   "quelle": "manuell",
+   "geraet": "muse_s",
+   "schlaf": {
+    "score": 75,
+    "intensitaet": 53,
+    "aufwachtag": "2026-01-07",
+    "start": 1767736320000,
+    "ende": 1767765120000,
+    "bett_min": 480,
+    "schlaf_min": 439,
+    "tief": 63,
+    "rem": 84,
+    "leicht": 292,
+    "wach": 41
+   }
+  },
+  {
+   "id": "2026-01-09T2235",
+   "datum": "2026-01-09",
+   "zeit": "22:35",
+   "t": 1767994500000,
+   "dauer_min": 465,
+   "art": "schlaf",
+   "quelle": "manuell",
+   "geraet": "muse_s",
+   "schlaf": {
+    "score": 73,
+    "intensitaet": 50,
+    "aufwachtag": "2026-01-10",
+    "start": 1767994500000,
+    "ende": 1768022400000,
+    "bett_min": 465,
+    "schlaf_min": 432,
+    "tief": 57,
+    "rem": 90,
+    "leicht": 285,
+    "wach": 31
+   }
+  },
+  {
+   "id": "2026-01-05T1800",
+   "datum": "2026-01-05",
+   "zeit": "18:00",
+   "t": 1767632400000,
+   "dauer_min": 30,
+   "art": "meditation",
+   "quelle": "manuell",
+   "geraet": "muse_s"
+  }
+ ]
+}

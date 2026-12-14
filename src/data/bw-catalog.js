@@ -1,0 +1,23 @@
+BL.data.bwCatalog=[
+ ["hk","Hämatokrit","Blutbild","%",40,50],["hb","Hämoglobin","Blutbild","g/dl",13.5,17.5],
+ ["ery","Erythrozyten","Blutbild","/pl",4.3,5.8],["mcv","MCV","Blutbild","fl",80,96],["mch","MCH","Blutbild","pg",27,33],
+ ["mchc","MCHC","Blutbild","g/dl",32,36],["rdw","RDW","Blutbild","%",11.5,14.5],["thr","Thrombozyten","Blutbild","/nl",150,400],
+ ["leu","Leukozyten","Blutbild","/nl",4,10],["neu","Neutrophile","Blutbild","/nl",1.8,7.7],["lym","Lymphozyten","Blutbild","/nl",1,4],
+ ["mono","Monozyten","Blutbild","/nl",0.1,0.9],
+ ["tt","Testosteron gesamt","Hormone","nmol/l",8.6,29],["ft","Testosteron frei","Hormone","ng/ml",null,null],
+ ["shbg","SHBG","Hormone","nmol/l",18,54],["e2","Östradiol","Hormone","pmol/l",41,159],
+ ["lh","LH","Hormone","IU/l",1.7,8.6],["fsh","FSH","Hormone","IU/l",1.5,12.4],["prl","Prolaktin","Hormone","ng/ml",null,15],
+ ["psa","PSA gesamt","Hormone","ng/ml",null,4],["dhea","DHEA-S","Hormone","µg/dl",null,null],["cort","Cortisol","Hormone","µg/dl",null,null],
+ ["tsh","TSH","Schilddrüse","mU/l",0.4,4],["ft4","fT4","Schilddrüse","ng/dl",0.9,1.7],["ft3","fT3","Schilddrüse","ng/dl",0.2,0.44],
+ ["ldl","LDL","Lipide","mg/dl",null,116],["hdl","HDL","Lipide","mg/dl",40,null],["tg","Triglyzeride","Lipide","mg/dl",null,150],
+ ["chol","Gesamtcholesterin","Lipide","mg/dl",null,200],["apob","ApoB","Lipide","mg/dl",null,90],["apoa1","ApoA1","Lipide","mg/dl",110,null],
+ ["lpa","Lp(a)","Lipide","nmol/l",null,75],
+ ["glu","Glukose (nüchtern)","Stoffwechsel","mg/dl",70,100],["hba1c","HbA1c","Stoffwechsel","mmol/mol",20,42],["ins","Insulin","Stoffwechsel","µU/ml",null,null],["hsc","hs-CRP","Stoffwechsel","mg/l",null,1],
+ ["uric","Harnsäure","Stoffwechsel","mg/dl",3.4,7],
+ ["krea","Kreatinin","Niere & Leber","mg/dl",0.7,1.2],["egfr","eGFR","Niere & Leber","ml/min",90,null],["cysc","Cystatin C","Niere & Leber","mg/l",null,null],
+ ["alt","ALT (GPT)","Niere & Leber","U/l",null,50],["ast","AST (GOT)","Niere & Leber","U/l",null,50],["ggt","GGT","Niere & Leber","U/l",null,60],
+ ["alp","ALP","Niere & Leber","U/l",40,130],["ure","Harnstoff","Niere & Leber","mg/dl",17,43],
+ ["alb","Albumin","Niere & Leber","g/dl",3.5,5.2],
+ ["fer","Ferritin","Eisen & Vitamine","ng/ml",30,400],["vitd","Vitamin D (25-OH)","Eisen & Vitamine","ng/ml",30,null],
+ ["b12","Vitamin B12","Eisen & Vitamine","pg/ml",null,null],["holo","Holo-TC","Eisen & Vitamine","pmol/l",50,null],["hcy","Homocystein","Eisen & Vitamine","µmol/l",null,10]
+].map(([id,name,cat,unit,lo,hi])=>({id,name,cat,unit,lo,hi}));

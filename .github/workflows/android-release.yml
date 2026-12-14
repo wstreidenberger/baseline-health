@@ -1,0 +1,96 @@
+# Signiertes Release-Paket (AAB für Google Play, APK zum Direktinstallieren).
+# Auslöser: Tag v*, oder von Hand. Geheimnisse (Repository, Settings, Secrets and variables, Actions):
+#   BL_KEYSTORE_B64       Upload-Keystore als Base64 (base64 -w0 baseline-upload.jks)
+#   BL_KEYSTORE_PASSWORD  Keystore-Passwort
+#   BL_KEY_ALIAS          Alias des Schlüssels (z. B. baseline)
+#   BL_KEY_PASSWORD       Passwort des Schlüssels
+#   BL_OWNER_JSON         optional: Inhalt von store/owner.json (Name, Adresse, E-Mail für die Datenschutzerklärung)
+name: Android Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: AAB und APK signieren
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # versionCode kommt aus package.json (android/app/build.gradle), nicht mehr aus github.run_number
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Android-Plattform und Build-Tools
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Eigentümerdaten für die Datenschutzerklärung
+        env:
+          BL_OWNER_JSON: ${{ secrets.BL_OWNER_JSON }}
+        run: |
+          if [ -n "$BL_OWNER_JSON" ]; then
+            printf '%s' "$BL_OWNER_JSON" > store/owner.json
+          else
+            echo "::warning::Secret BL_OWNER_JSON fehlt, die Datenschutzerklärung enthält Platzhalter"
+          fi
+
+      - name: Web-App bauen und prüfen
+        run: |
+          npm run build
+          npm run check:strict
+
+      - name: In das Android-Projekt übernehmen
+        run: npx cap sync android
+
+      - name: Keystore bereitstellen
+        env:
+          BL_KEYSTORE_B64: ${{ secrets.BL_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$BL_KEYSTORE_B64" ]; then echo "::error::Secret BL_KEYSTORE_B64 fehlt"; exit 1; fi
+          echo "$BL_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/baseline-upload.jks"
+          echo "BL_KEYSTORE_PATH=$RUNNER_TEMP/baseline-upload.jks" >> "$GITHUB_ENV"
+
+      - name: AAB und APK bauen und signieren
+        working-directory: android
+        env:
+          BL_KEYSTORE_PASSWORD: ${{ secrets.BL_KEYSTORE_PASSWORD }}
+          BL_KEY_ALIAS: ${{ secrets.BL_KEY_ALIAS }}
+          BL_KEY_PASSWORD: ${{ secrets.BL_KEY_PASSWORD }}
+        run: ./gradlew bundleRelease assembleRelease
+
+      - name: Signatur des APK prüfen
+        run: |
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$APK"
+
+      - name: Keystore entfernen
+        if: always()
+        run: rm -f "$RUNNER_TEMP/baseline-upload.jks"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baseline-release-${{ github.ref_name }}
+          path: |
+            android/app/build/outputs/bundle/release/*.aab
+            android/app/build/outputs/apk/release/*.apk
+          retention-days: 30

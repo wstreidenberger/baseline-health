@@ -1,0 +1,9 @@
+{
+ "sp3.zeit.gruppe": "Moment de prise",
+ "sp3.blatt.neu": "Ajouter une entrée",
+ "sp3.blatt.bearbeiten": "Modifier l'entrée",
+ "sp3.gespeichert": "Enregistré",
+ "sp3.paket.nurTraining": "seulement les jours d'entraînement",
+ "sp3.pf.abHinweis": "Le changement A/B se règle dans le rythme de la routine.",
+ "intake.sheet.titelAus": "{zeit} · {n, plural, one {# élément} other {# éléments}}"
+}

@@ -1,0 +1,53 @@
+<div class="wrap">
+  <div id="status" class="status hidden" role="status"></div>
+  <p class="note" id="rpHint"></p>
+
+  <!-- Zeitraum -->
+  <section class="card" aria-labelledby="rpZeitT">
+    <h3 id="rpZeitT"></h3>
+    <div class="rp-chips" id="rpPresets" role="group" aria-labelledby="rpZeitT"></div>
+    <div class="rp-dates">
+      <div class="field"><label for="rpVon" id="rpVonL"></label><input id="rpVon" class="input" type="date"></div>
+      <div class="field"><label for="rpBis" id="rpBisL"></label><input id="rpBis" class="input" type="date"></div>
+    </div>
+  </section>
+
+  <!-- Abschnitte, Name, Sprache -->
+  <section class="card" aria-labelledby="rpSecT">
+    <h3 id="rpSecT"></h3>
+    <div class="rp-chips" id="rpSecs" role="group" aria-labelledby="rpSecT"></div>
+    <label class="row rp-opt" id="rpStammRow"><span class="row-t"><b id="rpStammT"></b><small id="rpStammS"></small></span><input type="checkbox" class="switch" id="rpStamm"></label>
+    <div class="field"><label for="rpLang" id="rpLangL"></label><select id="rpLang" class="input"></select></div>
+  </section>
+
+  <!-- Fragen an die Ärztin oder den Arzt -->
+  <section class="card" aria-labelledby="rpFrT">
+    <h3 id="rpFrT"></h3>
+    <p class="sub note" id="rpFrS"></p>
+    <ol class="rp-fr" id="rpFragen"></ol>
+    <div class="rp-add">
+      <label class="sr-only" for="rpFrNeu" id="rpFrNeuL"></label>
+      <input id="rpFrNeu" class="input" type="text" maxlength="300" autocomplete="off">
+      <button id="rpFrAdd" class="btn ghost" type="button"></button>
+    </div>
+    <button id="rpKI" class="btn ghost wide" type="button"></button>
+    <p class="note" id="rpKIHint"></p>
+  </section>
+
+  <div id="rpMsg" class="msg" role="status" hidden></div>
+  <button id="rpPdf" class="btn primary wide" type="button"></button>
+  <button id="rpVorschau" class="btn ghost wide" type="button"></button>
+  <button id="rpHtml" class="btn ghost wide" type="button"></button>
+  <button id="rpFhir" class="btn ghost wide" type="button" hidden></button>
+
+  <section class="card" id="rpPrev" hidden>
+    <div id="rpFrameBox"></div>
+  </section>
+
+  <!-- frühere Reports -->
+  <section id="rpListe" aria-labelledby="rpListeT">
+    <h3 class="sec-t" id="rpListeT"></h3>
+    <div class="rows" id="rpRows"></div>
+    <p class="note" id="rpListeLeer" hidden></p>
+  </section>
+</div>

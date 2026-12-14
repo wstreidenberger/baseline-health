@@ -1,0 +1,9 @@
+{
+ "sp3.zeit.gruppe": "Einnahmezeit",
+ "sp3.blatt.neu": "Eintrag anlegen",
+ "sp3.blatt.bearbeiten": "Eintrag bearbeiten",
+ "sp3.gespeichert": "Gespeichert",
+ "sp3.paket.nurTraining": "nur an Trainingstagen",
+ "sp3.pf.abHinweis": "Den A/B-Wechsel stellst du im Rhythmus der Routine ein.",
+ "intake.sheet.titelAus": "{zeit} · {n, plural, one {# Stück} other {# Stück}}"
+}

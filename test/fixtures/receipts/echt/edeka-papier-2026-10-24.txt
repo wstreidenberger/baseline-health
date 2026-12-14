@@ -1,0 +1,40 @@
+# ABSCHRIFT eines echten EDEKA-Papierbons (Foto vom 07.11.2026), anonymisiert.
+# Entfernt: Inhaber, Adresse, Steuernummer, PAYBACK-Nummer, Kassiererin, Bon-Nr., TSE-Daten. Spaltenabstände nachgebildet.
+# Zeilen mit # am Anfang entfernen die Tests vor dem Parsen.
+                 EDEKA
+            <Inhaber entfernt>
+            <Straße entfernt>
+              <PLZ> Musterstadt
+               www.edeka.de
+                                   EUR
+Oatly Hafer Baris.                3,49 B
+G&G Batterie                      3,59 B
+Bio E.Olivenöl                    6,95 A
+Rapso Rapsöl   4,99 € x   3      14,97 A
+Oatly Haf.Bar  1,79 € x   2       3,58 BW
+Herz.Skyr      2,49 € x   2       4,98 A
+M.Schn.Glüh.0,75l                 3,99 B
+Aperol Aperit.0,7l                9,99 BW
+G&G Rohrreiniger                  1,49 B
+Bio Voel R.Be  3,49 € x   2       6,98 B
+Wolf.Kinderpun.1l                 2,99 B
+HD Rhabarber 1l                   2,69 B
+TCM LED Leselampe                 8,99*B
+Bio E.Karottensch.                1,79 A
+SWM Pro.H-Milch 1l                1,99 A
+Herz.Kartoffe  1,99 € x   3       5,97 AW
+Viv.veg.Hä.-Schn.                 2,99 A
+Coupon: 10009316
+Coupon: 10009320
+Coupon: 10011746
+Posten: 24                   ----------
+SUMME    €                       87,42
+Bar                        €    100,00
+Rückgeld
+Bar                        €    -12,58
+MwSt          NETTO      MwSt    UMSATZ
+A 7%          37,05      2,59     39,64
+B 19%         40,15      7,63     47,78
+PAYBACK - <entfernt>
+* Position nicht rabattberechtigt
+24.10.26 18:25 <Bon-Nr. entfernt>

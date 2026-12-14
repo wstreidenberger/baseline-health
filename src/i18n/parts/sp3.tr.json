@@ -1,0 +1,9 @@
+{
+ "sp3.zeit.gruppe": "Alım zamanı",
+ "sp3.blatt.neu": "Kayıt ekle",
+ "sp3.blatt.bearbeiten": "Kaydı düzenle",
+ "sp3.gespeichert": "Kaydedildi",
+ "sp3.paket.nurTraining": "yalnızca antrenman günlerinde",
+ "sp3.pf.abHinweis": "A/B değişimini rutinin ritminde ayarlarsın.",
+ "intake.sheet.titelAus": "{zeit} · {n, plural, one {# adet} other {# adet}}"
+}

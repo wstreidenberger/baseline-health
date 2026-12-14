@@ -1,0 +1,354 @@
+{
+ "_kommentar": "Acht echte Nächte (Originaldaten 30.10.–06.11.2026) aus pz_naechte, um 300 Tage zurückverschoben (06.11.2026 -> 10.01.2026, beide MEZ), nur Felder datum, alg, quelle, eingeschraenkt, kalibriert, min, idx, basis, fitbit, withings; Zeitstempel (ms) ebenfalls um 300 Tage. Die Nächte tragen alg 11 (Stand vor S2). pz_kalibrierung ist synthetisch (cD, cR Platzhalter 1.0).",
+ "naechte": [
+  {
+   "datum": "2026-01-03",
+   "alg": 11,
+   "quelle": "fitbit",
+   "eingeschraenkt": false,
+   "kalibriert": true,
+   "min": {
+    "fenster": 534,
+    "ohneDaten": 0,
+    "schlaf": 499,
+    "wach": 35,
+    "waso": 31
+   },
+   "idx": {
+    "erholsam": 189,
+    "leicht": 253,
+    "rem": 144,
+    "tief": 103,
+    "tief35": 85,
+    "tiefMoeglich": 116,
+    "tiefSicher": 82
+   },
+   "basis": {
+    "med": 69,
+    "n": 28,
+    "sd": 3.97
+   },
+   "fitbit": {
+    "ende": 1767424740000,
+    "leicht": 383,
+    "rem": 90,
+    "schlaf": 518,
+    "start": 1767392700000,
+    "tief": 45,
+    "wach": 16
+   }
+  },
+  {
+   "datum": "2026-01-04",
+   "alg": 11,
+   "quelle": "fitbit",
+   "eingeschraenkt": false,
+   "kalibriert": true,
+   "min": {
+    "fenster": 547,
+    "ohneDaten": 0,
+    "schlaf": 519,
+    "wach": 28,
+    "waso": 27
+   },
+   "idx": {
+    "erholsam": 216,
+    "leicht": 346,
+    "rem": 96,
+    "tief": 77,
+    "tief35": 37,
+    "tiefMoeglich": 90,
+    "tiefSicher": 48
+   },
+   "basis": {
+    "med": 69,
+    "n": 28,
+    "sd": 3.97
+   },
+   "fitbit": {
+    "ende": 1767514740000,
+    "leicht": 376,
+    "rem": 132,
+    "schlaf": 542,
+    "start": 1767481920000,
+    "tief": 34,
+    "wach": 5
+   }
+  },
+  {
+   "datum": "2026-01-05",
+   "alg": 11,
+   "quelle": "fitbit",
+   "eingeschraenkt": false,
+   "kalibriert": true,
+   "min": {
+    "fenster": 498,
+    "ohneDaten": 0,
+    "schlaf": 472,
+    "wach": 26,
+    "waso": 22
+   },
+   "idx": {
+    "erholsam": 217,
+    "leicht": 278,
+    "rem": 72,
+    "tief": 121,
+    "tief35": 81,
+    "tiefMoeglich": 143,
+    "tiefSicher": 94
+   },
+   "basis": {
+    "med": 69,
+    "n": 28,
+    "sd": 4.05
+   },
+   "fitbit": {
+    "ende": 1767604440000,
+    "leicht": 347,
+    "rem": 96,
+    "schlaf": 487,
+    "start": 1767574560000,
+    "tief": 44,
+    "wach": 11
+   }
+  },
+  {
+   "datum": "2026-01-06",
+   "alg": 11,
+   "quelle": "fitbit",
+   "eingeschraenkt": false,
+   "kalibriert": true,
+   "min": {
+    "fenster": 575,
+    "ohneDaten": 0,
+    "schlaf": 532,
+    "wach": 43,
+    "waso": 38
+   },
+   "idx": {
+    "erholsam": 203,
+    "leicht": 265,
+    "rem": 148,
+    "tief": 119,
+    "tief35": 105,
+    "tiefMoeglich": 143,
+    "tiefSicher": 92
+   },
+   "basis": {
+    "med": 69,
+    "n": 28,
+    "sd": 4.08
+   },
+   "fitbit": {
+    "ende": 1767686580000,
+    "leicht": 399,
+    "rem": 123,
+    "schlaf": 562,
+    "start": 1767652080000,
+    "tief": 40,
+    "wach": 13
+   },
+   "withings": {
+    "ende": 1767686940000,
+    "leicht": 414,
+    "rem": 102,
+    "schlaf": 566,
+    "start": 1767651060000,
+    "tief": 50,
+    "wach": 32
+   }
+  },
+  {
+   "datum": "2026-01-07",
+   "alg": 11,
+   "quelle": "fitbit",
+   "eingeschraenkt": false,
+   "kalibriert": true,
+   "min": {
+    "fenster": 615,
+    "ohneDaten": 0,
+    "schlaf": 584,
+    "wach": 31,
+    "waso": 30
+   },
+   "idx": {
+    "erholsam": 195,
+    "leicht": 295,
+    "rem": 168,
+    "tief": 121,
+    "tief35": 88,
+    "tiefMoeglich": 142,
+    "tiefSicher": 102
+   },
+   "basis": {
+    "med": 69,
+    "n": 28,
+    "sd": 4.08
+   },
+   "fitbit": {
+    "ende": 1767775260000,
+    "leicht": 462,
+    "rem": 129,
+    "schlaf": 614,
+    "start": 1767738360000,
+    "tief": 23,
+    "wach": 1
+   },
+   "withings": {
+    "ende": 1767776760000,
+    "leicht": 406,
+    "rem": 171,
+    "schlaf": 631,
+    "start": 1767737640000,
+    "tief": 54,
+    "wach": 21
+   }
+  },
+  {
+   "datum": "2026-01-08",
+   "alg": 11,
+   "quelle": "fitbit",
+   "eingeschraenkt": false,
+   "kalibriert": true,
+   "min": {
+    "fenster": 572,
+    "ohneDaten": 0,
+    "schlaf": 539,
+    "wach": 33,
+    "waso": 30
+   },
+   "idx": {
+    "erholsam": 181,
+    "leicht": 357,
+    "rem": 122,
+    "tief": 60,
+    "tief35": 35,
+    "tiefMoeglich": 64,
+    "tiefSicher": 36
+   },
+   "basis": {
+    "med": 69,
+    "n": 28,
+    "sd": 4.11
+   },
+   "fitbit": {
+    "ende": 1767860700000,
+    "leicht": 442,
+    "rem": 86,
+    "schlaf": 558,
+    "start": 1767826380000,
+    "tief": 30,
+    "wach": 14
+   },
+   "withings": {
+    "ende": 1767862260000,
+    "leicht": 425,
+    "rem": 116,
+    "schlaf": 569,
+    "start": 1767825180000,
+    "tief": 28,
+    "wach": 46
+   }
+  },
+  {
+   "datum": "2026-01-09",
+   "alg": 11,
+   "quelle": "fitbit",
+   "eingeschraenkt": false,
+   "kalibriert": true,
+   "min": {
+    "fenster": 386,
+    "ohneDaten": 0,
+    "schlaf": 359,
+    "wach": 27,
+    "waso": 25
+   },
+   "idx": {
+    "erholsam": 231,
+    "leicht": 209,
+    "rem": 34,
+    "tief": 116,
+    "tief35": 49,
+    "tiefMoeglich": 127,
+    "tiefSicher": 99
+   },
+   "basis": {
+    "med": 69,
+    "n": 28,
+    "sd": 4.13
+   },
+   "fitbit": {
+    "ende": 1767934920000,
+    "leicht": 176,
+    "rem": 0,
+    "schlaf": 197,
+    "start": 1767911760000,
+    "tief": 21,
+    "wach": 9
+   },
+   "withings": {
+    "ende": 1767948360000,
+    "leicht": 431,
+    "rem": 118,
+    "schlaf": 596,
+    "start": 1767910740000,
+    "tief": 47,
+    "wach": 31
+   }
+  },
+  {
+   "datum": "2026-01-10",
+   "alg": 11,
+   "quelle": "fitbit",
+   "eingeschraenkt": false,
+   "kalibriert": true,
+   "min": {
+    "fenster": 515,
+    "ohneDaten": 0,
+    "schlaf": 482,
+    "wach": 33,
+    "waso": 21
+   },
+   "idx": {
+    "erholsam": 186,
+    "leicht": 308,
+    "rem": 77,
+    "tief": 98,
+    "tief35": 77,
+    "tiefMoeglich": 112,
+    "tiefSicher": 76
+   },
+   "basis": {
+    "med": 69,
+    "n": 28,
+    "sd": 4.14
+   },
+   "fitbit": {
+    "ende": 1768028220000,
+    "leicht": 374,
+    "rem": 79,
+    "schlaf": 490,
+    "start": 1767997320000,
+    "tief": 37,
+    "wach": 25
+   },
+   "withings": {
+    "ende": 1768028400000,
+    "leicht": 380,
+    "rem": 99,
+    "schlaf": 534,
+    "start": 1767995040000,
+    "tief": 55,
+    "wach": 22
+   }
+  }
+ ],
+ "kalibrierung": {
+  "alg": 12,
+  "n": 28,
+  "cD": 1.0,
+  "cR": 1.0,
+  "zielTief": 75,
+  "zielRem": 0.22
+ }
+}

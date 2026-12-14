@@ -1,0 +1,20 @@
+import { test, expect } from '@playwright/test';
+import { openGym, beginSession, readFocus, fillSet, segNames, reloadGym, goTl, openSession, shot } from './gym.mjs';
+test('Smoke: echte Daten, Training starten, 2 Sätze, Neuladen', async ({ page }) => {
+  const errors = await openGym(page);
+  await beginSession(page);
+  console.log('Übungen:', JSON.stringify(await segNames(page)));
+  const f = await readFocus(page);
+  console.log('Fokus:', JSON.stringify(f));
+  await shot(page, 'smoke-start');
+  const first = f.sets.findIndex((s) => !s.on);
+  await fillSet(page, first, null, null);
+  await fillSet(page, first + 1, null, null);
+  await reloadGym(page); await goTl(page);
+  const f2 = await readFocus(page);
+  console.log('nach Neuladen:', JSON.stringify(f2.sets.map((s) => [s.tag, s.on, s.kg, s.reps])));
+  const s = await openSession(page);
+  console.log('DB offen:', s && s.ex[0].sets.map((x) => [x.tag, x.done, x.kg, x.reps]));
+  await shot(page, 'smoke-reload');
+  console.log('Fehler:', errors);
+});

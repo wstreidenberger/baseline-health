@@ -1,0 +1,561 @@
+{
+ "_kommentar": "Synthetische Testdaten für health.spec.mjs und snapshot.spec.mjs (keine echten Messwerte). Form: Samples des Plugins @capgo/capacitor-health. Zeitzone der Tests: Europe/Berlin (MEZ, UTC+1).",
+ "now": "2026-11-01T12:00:00+01:00",
+ "platform": "android",
+ "samples": {
+  "restingHeartRate": [
+   {
+    "dataType": "restingHeartRate",
+    "value": 58,
+    "unit": "bpm",
+    "startDate": "2026-10-29T11:00:00Z",
+    "endDate": "2026-10-29T11:00:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "restingHeartRate",
+    "value": 57,
+    "unit": "bpm",
+    "startDate": "2026-10-30T11:00:00Z",
+    "endDate": "2026-10-30T11:00:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "restingHeartRate",
+    "value": 59,
+    "unit": "bpm",
+    "startDate": "2026-10-31T11:00:00Z",
+    "endDate": "2026-10-31T11:00:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "restingHeartRate",
+    "value": 56,
+    "unit": "bpm",
+    "startDate": "2026-11-01T11:00:00Z",
+    "endDate": "2026-11-01T11:00:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "restingHeartRate",
+    "value": 62,
+    "unit": "bpm",
+    "startDate": "2026-10-30T11:00:00Z",
+    "endDate": "2026-10-30T11:00:00Z",
+    "sourceId": "com.google.android.apps.fitness",
+    "sourceName": "com.google.android.apps.fitness"
+   }
+  ],
+  "heartRateVariability": [
+   {
+    "dataType": "heartRateVariability",
+    "value": 38,
+    "unit": "millisecond",
+    "startDate": "2026-10-30T20:30:00Z",
+    "endDate": "2026-10-30T20:30:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "heartRateVariability",
+    "value": 41.2,
+    "unit": "millisecond",
+    "startDate": "2026-10-31T00:30:00Z",
+    "endDate": "2026-10-31T00:30:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "heartRateVariability",
+    "value": 45.6,
+    "unit": "millisecond",
+    "startDate": "2026-10-31T02:30:00Z",
+    "endDate": "2026-10-31T02:30:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "heartRateVariability",
+    "value": 43,
+    "unit": "millisecond",
+    "startDate": "2026-10-31T04:30:00Z",
+    "endDate": "2026-10-31T04:30:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "heartRateVariability",
+    "value": 99,
+    "unit": "millisecond",
+    "startDate": "2026-10-31T11:00:00Z",
+    "endDate": "2026-10-31T11:00:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "heartRateVariability",
+    "value": 40,
+    "unit": "millisecond",
+    "startDate": "2026-10-30T01:00:00Z",
+    "endDate": "2026-10-30T01:00:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "heartRateVariability",
+    "value": 44,
+    "unit": "millisecond",
+    "startDate": "2026-10-30T03:00:00Z",
+    "endDate": "2026-10-30T03:00:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "heartRateVariability",
+    "value": 20,
+    "unit": "millisecond",
+    "startDate": "2026-10-31T02:00:00Z",
+    "endDate": "2026-10-31T02:00:00Z",
+    "sourceId": "com.withings.wiscale2",
+    "sourceName": "Withings Sleep Analyzer"
+   }
+  ],
+  "steps": [
+   {
+    "dataType": "steps",
+    "value": 2000,
+    "unit": "count",
+    "startDate": "2026-10-30T10:00:00Z",
+    "endDate": "2026-10-30T10:59:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "steps",
+    "value": 3500,
+    "unit": "count",
+    "startDate": "2026-10-30T14:00:00Z",
+    "endDate": "2026-10-30T14:59:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "steps",
+    "value": 1500,
+    "unit": "count",
+    "startDate": "2026-10-30T16:00:00Z",
+    "endDate": "2026-10-30T16:59:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "steps",
+    "value": 5000,
+    "unit": "count",
+    "startDate": "2026-10-31T08:00:00Z",
+    "endDate": "2026-10-31T08:59:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "steps",
+    "value": 4200,
+    "unit": "count",
+    "startDate": "2026-10-31T15:00:00Z",
+    "endDate": "2026-10-31T15:59:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "steps",
+    "value": 1200,
+    "unit": "count",
+    "startDate": "2026-11-01T09:00:00Z",
+    "endDate": "2026-11-01T09:59:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   }
+  ],
+  "totalCalories": [
+   {
+    "dataType": "totalCalories",
+    "value": 2450,
+    "unit": "kilocalorie",
+    "startDate": "2026-10-29T23:00:00Z",
+    "endDate": "2026-10-30T23:00:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "totalCalories",
+    "value": 2400,
+    "unit": "kilocalorie",
+    "startDate": "2026-10-31T11:00:00Z",
+    "endDate": "2026-11-01T11:00:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   }
+  ],
+  "weight": [
+   {
+    "dataType": "weight",
+    "value": 82.3,
+    "unit": "kilogram",
+    "startDate": "2026-10-30T06:00:00Z",
+    "endDate": "2026-10-30T06:00:00Z",
+    "sourceId": "com.qingniu.renpho",
+    "sourceName": "Renpho"
+   },
+   {
+    "dataType": "weight",
+    "value": 82.299,
+    "unit": "kilogram",
+    "startDate": "2026-10-30T06:00:00Z",
+    "endDate": "2026-10-30T06:00:00Z",
+    "sourceId": "com.qingniu.renpho",
+    "sourceName": "Renpho"
+   },
+   {
+    "dataType": "weight",
+    "value": 82,
+    "unit": "kilogram",
+    "startDate": "2026-10-31T06:05:00Z",
+    "endDate": "2026-10-31T06:05:00Z",
+    "sourceId": "com.qingniu.renpho",
+    "sourceName": "Renpho"
+   }
+  ],
+  "bodyFat": [
+   {
+    "dataType": "bodyFat",
+    "value": 18.2,
+    "unit": "percent",
+    "startDate": "2026-10-30T06:00:00Z",
+    "endDate": "2026-10-30T06:00:00Z",
+    "sourceId": "com.qingniu.renpho",
+    "sourceName": "Renpho"
+   }
+  ],
+  "respiratoryRate": [
+   {
+    "dataType": "respiratoryRate",
+    "value": 14,
+    "unit": "count",
+    "startDate": "2026-10-31T00:10:00Z",
+    "endDate": "2026-10-31T00:10:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "respiratoryRate",
+    "value": 14.4,
+    "unit": "count",
+    "startDate": "2026-10-31T02:10:00Z",
+    "endDate": "2026-10-31T02:10:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "respiratoryRate",
+    "value": 15.2,
+    "unit": "count",
+    "startDate": "2026-10-31T04:10:00Z",
+    "endDate": "2026-10-31T04:10:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   }
+  ],
+  "oxygenSaturation": [
+   {
+    "dataType": "oxygenSaturation",
+    "value": 96,
+    "unit": "percent",
+    "startDate": "2026-10-31T00:20:00Z",
+    "endDate": "2026-10-31T00:20:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "oxygenSaturation",
+    "value": 97.5,
+    "unit": "percent",
+    "startDate": "2026-10-31T02:20:00Z",
+    "endDate": "2026-10-31T02:20:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "oxygenSaturation",
+    "value": 94,
+    "unit": "percent",
+    "startDate": "2026-10-31T04:20:00Z",
+    "endDate": "2026-10-31T04:20:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "oxygenSaturation",
+    "value": 98,
+    "unit": "percent",
+    "startDate": "2026-10-31T05:20:00Z",
+    "endDate": "2026-10-31T05:20:00Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   }
+  ],
+  "sleep": [
+   {
+    "dataType": "sleep",
+    "value": 478,
+    "unit": "minute",
+    "startDate": "2026-10-30T22:12:00.000Z",
+    "endDate": "2026-10-31T06:10:00.000Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile",
+    "stages": [
+     {
+      "startDate": "2026-10-30T22:12:00.000Z",
+      "endDate": "2026-10-30T22:52:00.000Z",
+      "stage": "light",
+      "durationMinutes": 40
+     },
+     {
+      "startDate": "2026-10-30T22:52:00.000Z",
+      "endDate": "2026-10-30T23:42:00.000Z",
+      "stage": "deep",
+      "durationMinutes": 50
+     },
+     {
+      "startDate": "2026-10-30T23:42:00.000Z",
+      "endDate": "2026-10-31T00:42:00.000Z",
+      "stage": "light",
+      "durationMinutes": 60
+     },
+     {
+      "startDate": "2026-10-31T00:42:00.000Z",
+      "endDate": "2026-10-31T01:12:00.000Z",
+      "stage": "rem",
+      "durationMinutes": 30
+     },
+     {
+      "startDate": "2026-10-31T01:12:00.000Z",
+      "endDate": "2026-10-31T01:17:00.000Z",
+      "stage": "awake",
+      "durationMinutes": 5
+     },
+     {
+      "startDate": "2026-10-31T01:17:00.000Z",
+      "endDate": "2026-10-31T02:47:00.000Z",
+      "stage": "light",
+      "durationMinutes": 90
+     },
+     {
+      "startDate": "2026-10-31T02:47:00.000Z",
+      "endDate": "2026-10-31T03:17:00.000Z",
+      "stage": "deep",
+      "durationMinutes": 30
+     },
+     {
+      "startDate": "2026-10-31T03:17:00.000Z",
+      "endDate": "2026-10-31T04:07:00.000Z",
+      "stage": "rem",
+      "durationMinutes": 50
+     },
+     {
+      "startDate": "2026-10-31T04:07:00.000Z",
+      "endDate": "2026-10-31T05:07:00.000Z",
+      "stage": "light",
+      "durationMinutes": 60
+     },
+     {
+      "startDate": "2026-10-31T05:07:00.000Z",
+      "endDate": "2026-10-31T05:12:00.000Z",
+      "stage": "awake",
+      "durationMinutes": 5
+     },
+     {
+      "startDate": "2026-10-31T05:12:00.000Z",
+      "endDate": "2026-10-31T05:42:00.000Z",
+      "stage": "rem",
+      "durationMinutes": 30
+     },
+     {
+      "startDate": "2026-10-31T05:42:00.000Z",
+      "endDate": "2026-10-31T06:10:00.000Z",
+      "stage": "light",
+      "durationMinutes": 28
+     }
+    ],
+    "hasStageData": true
+   },
+   {
+    "dataType": "sleep",
+    "value": 455,
+    "unit": "minute",
+    "startDate": "2026-10-30T22:20:00.000Z",
+    "endDate": "2026-10-31T05:55:00.000Z",
+    "sourceId": "com.withings.wiscale2",
+    "sourceName": "Withings Sleep Analyzer",
+    "stages": [
+     {
+      "startDate": "2026-10-30T22:20:00.000Z",
+      "endDate": "2026-10-31T01:40:00.000Z",
+      "stage": "light",
+      "durationMinutes": 200
+     },
+     {
+      "startDate": "2026-10-31T01:40:00.000Z",
+      "endDate": "2026-10-31T03:00:00.000Z",
+      "stage": "deep",
+      "durationMinutes": 80
+     },
+     {
+      "startDate": "2026-10-31T03:00:00.000Z",
+      "endDate": "2026-10-31T04:30:00.000Z",
+      "stage": "rem",
+      "durationMinutes": 90
+     },
+     {
+      "startDate": "2026-10-31T04:30:00.000Z",
+      "endDate": "2026-10-31T04:35:00.000Z",
+      "stage": "awake",
+      "durationMinutes": 5
+     },
+     {
+      "startDate": "2026-10-31T04:35:00.000Z",
+      "endDate": "2026-10-31T05:55:00.000Z",
+      "stage": "light",
+      "durationMinutes": 80
+     }
+    ],
+    "hasStageData": true
+   },
+   {
+    "dataType": "sleep",
+    "value": 35,
+    "unit": "minute",
+    "startDate": "2026-10-31T12:30:00.000Z",
+    "endDate": "2026-10-31T13:05:00.000Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile",
+    "stages": [
+     {
+      "startDate": "2026-10-31T12:30:00.000Z",
+      "endDate": "2026-10-31T12:55:00.000Z",
+      "stage": "light",
+      "durationMinutes": 25
+     },
+     {
+      "startDate": "2026-10-31T12:55:00.000Z",
+      "endDate": "2026-10-31T13:05:00.000Z",
+      "stage": "deep",
+      "durationMinutes": 10
+     }
+    ],
+    "hasStageData": true
+   },
+   {
+    "dataType": "sleep",
+    "value": 480,
+    "unit": "minute",
+    "startDate": "2026-10-29T21:30:00.000Z",
+    "endDate": "2026-10-30T05:30:00.000Z",
+    "sourceId": "com.withings.wiscale2",
+    "sourceName": "Withings Sleep Analyzer",
+    "stages": [
+     {
+      "startDate": "2026-10-29T21:30:00.000Z",
+      "endDate": "2026-10-30T02:30:00.000Z",
+      "stage": "light",
+      "durationMinutes": 300
+     },
+     {
+      "startDate": "2026-10-30T02:30:00.000Z",
+      "endDate": "2026-10-30T04:00:00.000Z",
+      "stage": "deep",
+      "durationMinutes": 90
+     },
+     {
+      "startDate": "2026-10-30T04:00:00.000Z",
+      "endDate": "2026-10-30T05:20:00.000Z",
+      "stage": "rem",
+      "durationMinutes": 80
+     },
+     {
+      "startDate": "2026-10-30T05:20:00.000Z",
+      "endDate": "2026-10-30T05:30:00.000Z",
+      "stage": "awake",
+      "durationMinutes": 10
+     }
+    ],
+    "hasStageData": true
+   }
+  ],
+  "bloodPressure": [
+   {
+    "dataType": "bloodPressure",
+    "value": 128,
+    "unit": "mmHg",
+    "startDate": "2026-10-31T06:30:00Z",
+    "endDate": "2026-10-31T06:30:00Z",
+    "sourceId": "com.omronhealthcare.omronconnect",
+    "sourceName": "Omron connect",
+    "systolic": 128,
+    "diastolic": 82
+   },
+   {
+    "dataType": "bloodPressure",
+    "value": 124,
+    "unit": "mmHg",
+    "startDate": "2026-10-31T17:45:30Z",
+    "endDate": "2026-10-31T17:45:30Z",
+    "sourceId": "com.omronhealthcare.omronconnect",
+    "sourceName": "Omron connect",
+    "systolic": 124,
+    "diastolic": 80
+   }
+  ],
+  "heartRate": [
+   {
+    "dataType": "heartRate",
+    "value": 70,
+    "unit": "bpm",
+    "startDate": "2026-10-31T11:00:05Z",
+    "endDate": "2026-10-31T11:00:05Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "heartRate",
+    "value": 74,
+    "unit": "bpm",
+    "startDate": "2026-10-31T11:00:35Z",
+    "endDate": "2026-10-31T11:00:35Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "heartRate",
+    "value": 80,
+    "unit": "bpm",
+    "startDate": "2026-10-31T11:01:10Z",
+    "endDate": "2026-10-31T11:01:10Z",
+    "sourceId": "com.fitbit.FitbitMobile",
+    "sourceName": "com.fitbit.FitbitMobile"
+   },
+   {
+    "dataType": "heartRate",
+    "value": 90,
+    "unit": "bpm",
+    "startDate": "2026-10-31T11:00:20Z",
+    "endDate": "2026-10-31T11:00:20Z",
+    "sourceId": "com.withings.wiscale2",
+    "sourceName": "Withings Sleep Analyzer"
+   }
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+# Baseline Cloud – Cloudflare Worker (Vorlage). Die echten Konto-IDs setzt `npm run setup` in wrangler.deploy.toml
+# (gitignored); diese Datei bleibt konto-neutral und wird für lokale Entwicklung und Tests genutzt.
+name = "baseline-cloud"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+workers_dev = true
+
+# Erzeugt src/generated/privacy.ts (Datenschutzerklärung aus ../store, Eigentümerdaten aus ../store/owner.json)
+[build]
+command = "node scripts/build-privacy.mjs"
+
+[vars]
+# Optionaler Override der öffentlichen Adresse. Leer = aus der Anfrage ableiten (workers.dev und Custom Domain funktionieren ohne Eintrag).
+BASE_URL = ""
+# Web-Client-ID aus der Google Cloud Console (kein Geheimnis). Leer = kein Google-Login.
+GOOGLE_CLIENT_ID = ""
+# off | log | cloudflare | resend   (siehe README, Abschnitt E-Mail)
+EMAIL_MODE = "off"
+# Absender, z. B. "Baseline <login@deine-domain.de>"; für Resend ohne Domain: "Baseline <onboarding@resend.dev>"
+EMAIL_FROM = ""
+# Kommagetrennte Adressen, an die E-Mail-Codes gehen dürfen (leer = alle, sobald ein Versanddienst konfiguriert ist)
+EMAIL_ALLOWLIST = ""
+# URL-Schema der App-Weiterleitung (app.baselinehealth://auth)
+APP_SCHEME = "app.baselinehealth"
+# Lebensdauer der Access-Tokens in Sekunden (mind. 60)
+ACCESS_TOKEN_TTL = "28800"
+# 1 = Entwicklungsmodus: E-Mail-Code wird auf Loopback-Hosts angezeigt/abrufbar, Dev-Redirects der Web-App erlaubt. NIE in Produktion.
+DEV_MODE = "0"
+
+# --- Coach-Guthaben (KI-Coach der App über das Anthropic-API-Guthaben des Betreibers) ---
+# Der Schlüssel liegt nur als Secret ANTHROPIC_API_KEY (npx wrangler secret put), nie hier. Details: docs/CLOUD.md, Abschnitt "Coach-Guthaben".
+# off = aus (Standard) | allowlist = nur COACH_ALLOWLIST | all = alle angemeldeten App-Konten
+COACH_MODE = "off"
+# Kommagetrennte Konto-Adressen, die bei COACH_MODE=allowlist zugelassen sind
+COACH_ALLOWLIST = ""
+# Modell, das der Server erzwingt (die App kann es nicht wählen)
+COACH_MODEL = "claude-sonnet-5-5"
+# Obergrenze für max_tokens je Anfrage
+COACH_MAX_TOKENS = "12000"
+# Anfragen je Konto und 24 Stunden (festes Fenster ab erster Anfrage)
+COACH_DAILY_REQUESTS = "80"
+# Anfragen aller Konten zusammen je 24 Stunden
+COACH_GLOBAL_DAILY_REQUESTS = "1000"
+# Token-Punkte je Konto und Kalendermonat (UTC); Punkte = Input + 1,25*Cache-Schreiben + 0,1*Cache-Lesen + 5*Output
+COACH_MONTHLY_POINTS = "3000000"
+# Größte erlaubte Anfrage in KB
+COACH_MAX_BODY_KB = "1536"
+# Bilder je Anfrage
+COACH_MAX_IMAGES = "3"
+# 1 = PDF-Anhänge (document) erlauben
+COACH_PDF = "0"
+# Nachrichten je Anfrage (Verlauf)
+COACH_MAX_MESSAGES = "80"
+# Zeitlimit bis zur Antwort von Anthropic in Millisekunden (laufende Streams werden nicht abgebrochen)
+COACH_TIMEOUT_MS = "120000"
+
+[[kv_namespaces]]
+binding = "OAUTH_KV"
+id = "__OAUTH_KV_ID__"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "baseline-cloud"
+database_id = "__D1_ID__"
+migrations_dir = "migrations"
+
+[[durable_objects.bindings]]
+name = "USER_STORE"
+class_name = "UserStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["UserStore"]
+
+[triggers]
+crons = ["17 3 * * *"]
+
+# Vom Setup bei -Email cloudflare ergänzt (Cloudflare Email Service, Beta):
+# [[send_email]]
+# name = "EMAIL"
+#
+# Vom Setup bei -Domain ergänzt (Custom Domain statt workers.dev):
+# [[routes]]
+# pattern = "cloud.deine-domain.de"
+# custom_domain = true

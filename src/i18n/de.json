@@ -1,0 +1,15 @@
+{
+ "lang.reloadHint": "Sprache geändert. Neu laden, damit alle Bereiche wechseln.",
+ "lang.reloadNow": "Neu laden",
+ "module.blutwerte": "Blutwerte",
+ "module.coach": "Coach",
+ "module.einstellungen": "Einstellungen",
+ "module.ernaehrung": "Ernährung",
+ "module.fotos": "Fotos",
+ "module.koerper": "Körper",
+ "module.supplements": "Supps & Meds",
+ "module.supplements.short": "Supps",
+ "module.training": "Training",
+ "module.uebersicht": "Heute",
+ "module.ziele": "Ziele"
+}

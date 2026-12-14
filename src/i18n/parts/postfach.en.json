@@ -1,0 +1,21 @@
+{
+ "postfach.titel": "Inbox",
+ "postfach.syn": "Requests, Coach requests, Wishes, Baseline Coach, Messages, Orders",
+ "postfach.row.leer": "no open requests",
+ "postfach.row.offen": "{n} open",
+ "postfach.row.arbeit": "{n} in progress",
+ "postfach.sec.offen": "Open",
+ "postfach.sec.arbeit": "In progress",
+ "postfach.sec.erledigt": "Done",
+ "postfach.sec.leer": "No entries",
+ "postfach.status.offen": "Open",
+ "postfach.status.in_arbeit": "In progress",
+ "postfach.status.erledigt": "Done",
+ "postfach.status.abgelehnt": "Declined",
+ "postfach.leer": "No requests yet. The Baseline Coach leaves wishes here.",
+ "postfach.ohne_titel": "(untitled)",
+ "postfach.antwort": "Reply",
+ "postfach.erledigt_am": "Done on {datum}",
+ "postfach.abgelehnt_am": "Declined on {datum}",
+ "postfach.card.zeile": "Inbox: {x}"
+}

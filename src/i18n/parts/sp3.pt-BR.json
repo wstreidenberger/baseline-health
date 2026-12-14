@@ -1,0 +1,9 @@
+{
+ "sp3.zeit.gruppe": "Horário da tomada",
+ "sp3.blatt.neu": "Adicionar item",
+ "sp3.blatt.bearbeiten": "Editar item",
+ "sp3.gespeichert": "Salvo",
+ "sp3.paket.nurTraining": "somente em dias de treino",
+ "sp3.pf.abHinweis": "A alternância A/B é definida no ritmo da rotina.",
+ "intake.sheet.titelAus": "{zeit} · {n, plural, one {# item} other {# itens}}"
+}

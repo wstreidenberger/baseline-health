@@ -1,0 +1,21 @@
+{
+ "postfach.titel": "Postfach",
+ "postfach.syn": "Aufträge, Coach-Aufträge, Wünsche, Baseline Coach, Anfragen, Nachrichten",
+ "postfach.row.leer": "keine offenen Aufträge",
+ "postfach.row.offen": "{n} offen",
+ "postfach.row.arbeit": "{n} in Arbeit",
+ "postfach.sec.offen": "Offen",
+ "postfach.sec.arbeit": "In Arbeit",
+ "postfach.sec.erledigt": "Erledigt",
+ "postfach.sec.leer": "Keine Einträge",
+ "postfach.status.offen": "Offen",
+ "postfach.status.in_arbeit": "In Arbeit",
+ "postfach.status.erledigt": "Erledigt",
+ "postfach.status.abgelehnt": "Abgelehnt",
+ "postfach.leer": "Noch keine Aufträge. Der Baseline Coach legt Wünsche hier ab.",
+ "postfach.ohne_titel": "(ohne Titel)",
+ "postfach.antwort": "Antwort",
+ "postfach.erledigt_am": "Erledigt am {datum}",
+ "postfach.abgelehnt_am": "Abgelehnt am {datum}",
+ "postfach.card.zeile": "Postfach: {x}"
+}

@@ -1,0 +1,115 @@
+<div class="wrap">
+  <div id="msg" class="msg" hidden role="status"></div>
+
+  <section class="stack" id="s-wahl">
+    <article class="card">
+      <div class="eyebrow">Import</div>
+      <h3 class="sec">Export importieren</h3>
+      <p class="note">Wähle eine Datei <b>baseline-export-….json</b> aus einer früheren Version oder von einem anderen Gerät. Vor dem Einlesen siehst du, was darin steckt.</p>
+      <div class="row"><button class="btn primary" id="btn-datei" type="button">Datei wählen</button></div>
+    </article>
+
+    <article class="card" id="c-leer">
+      <div class="eyebrow">Neustart</div>
+      <h3 class="sec">Leer starten</h3>
+      <p class="note">Beginne ohne Daten. Training, Ernährung, Blutwerte und Gesundheitsdaten füllen sich, sobald du sie erfasst oder verbindest.</p>
+      <div class="row"><button class="btn ghost" id="btn-leer" type="button">Leer starten</button></div>
+    </article>
+
+    <article class="card" id="c-export" hidden>
+      <div class="eyebrow">Export</div>
+      <h3 class="sec">Alle Daten sichern</h3>
+      <p class="note" id="export-note">Erstellt eine Datei mit allen Daten aus der App, darunter Gesundheitswerte, Blutwerte, Fotos, Coach-Gespräche mit den gemeldeten Antworten und die Importe des Coachs. API-Schlüssel sind nie enthalten. Ohne Passwort ist die Datei nicht verschlüsselt: Speichere sie dann an einem Ort, den nur du erreichst.</p>
+      <label class="check"><input type="checkbox" id="opt-dateien"> Hochgeladene Dateien des Coachs einbeziehen (größer)</label>
+      <label class="check" id="l-pw" hidden><input type="checkbox" id="opt-pw"> <span data-i18n="backup.exp.mitPasswort">Mit Passwort verschlüsseln</span></label>
+      <div class="stack" id="pw-box" hidden>
+        <div class="field"><label for="pw-in" data-i18n="backup.exp.passwort">Passwort (mindestens 8 Zeichen)</label><input class="input" id="pw-in" type="password" autocomplete="new-password" spellcheck="false"></div>
+        <div class="field"><label for="pw-in2" data-i18n="backup.exp.passwort2">Passwort wiederholen</label><input class="input" id="pw-in2" type="password" autocomplete="new-password" spellcheck="false"></div>
+        <p class="note" data-i18n="backup.exp.hinweis">Ohne das Passwort lässt sich die Datei nicht wieder öffnen; es wird nirgends gespeichert. Verschlüsselt wird mit AES-256-GCM, der Schlüssel entsteht per PBKDF2 (600.000 Runden). Argon2 bietet die Web-Kryptografie nicht, deshalb zählt eine lange Passphrase.</p>
+      </div>
+      <div class="row"><button class="btn primary" id="btn-export" type="button">Export erstellen</button></div>
+      <div class="note" id="export-info" hidden></div>
+    </article>
+
+    <article class="card" id="c-pwauto" hidden>
+      <div class="eyebrow" data-i18n="backup.pwauto.eyebrow">Verschlüsselte Sicherung</div>
+      <h3 class="sec" data-i18n="backup.pwauto.titel">Passwort für diese Sicherung</h3>
+      <p class="note" id="pwauto-name"></p>
+      <div class="field"><label for="pwauto-in" data-i18n="backup.imp.passwort">Passwort</label><input class="input" id="pwauto-in" type="password" autocomplete="off" spellcheck="false"></div>
+      <div class="row two"><button class="btn ghost" id="pwauto-abbruch" type="button" data-i18n="backup.imp.abbrechen">Abbrechen</button><button class="btn primary" id="pwauto-ok" type="button" data-i18n="backup.pwauto.ok">Wiederherstellen</button></div>
+    </article>
+
+    <article class="card" id="c-auto" hidden>
+      <div class="eyebrow">Automatische Sicherung</div>
+      <h3 class="sec">Tägliche Sicherung auf dem Gerät</h3>
+      <p class="note" id="auto-text">Baseline sichert einmal am Tag eine Kopie ohne Fotos im App-Speicher (die letzten fünf bleiben). Beim Deinstallieren der App gehen diese Kopien mit verloren. Für ein echtes Backup nutze den Export.</p>
+      <div class="list" id="auto-list"></div>
+      <div class="row"><button class="btn ghost" id="btn-auto" type="button">Jetzt sichern</button></div>
+    </article>
+  </section>
+
+  <section class="stack" id="s-passwort" hidden>
+    <article class="card">
+      <div class="eyebrow" data-i18n="backup.imp.eyebrow">Verschlüsselte Datei</div>
+      <h3 class="sec" id="pw-titel" data-i18n="backup.imp.titel">Passwort eingeben</h3>
+      <p class="note" id="pw-meta" data-i18n="backup.enc.passwort">Diese Sicherung ist mit einem Passwort verschlüsselt. Gib das Passwort ein, um sie zu öffnen.</p>
+      <div class="field"><label for="pwi-in" data-i18n="backup.imp.passwort">Passwort</label><input class="input" id="pwi-in" type="password" autocomplete="off" spellcheck="false"></div>
+      <div class="row two">
+        <button class="btn ghost" id="pwi-abbruch" type="button" data-i18n="backup.imp.abbrechen">Abbrechen</button>
+        <button class="btn primary" id="pwi-ok" type="button" data-i18n="backup.imp.entschluesseln">Öffnen</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="stack" id="s-vorschau" hidden>
+    <article class="card">
+      <div class="eyebrow">Vorschau</div>
+      <h3 class="sec" id="v-titel">Inhalt der Datei</h3>
+      <p class="note" id="v-meta"></p>
+      <div class="scroll">
+        <table class="table" aria-label="Inhalt der Datei">
+          <thead><tr><th>Bereich</th><th class="n">Einträge</th></tr></thead>
+          <tbody id="v-rows"></tbody>
+          <tfoot><tr><td><b>Gesamt</b></td><td class="n"><b id="v-total">0</b></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="msg warn" id="v-warn" hidden></div>
+    </article>
+
+    <article class="card" id="c-modus">
+      <div class="eyebrow">Modus</div>
+      <div class="radios" role="radiogroup" aria-label="Importmodus">
+        <label class="radio"><input type="radio" name="modus" value="zusammenfuehren" checked>
+          <span><b>Zusammenführen</b><small>Vorhandene Daten bleiben. Nur Einträge mit gleicher Kennung werden überschrieben.</small></span></label>
+        <label class="radio"><input type="radio" name="modus" value="ersetzen">
+          <span><b>Ersetzen</b><small>Alle vorhandenen Daten werden gelöscht und durch den Inhalt der Datei ersetzt.</small></span></label>
+      </div>
+      <label class="check" id="l-bestaetigt" hidden><input type="checkbox" id="opt-bestaetigt"> Ich weiß, dass dabei alle vorhandenen Daten gelöscht werden.</label>
+    </article>
+
+    <div class="row two">
+      <button class="btn ghost" id="btn-zurueck" type="button">Abbrechen</button>
+      <button class="btn primary" id="btn-import" type="button">Importieren</button>
+    </div>
+  </section>
+
+  <section class="stack" id="s-lauf" hidden aria-live="polite">
+    <article class="card">
+      <div class="eyebrow">Import läuft</div>
+      <h3 class="sec" id="l-titel">Daten werden geschrieben</h3>
+      <div class="prog accent" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="l-bar"><span id="l-fill" style="width:0%"></span></div>
+      <p class="note" id="l-text">Bitte die App geöffnet lassen.</p>
+    </article>
+  </section>
+
+  <section class="stack" id="s-fertig" hidden>
+    <article class="card">
+      <div class="eyebrow" id="f-eyebrow">Fertig</div>
+      <h3 class="sec" id="f-titel">Import abgeschlossen</h3>
+      <p class="note" id="f-text"></p>
+      <div class="list" id="f-liste"></div>
+      <div class="row"><button class="btn primary" id="btn-weiter" type="button">Weiter</button></div>
+    </article>
+  </section>
+
+</div>

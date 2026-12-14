@@ -1,0 +1,29 @@
+<div class="wrap">
+  <header><span class="dim" id="gsub">lädt …</span><button class="btn sm primary" type="button" id="newGoal">Neues Ziel</button></header>
+  <div class="banner" id="migr" hidden><span id="migrTxt"></span><button class="btn ghost" type="button" id="migrBtn">Jetzt strukturieren</button></div>
+  <form class="form" id="form" hidden novalidate>
+    <h2 id="formTitle">Neues Ziel</h2>
+    <div class="field"><label for="fTyp">Art des Ziels</label>
+      <select id="fTyp"><option value="gewicht">Gewicht</option><option value="koerperwert">Körperwert (Ruhepuls, HRV, Schlaf …)</option><option value="kraft">Kraft (Übung, e1RM)</option><option value="blutmarker">Blutmarker</option><option value="gewohnheit">Gewohnheit (pro Woche)</option><option value="frei">Frei (nur Status)</option></select></div>
+    <div class="field"><label for="fTitel">Titel</label><input type="text" id="fTitel" maxlength="80" placeholder="z. B. 75 kg bis Frühjahr"></div>
+    <div class="field" id="rMetrik" hidden><label for="fMetrik" id="lMetrik">Messgröße</label><select id="fMetrik"></select></div>
+    <div id="rMess" class="two">
+      <div class="field"><label for="fRichtung">Richtung</label><select id="fRichtung"><option value="runter">runter</option><option value="hoch" data-i18n="zl.richtung.hoch">hoch</option><option value="halten">halten (±2 %)</option></select></div>
+      <div class="field"><label for="fEinheit">Einheit</label><input type="text" id="fEinheit" maxlength="16"></div>
+      <div class="field"><label for="fStart">Start</label><input type="text" id="fStart" inputmode="decimal" placeholder="aktueller Wert"></div>
+      <div class="field"><label for="fZiel">Zielwert</label><input type="text" id="fZiel" inputmode="decimal"></div>
+    </div>
+    <p class="fnote" id="startNote"></p>
+    <div id="rHab" class="two" hidden>
+      <div class="field"><label for="fFreq">Wie oft pro Woche</label><input type="number" id="fFreq" min="1" max="14" step="1" value="3"></div>
+      <div class="field"><label for="fTrack">Erfassung</label><select id="fTrack"><option value="training">automatisch aus Trainingseinheiten</option><option value="manuell">manuell abhaken</option></select></div>
+    </div>
+    <div class="field"><label for="fDeadline">Deadline (optional)</label><input type="date" id="fDeadline"></div>
+    <div class="field"><label for="fNotiz">Notiz (optional)</label><textarea id="fNotiz" maxlength="500"></textarea></div>
+    <p class="fnote" id="fMsg" role="status"></p>
+    <div class="btns"><button class="btn primary" type="submit" id="fSave">Speichern</button><button class="btn ghost" type="button" id="fCancel">Abbrechen</button></div>
+  </form>
+  <div class="list" id="active" aria-live="polite"></div>
+  <details id="ruhtBox" hidden><summary id="ruhtSum">Ruht: Bereich ausgeblendet</summary><p class="dim" id="ruhtNote"></p><div class="list" id="ruht"></div></details>
+  <details id="closedBox" hidden><summary id="closedSum">Abgeschlossen &amp; pausiert</summary><div class="list" id="closed"></div></details>
+</div>

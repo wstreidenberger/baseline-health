@@ -1,0 +1,22 @@
+<div class="wrap">
+  <header>
+    <div class="hrow" id="hrow">
+      <div class="seg full bnav" id="hnav" role="group" aria-label="Trainingsansicht">
+        <button type="button" data-nav="home" aria-pressed="false">Start<i class="dot hidden" id="nbadge" aria-hidden="true"></i></button>
+        <button type="button" data-nav="hist" aria-pressed="false">Verlauf</button>
+        <button type="button" data-nav="plan" aria-pressed="false">Plan</button>
+      </div>
+      <div class="live hidden" id="liveh">
+        <button type="button" class="lback" id="liveback" aria-label="Zurück zur Startansicht"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6"/></svg><span>Start</span></button>
+        <div class="lmid"><b id="livepos"></b><small id="livesub"></small></div>
+        <span class="lmin" id="livemin"></span>
+      </div>
+    </div>
+    <div class="hstat"><span id="status" role="status">lädt</span></div>
+  </header>
+  <main id="view"></main>
+</div>
+
+<div class="bar" id="bar"><div class="bar-in" id="barin"></div></div>
+<div id="sheet"></div>
+<div id="toast"></div>

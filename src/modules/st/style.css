@@ -1,0 +1,93 @@
+/* Einstellungen: Abschnittskarten mit Überschrift, Formularfelder, Modulliste */
+.wrap{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);padding-block:0 8px}
+header{display:grid;gap:2px}
+h2{font-size:1.15rem;font-weight:700;letter-spacing:-.02em}
+.dim{color:var(--g1);font-size:.88rem;line-height:1.5}
+.card{display:grid;gap:14px}
+.card>header{gap:4px}
+/* 2.37.0 (M-1): Zeilenraster nur für Dock- und Modulliste; sonst traf es auch den Zeilenknopf unter Daten & Sicherung (.rows .row aus components.css) */
+#dockList .row,#mods .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+#dockList .row:first-of-type,#mods .row:first-of-type{border-top:0}
+.row .key{grid-column:2;margin-top:-6px;font:500 .68rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--g1)}
+textarea{min-height:96px}
+.mv{display:flex;gap:6px}
+.mv button{width:44px;height:44px;border:1.5px solid var(--line2);background:var(--wash);color:var(--ink);border-radius:10px;font-size:.8rem}
+.mv button[disabled]{opacity:.35;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;padding:2px 0}
+.chk span{min-width:0}
+.sec{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:center}
+.tiles{display:flex;flex-wrap:wrap;gap:4px 20px}
+.field{display:grid;gap:6px}
+.lbl{margin-top:6px;padding-top:14px;border-top:1px solid var(--line);font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+.pill{text-transform:none;font-family:var(--f-ui);letter-spacing:0;font-size:.85rem;border-color:var(--accent);color:var(--accent-t);background:var(--accent-l)}
+.status{min-height:19px;font-size:.88rem;color:var(--g1)}
+.status:empty{min-height:0;margin-top:-14px}
+.status.ok{color:var(--mint)} .status.bad{color:var(--coral)}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.presets .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn[disabled]{opacity:.55}
+@media (max-width:560px){.sec{grid-template-columns:auto minmax(0,1fr)}.sec input:not([type=checkbox]){grid-column:2;margin-bottom:10px}.sec input:not([type=checkbox]):last-child{margin-bottom:0}}
+.sec>span{font-weight:600;min-width:0;overflow-wrap:anywhere}
+
+/* Schalter: die Häkchen-Grundform der Komponenten (::before, Rand) gilt hier nicht */
+input.switch{margin:0}
+input.switch::before{content:none}
+/* Hinweisblock mit Liste (Regeln des Coachs) */
+.msg ul{margin:8px 0 0;padding-left:1.2em;display:grid;gap:4px}
+.msg b{display:block}
+/* Premium-Liste: ruhige Zeilen, kleiner Stempel statt großem Siegel */
+.item{box-shadow:none;align-items:flex-start}
+.item .l span{font:500 .82rem/1.4 var(--f-ui);letter-spacing:0;color:var(--g1)}
+.item .stamp{flex:none;transform:none;animation:none;border-width:1.5px;border-radius:6px;padding:2px 8px;font-size:.66rem;letter-spacing:.06em;white-space:nowrap}
+.item .stamp.k-mint{color:var(--mint)} .item .stamp.k-amber{color:var(--amber)}
+details{border-top:1px solid var(--line);padding-top:4px}
+details[open]>summary{margin-bottom:8px}
+#layer .sheet h2{font-size:1.2rem}
+
+/* Einstellungen als Unterseiten: Startliste (.rows .row aus components.css) und Kopf „‹ Einstellungen“ */
+.sthead{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.sthead .stt{margin:0;font:var(--t-h1);letter-spacing:var(--ls-h1)}
+.stback{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-left:-6px;padding:0 10px 0 4px;border:0;background:none;color:var(--accent-t);font:600 .95rem var(--f-ui);cursor:pointer}
+.stback .ic{width:20px;height:20px}
+.ring3,#ring3{align-self:flex-start}
+#ring3{display:flex;width:100%}
+#ring3>button{flex:1;min-height:44px;font:600 .88rem var(--f-ui);letter-spacing:0;text-transform:none}
+.key .dockpos{margin-left:8px;padding:1px 6px;border:1.5px solid var(--accent);border-radius:6px;color:var(--accent-t);letter-spacing:.04em}
+
+/* Sprache: Auswahlliste mit Review-Status je Sprache */
+.langs{display:grid;gap:8px}
+.lang{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;min-height:52px;padding:8px 14px;text-align:left;border:1.5px solid var(--line2);background:var(--wash);color:var(--ink);border-radius:12px;font:600 1rem var(--f-ui);cursor:pointer}
+.lang small{grid-column:1;font:500 .8rem var(--f-ui);color:var(--g1)}
+.lang .tick{grid-row:1 / span 2;grid-column:2;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line2)}
+.lang[aria-checked="true"]{border-color:var(--accent);background:var(--accent-l);color:var(--accent-t)}
+.lang[aria-checked="true"] .tick{background:var(--accent);border-color:var(--accent)}
+#unMarker{display:grid;gap:8px}
+#unMarker .field{grid-template-columns:minmax(0,1fr) minmax(0,9rem);align-items:center;gap:10px}
+
+/* Gruppenüberschriften der Startliste (Paket A3) */
+.grp-t{margin:14px 4px 6px}
+#stList>.grp-t:first-child{margin-top:0}
+#stList{display:block;background:none;border:0;border-radius:0;overflow:visible}
+#stList .rows{border:1.5px solid var(--line);border-radius:16px}
+
+/* Tagesuhr (D2): übliche Zeiten */
+.tu-rows{display:grid;gap:2px}
+.tu-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;align-items:center;min-height:48px}
+.tu-row label{font:600 15px/1.3 var(--f-ui);overflow-wrap:anywhere}
+.tu-row input{min-height:44px;width:7.2rem}
+.tu-row small{grid-column:2/4;color:var(--mu);font:var(--t-small);text-align:right}
+.tu-row .linkbtn{min-height:44px;padding:0 4px}
+
+/* Bereiche (Paket A): Zeile mit Name, Zustandszeile und Schalter (Trefferfläche 44 px) */
+.ber-row{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;color:var(--ink)}
+.ber-row:first-child{border-top:0}
+.ber-row .ber-t{flex:1;min-width:0;display:grid;gap:2px}
+.ber-row .ber-t small{color:var(--g1);font-size:.85rem;line-height:1.4}
+.ber-row .ber-t .ber-st{color:var(--ink)}
+.ber-row input.switch{box-sizing:border-box;width:62px;height:44px;margin:0 -8px 0 0;border:8px solid transparent;background-clip:padding-box;box-shadow:inset 0 0 0 1.5px var(--line2)}
+.ber-row input.switch:checked{border-color:transparent;box-shadow:inset 0 0 0 1.5px var(--accent)}
+.ber-row input.switch::before{content:none}
+.ber-row input.switch:focus-visible{outline:2px solid var(--accent-t);outline-offset:2px}
+.ber-row input.switch[aria-disabled="true"]{opacity:.55;cursor:default}
+.row .key .ber-aus{color:var(--amber,var(--g1));text-transform:none;letter-spacing:0;font-family:var(--f-ui);font-size:.8rem}

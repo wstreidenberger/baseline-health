@@ -1,0 +1,83 @@
+/* Ernährungs-Fragebogen (Paket P4): Aufbau und Antwortflächen wie der Plan-Assistent im Training (Regeln kopiert, keine Abhängigkeit zwischen Modulen) */
+:host{display:block}
+.wrap{padding:0 0 96px}
+.ico{width:1.1em;height:1.1em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;pointer-events:none}
+.row2{display:flex;gap:8px}
+.row2>*{flex:1}
+.lback{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 10px 0 2px;border:0;background:none;color:var(--accent-t);font:600 .95rem var(--f-ui)}
+.lback .ico{width:20px;height:20px;stroke-width:2.4}
+
+.wz-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.wz-prog{font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+.wz-bar{display:flex;gap:4px;margin:4px 2px 0}
+.wz-bar i{flex:1;height:5px;border-radius:3px;background:var(--line2);transition:background .3s var(--pop)}
+.wz-bar i.on{background:var(--accent)}
+.wz-h:focus{outline:none}
+.wz-h{margin:18px 2px 4px;font:700 1.55rem/1.15 var(--f-ui);letter-spacing:-.03em}
+.wz-p{margin:0 2px 8px;color:var(--g1);font-size:.92rem;line-height:1.45}
+.wz-opt{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:60px;padding:14px 16px;margin-top:8px;border:1.5px solid var(--line);border-radius:14px;background:var(--wash);color:var(--ink);text-align:left;font:600 1rem var(--f-ui)}
+.wz-opt small{margin-top:2px;color:var(--g1);font:500 13px/1.35 var(--f-ui)}
+.wz-opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-l)}
+.wz-opt[aria-disabled="true"]{opacity:.55;border-style:dashed;cursor:not-allowed}
+.wz-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.wz-grid .wz-opt{min-width:0}
+.wz-grid.g3{grid-template-columns:repeat(3,1fr)}
+.wz-grid.g4{grid-template-columns:repeat(4,1fr)}
+.wz-grid.g4 .wz-opt{padding:12px 6px;align-items:center;text-align:center}
+.wz-grid.g3 .wz-opt{padding:12px 6px;align-items:center;text-align:center}
+.wz-foot{position:sticky;bottom:var(--dockh,0px);z-index:5;margin-top:16px;padding:8px 0;background:var(--paper)}
+.wz-foot .row2>*{flex:1}
+.nq-skip{display:flex;justify-content:center;margin-top:-2px}
+.nq-skip button{min-height:44px;padding:0 16px;border:0;background:none;color:var(--accent-t);font:600 .92rem var(--f-ui)}
+.nq-sub{margin:18px 2px 0;font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+.nq-note{margin:10px 2px 0}
+.nq-in{animation:pop .3s var(--pop) both}
+
+/* Konzept-Zeile: Fläche plus Info-Knopf, Studienlage klappt darunter auf */
+.nq-k{display:flex;align-items:stretch;gap:6px}
+.nq-k .wz-opt{flex:1;min-width:0}
+.nq-i{flex:none;align-self:flex-start;width:48px;height:60px;margin-top:8px;border:1.5px solid var(--line);border-radius:14px;background:var(--wash);color:var(--accent-t);font:700 1rem var(--f-mono)}
+.nq-i[aria-expanded="true"]{border-color:var(--accent);background:var(--accent-l)}
+.nq-ev{margin:6px 0 0;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);animation:fade .25s var(--pop) both}
+.nq-ev p{font-size:.9rem;line-height:1.5;color:var(--ink2)}
+.nq-ev p+p{margin-top:8px}
+.nq-ev b{font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+.nq-why{display:block;margin-top:2px;color:var(--g1);font:500 13px/1.35 var(--f-ui)}
+
+/* Chips in Tippgröße */
+.nq-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.nq-ch{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--wash);color:var(--ink);font:600 .92rem var(--f-ui);text-align:left}
+.nq-ch[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-l)}
+.nq-ch .ico{width:16px;height:16px;stroke-width:2.4;color:var(--g1)}
+
+/* Suche */
+.nq-search{margin-top:10px}
+.nq-hits{display:grid;gap:6px;margin-top:8px}
+.nq-hit{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:left;font:600 .95rem var(--f-ui)}
+.nq-hit small{color:var(--g1);font:500 .8rem var(--f-ui)}
+
+/* Zeiten, Zahlen */
+.nq-times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.nq-times input{width:100%}
+.nq-budget{display:flex;align-items:center;gap:10px;margin-top:8px}
+.nq-budget input{flex:1}
+
+/* Vorschau */
+.nq-z{display:grid;gap:0;margin-top:10px;padding:4px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface)}
+.nq-z div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;min-height:44px;padding:10px 0;border-top:1px solid var(--line)}
+.nq-z div:first-child{border-top:0}
+.nq-z span{color:var(--g1)}
+.nq-z b{font:700 1.05rem var(--f-mono);font-variant-numeric:tabular-nums}
+.nq-z b small{font:500 .78rem var(--f-ui);color:var(--g1)}
+.nq-list{margin:10px 2px 0;padding:0;list-style:none;display:grid;gap:4px}
+.nq-list li{font-size:.9rem;line-height:1.45;color:var(--ink2)}
+.nq-sw input.switch{margin:0}
+.nq-sw input.switch::before{content:none}
+.nq-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin-top:14px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--wash);font:600 1rem var(--f-ui)}
+.nq-err{margin:10px 2px 0;padding:10px 12px;border-left:3px solid var(--coral);background:var(--coral-l);border-radius:8px;font-size:.9rem}
+.nq-ok{display:grid;place-items:center;gap:10px;padding:28px 12px 8px;text-align:center}
+.nq-ok svg{width:64px;height:64px;fill:none;stroke:var(--mint);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.nq-ok svg path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .1s var(--pop) forwards}
+.nq-ok svg circle{stroke:var(--line2);stroke-width:2}
+
+@media (max-width:360px){.wz-grid{grid-template-columns:1fr}.wz-grid.g3,.wz-grid.g4{grid-template-columns:1fr 1fr}}

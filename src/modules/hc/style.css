@@ -1,0 +1,124 @@
+/* Datenabruf (Panel „Daten“ in Körper und Token abruf): Verbindungskarte mit einem Primärknopf, Blutdruck, Schlaf und Weitere Daten zugeklappt.
+   Komponenten und Farben aus components.css und theme.css. */
+main{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);min-width:0;padding-top:12px}
+section{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-content:start;min-width:0}
+.card{display:grid;gap:10px}
+.card>*{margin-block:0}
+.sec-t small{margin-left:6px;font:500 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--g1)}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px}
+[hidden]{display:none!important}
+
+/* Verbindung */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips:empty{display:none}
+.actions{display:flex;gap:10px;align-items:stretch;margin-top:4px}
+.actions .btn{min-width:0}
+.actions .btn.primary{flex:1 1 auto}
+.actions .more{flex:none}
+.menubtns{display:flex;flex-direction:column;gap:8px}
+.csvbox,.abrufbox{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.abrufbox[hidden]{display:none}
+.abrufbox input.switch{margin:0}
+.abrufbox .chk{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-size:.9rem}
+.status{font:500 .78rem var(--f-mono);letter-spacing:.02em;color:var(--g1);font-variant-numeric:tabular-nums}
+#msg,#csvMsg,#bpMsg{overflow-wrap:anywhere}
+
+/* Schlaf */
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--g1)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tbl-wrap{overflow-x:auto;overscroll-behavior-x:contain;border:1.5px solid var(--line);border-radius:14px;
+  background:linear-gradient(to right,var(--surface) 30%,transparent),linear-gradient(to left,var(--surface) 30%,transparent),
+    radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.5),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.5),transparent);
+  background-position:0 0,100% 0,0 0,100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,12px 100%,12px 100%;background-attachment:local,local,scroll,scroll;
+  background-color:var(--surface)}
+.tbl-wrap .table th,.tbl-wrap .table td{white-space:nowrap;vertical-align:middle}
+.tbl-wrap .table th:first-child,.tbl-wrap .table td:first-child{position:sticky;left:0;z-index:1;background:var(--surface);font-weight:600}
+.tbl-wrap .table tbody tr:hover td{background:var(--wash)}
+.tbl-wrap .table td .btn.sm{min-height:44px}
+.stack{display:flex;gap:2px;height:12px;min-width:140px}
+.stack span{display:block;height:100%}
+.stack span:first-child{border-radius:4px 0 0 4px}.stack span:last-child{border-radius:0 4px 4px 0}
+
+/* Blutdruck: Eingabe im Sheet */
+#bpForm{display:grid;gap:12px}
+.bpgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:2px 0 0}
+.bpgrid .field:last-child{grid-column:1/-1}
+
+/* Weitere Daten: Karten je Datentyp mit den letzten sieben Tagen */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.grid .card{gap:4px;align-content:start}
+.dsec{display:block}
+#other details.card,#bp details.card{padding-block:2px}
+.sec-t small{display:block;margin:2px 0 0;font:500 .72rem var(--f-mono);letter-spacing:.04em;color:var(--g1);text-transform:none}
+.dsec>*:not(summary){margin-top:12px}
+details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font:600 .95rem var(--f-ui);letter-spacing:-.01em;list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details:not(.bl2-fold)>summary::after{content:"";flex:none;width:8px;height:8px;border-top:2px solid var(--g2);border-right:2px solid var(--g2);transform:rotate(135deg);margin:0 4px 4px 0;transition:transform .15s}
+details[open]:not(.bl2-fold)>summary::after{transform:rotate(-45deg);margin:4px 4px 0 0}
+details.card:not(.dsec){display:block}
+details.card:not(.dsec)>*:not(summary){margin-top:8px}
+details>summary .latest{margin-left:auto;font:600 .9rem var(--f-mono);color:var(--ink2)}
+details>summary .typ{min-width:0;overflow-wrap:anywhere}
+.lbl{font:500 .68rem/1.35 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+.grid .card dl{display:grid;grid-template-columns:1fr auto;gap:0;margin:8px 0 0;font-size:.92rem}
+.grid .card dt,.grid .card dd{padding:5px 0;border-top:1px dashed var(--line)}
+.grid .card dt{color:var(--g1)}
+.grid .card dd{margin:0;padding-left:12px;text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.grid .card dt:first-of-type,.grid .card dd:first-of-type{border-top:0}
+.grid .card dt:first-of-type{color:var(--ink2)}
+.grid .card dd:first-of-type{color:var(--ink);font-weight:700}
+
+/* Glukose: Tageskurve mit Zielbereich 70-180 mg/dl, darunter Kennzahlen */
+.glu-ch{display:block;width:100%;height:auto;max-height:180px}
+.glu-ch .gband{fill:var(--line);opacity:.55}
+.glu-ch .gline{stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.glu-ch .gt{fill:var(--g1);font:500 9px var(--f-mono)}
+.gkpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:0}
+.gkpi .gk{display:grid;gap:2px}
+.gkpi dt{font:500 .68rem/1.35 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+.gkpi dd{margin:0;font:600 .95rem var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* Schmale Bildschirme: Tabellen enger, Quelle der Blutdruckwerte entfällt (der Löschen-Knopf zeigt eigene Einträge) */
+@media (max-width:560px){
+  .tbl-wrap .table{font-size:.84rem}
+  .tbl-wrap .table th,.tbl-wrap .table td{padding:8px 6px}
+  #bp .table th:nth-child(6),#bp .table td:nth-child(6){display:none}
+  #bp .table td .btn.sm{padding:4px 8px;font-size:.82rem}
+}
+
+/* D3 K: Kopf der Daten-Seite und Faltzeilen */
+.dhead{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.dhead>*{margin-block:0}
+.actions .bl2-btn.main{flex:1 1 auto}
+#h-other small{display:block;margin:2px 0 0;font:500 .72rem var(--f-mono);letter-spacing:.04em;color:var(--g1);text-transform:none}
+.bl2-fold>summary>span{min-width:0}
+
+/* D3 K Auflage S-2 (Regeln 6 und 9): keine Großbuchstaben, kein Mono außer Code und Roh-IDs, keine Karte um die Tabelle, Leerzustand als Satz mit Knopf */
+.num,.table .num,.table td.n,.grid .card dd,.gkpi dd,details>summary .latest{font-family:var(--f-ui);font-variant-numeric:tabular-nums}
+.table th{font:600 13px/1.3 var(--f-ui);letter-spacing:0;text-transform:none;color:var(--mu)}
+.status,#last{font:500 13px/1.4 var(--f-ui);letter-spacing:0;color:var(--mu)}
+.legend{font:500 13px/1.4 var(--f-ui);letter-spacing:0;text-transform:none}
+.lbl,.gkpi dt{font:var(--t-label);letter-spacing:0;text-transform:none;color:var(--mu)}
+.sec-t small,#h-other small{font:500 13px/1.4 var(--f-ui);letter-spacing:0;text-transform:none;color:var(--mu)}
+.glu-ch .gt{font:500 11px var(--f-ui)}
+.tbl-wrap{border:0;border-radius:0;background:none}
+.tbl-wrap .table th:first-child,.tbl-wrap .table td:first-child{background:var(--gr)}
+.grid .card{background:none;border:0;box-shadow:none;padding:0}
+#fBp.is-leer .bl2-fold-b{display:grid;gap:10px;justify-items:start}
+#fBp.is-leer #bp{order:-1}
+#fBp.is-leer #bpSub{display:none}
+#fBp.is-leer .sech{justify-content:flex-start}
+#bp details.card{background:none;border:0;box-shadow:none;padding:0}
+#bp details.card>summary{font:600 14px/1.3 var(--f-ui);color:var(--mu)}
+/* O4 (24.11.2026): Verlaufslinie Gewicht und Blutdruck */
+.trend{margin:4px 0 10px;display:grid;gap:4px}
+.trend svg{display:block;width:100%;height:auto;max-height:200px}
+.trend .tgrid{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+.trend .tt{fill:var(--g1);font:500 12px var(--f-ui);font-variant-numeric:tabular-nums}
+.trend .tline{stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.trend .tline.s1,.trend .tdot.s1,.trend .tleg i.s1{stroke:var(--accent);fill:var(--accent);background:var(--accent)}
+.trend .tline.s2,.trend .tdot.s2,.trend .tleg i.s2{stroke:var(--g1);fill:var(--g1);background:var(--g1)}
+.trend .tline{fill:none!important}
+.trend .tleg{display:flex;flex-wrap:wrap;gap:12px;font-size:.8125rem;color:var(--g1)}
+.trend .tleg span{display:inline-flex;align-items:center;gap:6px}
+.trend .tleg i{display:inline-block;width:14px;height:3px;border-radius:2px}

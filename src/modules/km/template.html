@@ -1,0 +1,47 @@
+<div class="wrap">
+  <div id="status" class="status hidden" role="status"></div>
+  <!-- Segmente Maße | DEXA: BL.ui.panels (die Hülle bindet sie nach dem Start); Texte setzt script.js -->
+  <div class="seg full" data-panels data-default="masse" role="group" id="kmSeg">
+    <button type="button" data-panel-for="masse" aria-pressed="false" id="kmSegM"></button>
+    <button type="button" data-panel-for="dexa" aria-pressed="false" id="kmSegD"></button>
+  </div>
+
+  <!-- Maße: letzter Wert je Umfang mit Unterschied zur vorigen Messung, Rechenwerte -->
+  <div data-panel="masse" class="panel" id="kmPanM" hidden>
+    <div class="mhead" id="kmHead">
+      <p class="bl2-say" id="kmSatz"></p>
+      <p class="bl2-sm" id="kmSub"></p>
+      <div id="kmRng"></div>
+    </div>
+    <p class="note" id="kmHintM"></p>
+    <!-- Figur wie im Maßband-App-Vorbild: Felder links und rechts der Körperfigur, Tippen öffnet Verlauf oder Formular -->
+    <section class="card km-fig" id="kmFig" aria-labelledby="kmFigT">
+      <div class="km-fig-h"><h3 id="kmFigT"></h3><button type="button" class="bl2-btn side" id="kmWo"></button></div>
+      <div class="km-fig-g" id="kmFigG"></div>
+    </section>
+    <button class="bl2-btn main wide" type="button" id="kmAddM"></button>
+    <button class="bl2-btn side wide" type="button" id="kmImpM"></button>
+    <div class="rows" id="kmMRows"></div>
+    <p class="note" id="kmLeerM" hidden></p>
+    <section class="card km-calc" id="kmCalc" aria-labelledby="kmCalcT" hidden></section>
+    <details class="bl2-fold" id="kmBpFold">
+      <summary><span id="kmBpT"></span><i class="bl2-chev" aria-hidden="true"></i></summary>
+      <div class="bl2-fold-b"><p class="bl2-sm" id="kmBpTx"></p><button class="bl2-btn side" type="button" id="kmBpGo"></button></div>
+    </details>
+  </div>
+
+  <!-- DEXA: Liste der Scans, Detail und Formular im Sheet -->
+  <div data-panel="dexa" class="panel" id="kmPanD" hidden>
+    <div id="kmBetaD"></div>
+    <button class="btn primary wide" type="button" id="kmAddD"></button>
+    <div class="rows" id="kmDRows"></div>
+    <p class="note" id="kmLeerD" hidden></p>
+    <section class="card km-pdf" aria-labelledby="kmPdfT">
+      <h3 id="kmPdfT"></h3>
+      <p class="note" id="kmPdfTx"></p>
+      <button class="btn ghost wide" type="button" id="kmPdfGo"></button>
+    </section>
+  </div>
+
+  <p class="note" id="kmFuss"></p>
+</div>

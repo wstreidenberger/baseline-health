@@ -1,0 +1,12 @@
+{
+  "de": { "status": "quelle" },
+  "en": { "status": "reviewed", "von": "Agent C2 (Gegenprobe gelesen)", "t": "2026-11-03" },
+  "es": { "status": "machine", "von": "Agent C2", "t": "2026-11-03" },
+  "fr": { "status": "machine", "von": "Agent C2", "t": "2026-11-03" },
+  "it": { "status": "machine", "von": "Agent C2", "t": "2026-11-03" },
+  "pt-BR": { "status": "machine", "von": "Agent C2", "t": "2026-11-03" },
+  "nl": { "status": "machine", "von": "Agent C2", "t": "2026-11-03" },
+  "pl": { "status": "machine", "von": "Agent C2", "t": "2026-11-03" },
+  "ru": { "status": "machine", "von": "Agent C2", "t": "2026-11-03" },
+  "tr": { "status": "machine", "von": "Agent C2", "t": "2026-11-03" }
+}

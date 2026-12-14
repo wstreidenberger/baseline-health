@@ -1,0 +1,66 @@
+/* Mehr: Suchzeile, Profilkarte, Gruppen mit Chevron-Zeilen (PLAN-REDESIGN 4.2). Zeilen: components.css (.rows .row). */
+.wrap{display:flex;flex-direction:column;gap:16px;padding-block:0 8px;min-width:0}
+.fx,.ext{display:contents}
+.grp-t{margin:6px 2px -8px;font-weight:500}
+.suche-box .row{min-height:56px;color:var(--g1)}
+.suche-box .row-t b{font-weight:500;color:var(--g1)}
+.pcard{display:flex;flex-direction:column;gap:12px;padding:16px}
+.pc-top{display:flex;align-items:center;gap:14px;min-width:0}
+.avatar{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--accent-l);color:var(--accent-t);font:700 1.25rem var(--f-ui)}
+.avatar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pc-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pc-t b{font:var(--t-h1);letter-spacing:var(--ls-h1);overflow-wrap:anywhere}
+.pc-t small{font:var(--t-small);color:var(--g1);overflow-wrap:anywhere}
+.pcard .btn{align-self:flex-start;min-height:44px}
+.pc-act{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.pc-ext{display:contents}
+.pc-line{font:var(--t-small);color:var(--g1);overflow-wrap:anywhere}
+.pc-line[hidden]{display:none}
+/* Voreinstellung-Sheet */
+.presets{display:flex;flex-direction:column}
+.presets .popt{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 4px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.presets .popt:first-child{border-top:0}
+.presets .popt .pt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.presets .popt .pt b{font-weight:700;letter-spacing:-.01em}
+.presets .popt .pt small{font:var(--t-small);color:var(--g1)}
+.presets .popt .tick{flex:none;width:22px;height:22px;border:1.5px solid var(--line2);border-radius:50%}
+.presets .popt[aria-pressed=true] .tick{border-color:var(--accent);background:radial-gradient(var(--accent) 0 38%,transparent 42%)}
+.sheet-note{font:var(--t-small);color:var(--g1);margin-top:8px}
+.rows[hidden],.grp-t[hidden]{display:none}
+/* Postfach (1.8.1, core/84-postfach.js): Zähler-Abzeichen in der Zeile, Blatt mit drei Abschnitten */
+.pfx-pill{position:relative;flex:none;display:grid;place-items:center;width:52px;min-height:44px;padding:0;border:1.5px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--accent-t);cursor:pointer}
+.pfx-pill:hover{background:var(--wash)}
+.pfx-pill:focus-visible{outline:3px solid var(--accent-t);outline-offset:2px}
+.pfx-badge{position:absolute;top:-8px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--mint);color:var(--mint-ink);font:700 .75rem/22px var(--f-ui);text-align:center;font-variant-numeric:tabular-nums;border:2px solid var(--surface);box-sizing:content-box}
+.pfx{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pfx-secs{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pfx-sec{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pfx-h{display:flex;align-items:baseline;gap:8px;margin:0;font:500 .72rem/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+.pfx-n{font-variant-numeric:tabular-nums}
+.pfx-list{list-style:none;margin:0;padding:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.pfx-item+.pfx-item{border-top:1px solid var(--line)}
+.pfx-head{display:flex;align-items:center;gap:10px;width:100%;min-width:0;min-height:56px;padding:8px 12px;border:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.pfx-head:hover{background:var(--wash)}
+.pfx-head:focus-visible{outline:3px solid var(--accent-t);outline-offset:-3px}
+.pfx-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pfx-title{font-weight:600;font-size:.95rem;letter-spacing:-.01em;overflow-wrap:anywhere}
+.pfx-meta{font:var(--t-small);color:var(--g1);overflow-wrap:anywhere}
+.pfx-chip{flex:none;max-width:40%;padding:3px 9px;border:1.5px solid currentColor;border-radius:999px;background:var(--wash);font:600 .72rem/1.25 var(--f-ui);text-align:center;overflow-wrap:anywhere}
+.pfx-chip.s-offen{color:var(--accent-t)}
+.pfx-chip.s-in_arbeit{color:var(--amber)}
+.pfx-chip.s-erledigt{color:var(--mint)}
+.pfx-chip.s-abgelehnt{color:var(--coral)}
+.pfx-head[aria-expanded=true] .chev{transform:rotate(135deg)}
+.pfx-detail{display:flex;flex-direction:column;gap:10px;min-width:0;padding:2px 14px 14px}
+.pfx-detail[hidden]{display:none}
+.pfx-md{min-width:0;font:var(--t-body);color:var(--ink2);overflow-wrap:anywhere}
+.pfx-md p{margin:0;white-space:pre-line}
+.pfx-md p+p,.pfx-md p+ul,.pfx-md ul+p,.pfx-md ul+ul{margin-top:8px}
+.pfx-md ul{margin:0;padding-left:20px}
+.pfx-md li+li{margin-top:2px}
+.pfx-md strong{color:var(--ink);font-weight:700}
+.pfx-md code{padding:1px 5px;border-radius:5px;background:var(--wash);color:var(--ink);font:500 .88em var(--f-mono);overflow-wrap:anywhere}
+.pfx-lbl{margin:2px 0 -4px;font:500 .72rem/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+.pfx-when{margin:0;font:var(--t-small);color:var(--g1)}
+.pfx-none,.pfx-leer{margin:0;padding:12px 14px;border:2px dashed var(--line2);border-radius:14px;background:var(--wash);color:var(--g1);font:var(--t-small)}
+.pfx-leer[hidden],.pfx-secs[hidden],.pfx-none[hidden],.pfx-list[hidden]{display:none}

@@ -1,0 +1,22 @@
+{
+ "mehr.suche": "Search for an area, setting or action …",
+ "mehr.grp.bereiche": "More areas",
+ "mehr.grp.auswertung": "Analysis & reports",
+ "mehr.grp.daten": "Data & connections",
+ "mehr.grp.app": "App",
+ "mehr.row.abruf": "Devices & health data",
+ "mehr.row.einstellungen.sub": "Home screen, sleep, reminders, security",
+ "mehr.row.ueber": "About Baseline",
+ "mehr.row.ueber.sub": "Version {v} · Privacy · Licenses",
+ "mehr.row.supps.sub": "Supplements & medication",
+ "mehr.row.supps.sub2": "Supplements & medication · {x}",
+ "App": "App",
+ "Auswertung & Berichte": "Analysis & reports",
+ "Bereich, Einstellung oder Aktion suchen …": "Search for an area, setting or action …",
+ "Daten & Verbindungen": "Data & connections",
+ "Weitere Bereiche": "More areas",
+ "mehr.row.beide": "Baseline check & setup",
+ "mehr.row.beide.sub": "Check {a} of {b} · Setup {c} of {d}",
+ "mehr.row.koerper.sub": "Recovery, sleep, measures, data",
+ "mehr.row.beide.fertig": "Check {a} of {b} · setup complete"
+}

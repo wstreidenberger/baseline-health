@@ -1,0 +1,383 @@
+<!doctype html>
+<!-- Progress Cam: statische Aufnahme-Seite (eine Datei, kein Build, keine externen Ressourcen, kein Netzaufruf).
+     Nimmt die Posen freihändig mit Countdown auf. Fotos bleiben in IndexedDB "progresscam/shots" dieses Browsers; Export über Teilen/Speichern.
+     Dateiname JJJJ-MM-TT_HHMM_<pose>[_n].jpg ist das Gegenstück zu parseName() in src/modules/fo/script.js (Foto-Tab in Baseline);
+     die Pose-Schlüssel entsprechen POSEN dort. Tests: test/cam/cam.spec.mjs. Auslieferung: docs/RELEASE.md, Abschnitt Progress Cam. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1514" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f7f6" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<title>Progress Cam</title>
+<style>
+:root{--bg:#0f1514;--surface:#18211f;--surface2:#1f2927;--ink:#e4ece9;--muted:#95a5a0;--line:#2d3a37;--accent:#7fa8d6;--accent-ink:#0e1a26;--ok:#6cc996;--bad:#ee8c7b}
+@media (prefers-color-scheme: light){:root{--bg:#f4f7f6;--surface:#fff;--surface2:#eef2f1;--ink:#16211f;--muted:#566561;--line:#cfd9d6;--accent:#2f6aa3;--accent-ink:#fff;--ok:#1c7a4a;--bad:#b3392a}.banner{background:#e3f4ea}.msg{background:#fbe9e6}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{font-size:24px;margin:4px 0 2px;letter-spacing:.01em}
+h2{font-size:13px;margin:0 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+p.lead{margin:0 0 16px;color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;min-height:48px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row label{flex:1}
+select,input[type=number]{min-height:44px;font:inherit;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:96px}
+input[type=checkbox]{width:24px;height:24px;margin:10px;accent-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{min-height:44px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);padding:12px 16px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);width:100%;font-size:18px;padding:16px}
+button.danger{border-color:var(--bad);color:var(--bad)}
+button:disabled{opacity:.5}
+.btns{display:flex;gap:10px;margin-top:10px}
+.btns button{flex:1}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.banner{background:#173226;border:1px solid var(--ok);color:var(--ok);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.banner b{color:var(--ink)}
+.msg{background:#3a1d19;border:1px solid var(--bad);color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.msg ol{margin:6px 0 0;padding-left:20px}
+.sess{border-top:1px solid var(--line);padding:12px 0}
+.sess:first-of-type{border-top:0}
+.sess .meta{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.sess .meta span{color:var(--muted);font-weight:400}
+.thumbs{display:flex;gap:6px;overflow-x:auto;margin:8px 0}
+.thumbs img{height:84px;width:auto;border-radius:6px;border:1px solid var(--line);flex:none}
+#stage{position:fixed;inset:0;background:#000;z-index:10}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#flash.on{animation:fl .35s ease-out}
+@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+#hud{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+#hud button{pointer-events:auto}
+#top{text-align:center}
+#phase{font-size:28px;font-weight:700}
+#sub{font-size:16px;color:#dfe8e5;margin-top:4px}
+#big{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:36vh;font-weight:800;line-height:1;color:#fff;opacity:.92}
+#bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#prog{font-size:15px;background:rgba(0,0,0,.5);padding:8px 12px;border-radius:999px}
+#abort{background:rgba(0,0,0,.55);color:#fff;border-color:#fff}
+.mirror{transform:scaleX(-1)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<main id="home">
+  <h1>Progress Cam</h1>
+  <p class="lead">Handy hinstellen, Start drücken, Posen nach Ansage einnehmen. Die Fotos löst die Seite selbst aus. Alles bleibt auf diesem Gerät.</p>
+  <div id="banner" class="banner" role="status" hidden></div>
+  <div id="msg" class="msg" role="alert" hidden></div>
+
+  <div class="card">
+    <h2>Ablauf</h2>
+    <div class="row"><label for="s-cam">Kamera</label>
+      <select id="s-cam"><option value="environment">Rückkamera (beste Qualität)</option><option value="user">Frontkamera (Vorschau sichtbar)</option></select></div>
+    <div class="row"><label for="s-lead">Zeit bis zum Start (s)</label><input id="s-lead" type="number" min="3" max="120" inputmode="numeric"></div>
+    <div class="row"><label for="s-pause">Zeit pro Pose bis Foto (s)</label><input id="s-pause" type="number" min="3" max="60" inputmode="numeric"></div>
+    <div class="row"><label for="s-shots">Fotos pro Pose</label>
+      <select id="s-shots"><option>1</option><option>2</option><option>3</option></select></div>
+    <div class="row"><label for="s-voice">Sprachansage</label><input id="s-voice" type="checkbox"></div>
+    <div class="row"><label for="s-nums">Zahlen 3, 2, 1 ansagen</label><input id="s-nums" type="checkbox"></div>
+  </div>
+
+  <div class="card">
+    <h2>Posen (in dieser Reihenfolge)</h2>
+    <div id="poses"></div>
+    <p class="hint">Reihenfolge so gewählt, dass du dich immer in dieselbe Richtung drehst.</p>
+  </div>
+
+  <div class="btns" style="margin-bottom:14px"><button id="btn-test" type="button">Kamera testen</button></div>
+  <button id="btn-start" class="primary" type="button">Start</button>
+  <p class="hint">Beim ersten Start fragt der Browser nach dem Kamerazugriff. Das Display bleibt während der Aufnahme an. Lautstärke vorher prüfen.</p>
+  <p class="hint" id="privacy">Alle Fotos bleiben auf diesem Gerät (Browser-Speicher). Nichts wird hochgeladen. Danach in Baseline, Fotos, hochladen.</p>
+
+  <div class="card" style="margin-top:18px">
+    <h2>Gespeicherte Aufnahmen</h2>
+    <div id="list"><p class="hint">Noch nichts gespeichert.</p></div>
+  </div>
+</main>
+
+<section id="stage" hidden>
+  <video id="cam" playsinline muted autoplay></video>
+  <div id="flash"></div>
+  <div id="hud">
+    <div id="top"><div id="phase" aria-live="polite"></div><div id="sub"></div></div>
+    <div id="big" aria-live="polite"></div>
+    <div id="bottom"><div id="prog"></div><button id="abort" type="button">Abbrechen</button></div>
+  </div>
+</section>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var POSES=[
+ {k:"vorne",n:"Vorne",h:"Entspannt stehen, Arme locker neben dem Körper.",on:1},
+ {k:"links",n:"Linke Seite",h:"Linke Seite zur Kamera, Arme locker.",on:1},
+ {k:"hinten",n:"Rücken",h:"Rücken zur Kamera, Arme locker.",on:1},
+ {k:"rechts",n:"Rechte Seite",h:"Rechte Seite zur Kamera, Arme locker.",on:1},
+ {k:"vorne-angespannt",n:"Vorne angespannt",h:"Vorne, Arme und Oberkörper anspannen.",on:0},
+ {k:"hinten-angespannt",n:"Rücken angespannt",h:"Rücken zur Kamera, Lat Spread.",on:0},
+ {k:"gesicht",n:"Gesicht",h:"Gesicht frontal, Kamera nah.",on:0}
+];
+var DEF={cam:"environment",lead:20,pause:8,shots:1,voice:true,nums:true,poses:{}};
+POSES.forEach(function(p){DEF.poses[p.k]=!!p.on;});
+var S=load();
+function load(){
+  var s=null;try{s=JSON.parse(localStorage.getItem("pc_settings")||"null");}catch(e){}
+  var o=JSON.parse(JSON.stringify(DEF));
+  if(s){Object.keys(o).forEach(function(k){if(k==="poses"){POSES.forEach(function(p){if(s.poses&&typeof s.poses[p.k]==="boolean")o.poses[p.k]=s.poses[p.k];});}else if(s[k]!==undefined)o[k]=s[k];});}
+  return o;
+}
+function save(){try{localStorage.setItem("pc_settings",JSON.stringify(S));}catch(e){}}
+
+/* ---------- Einstellungen UI ---------- */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function renderSettings(){
+  $("s-cam").value=S.cam;$("s-lead").value=S.lead;$("s-pause").value=S.pause;$("s-shots").value=String(S.shots);
+  $("s-voice").checked=!!S.voice;$("s-nums").checked=!!S.nums;
+  $("poses").innerHTML=POSES.map(function(p){
+    return '<div class="row"><label for="p-'+p.k+'">'+esc(p.n)+'</label><input type="checkbox" id="p-'+p.k+'" data-pose="'+p.k+'"'+(S.poses[p.k]?" checked":"")+'></div>';
+  }).join("");
+}
+function readSettings(){
+  S.cam=$("s-cam").value;
+  S.lead=clamp(parseInt($("s-lead").value,10),3,120,20);
+  S.pause=clamp(parseInt($("s-pause").value,10),3,60,8);
+  S.shots=clamp(parseInt($("s-shots").value,10),1,3,1);
+  S.voice=$("s-voice").checked;S.nums=$("s-nums").checked;
+  POSES.forEach(function(p){var c=$("p-"+p.k);if(c)S.poses[p.k]=c.checked;});
+  save();
+}
+function showMsg(html){var m=$("msg");m.innerHTML=html;m.hidden=false;window.scrollTo(0,0);}
+function clearMsg(){var m=$("msg");m.hidden=true;m.innerHTML="";}
+function camError(e){
+  var name=e&&e.name||"",denied=name==="NotAllowedError"||name==="SecurityError"||name==="PermissionDeniedError";
+  if(denied)return "<b>Kein Zugriff auf die Kamera.</b><ol><li>Schloss-Symbol links neben der Adresse antippen (Chrome).</li><li>Kamera auf \u201eZulassen\u201c stellen.</li><li>Seite neu laden und Start drücken.</li></ol>";
+  if(name==="NotFoundError"||name==="OverconstrainedError"||name==="DevicesNotFoundError")return "<b>Keine passende Kamera gefunden.</b> Andere Kamera in den Einstellungen wählen oder prüfen, ob eine andere App die Kamera nutzt.";
+  return "<b>Kamera nicht verfügbar.</b> "+esc(e&&e.message||e);
+}
+function clamp(v,a,b,d){if(!isFinite(v))return d;return Math.max(a,Math.min(b,v));}
+document.addEventListener("change",function(e){if(e.target.closest("#home .card"))readSettings();});
+
+/* ---------- Audio ---------- */
+var AC=null;
+function ac(){
+  if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();}
+  if(AC.state==="suspended"&&AC.resume)AC.resume();
+  return AC;
+}
+function beep(freq,dur,vol){
+  try{
+    var c=ac();if(!c)return;
+    var o=c.createOscillator(),g=c.createGain(),t=c.currentTime,v=vol||0.3;
+    o.type="sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+0.03);
+  }catch(e){}
+}
+function shutterSound(){beep(2000,0.05,0.35);setTimeout(function(){beep(1000,0.09,0.35);},70);}
+var voice=null;
+function pickVoice(){try{var vs=speechSynthesis.getVoices();voice=vs.filter(function(v){return /^de/i.test(v.lang);})[0]||null;}catch(e){}}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function say(text,wait){
+  if(!S.voice||!("speechSynthesis" in window))return Promise.resolve();
+  return new Promise(function(res){
+    try{
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(text),done=false;
+      u.lang="de-DE";if(voice)u.voice=voice;
+      function fin(){if(!done){done=true;res();}}
+      u.onend=fin;u.onerror=fin;
+      speechSynthesis.speak(u);
+      if(!wait)res();else setTimeout(fin,Math.max(2500,text.length*120));
+    }catch(e){res();}
+  });
+}
+
+/* ---------- Speicher (IndexedDB) ---------- */
+var _db=null;
+function db(){
+  if(_db)return _db;
+  _db=new Promise(function(res,rej){
+    var r=indexedDB.open("progresscam",1);
+    r.onupgradeneeded=function(){var s=r.result.createObjectStore("shots",{keyPath:"id"});s.createIndex("session","session");};
+    r.onsuccess=function(){res(r.result);};
+    r.onerror=function(){rej(r.error);};
+  });
+  return _db;
+}
+async function putShot(o){var d=await db();return new Promise(function(res,rej){var t=d.transaction("shots","readwrite");t.objectStore("shots").put(o);t.oncomplete=res;t.onerror=function(){rej(t.error);};});}
+async function allShots(){var d=await db();return new Promise(function(res,rej){var q=d.transaction("shots").objectStore("shots").getAll();q.onsuccess=function(){res(q.result||[]);};q.onerror=function(){rej(q.error);};});}
+async function delSession(id){
+  var d=await db(),shots=(await allShots()).filter(function(s){return s.session===id;});
+  return new Promise(function(res,rej){var t=d.transaction("shots","readwrite"),st=t.objectStore("shots");shots.forEach(function(s){st.delete(s.id);});t.oncomplete=res;t.onerror=function(){rej(t.error);};});
+}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+
+/* ---------- Dateinamen, Teilen ---------- */
+function p2(n){return (n<10?"0":"")+n;}
+function stampOf(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+"_"+p2(d.getHours())+p2(d.getMinutes());}
+function sleepPlain(ms){return new Promise(function(r){setTimeout(r,ms);});}
+async function shareSession(id){
+  var shots=(await allShots()).filter(function(s){return s.session===id;}).sort(function(a,b){return a.id-b.id;});
+  if(!shots.length)return;
+  var files=shots.map(function(s){return new File([s.blob],s.name,{type:"image/jpeg"});});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:files})){await navigator.share({files:files,title:"Progress-Fotos"});return;}
+  }catch(e){if(e&&e.name==="AbortError")return;}
+  for(var i=0;i<files.length;i++){
+    var a=document.createElement("a"),u=URL.createObjectURL(files[i]);
+    a.href=u;a.download=files[i].name;document.body.appendChild(a);a.click();a.remove();
+    await sleepPlain(500);setTimeout(function(x){URL.revokeObjectURL(x);},10000,u);
+  }
+}
+
+/* ---------- Liste ---------- */
+var thumbUrls=[];
+async function renderList(){
+  thumbUrls.forEach(function(u){URL.revokeObjectURL(u);});thumbUrls=[];
+  var box=$("list"),shots=[];
+  try{shots=await allShots();}catch(e){box.innerHTML='<p class="hint">Speicher nicht verfügbar: '+esc(e&&e.message||e)+'</p>';return;}
+  if(!shots.length){box.innerHTML='<p class="hint">Noch nichts gespeichert.</p>';return;}
+  var by={};shots.forEach(function(s){(by[s.session]=by[s.session]||[]).push(s);});
+  var ids=Object.keys(by).map(Number).sort(function(a,b){return b-a;});
+  box.innerHTML=ids.map(function(id){
+    var g=by[id].sort(function(a,b){return a.id-b.id;}),d=new Date(id);
+    var th=g.map(function(s){var u=URL.createObjectURL(s.blob);thumbUrls.push(u);return '<img src="'+u+'" alt="'+esc(s.pose)+'">';}).join("");
+    return '<div class="sess"><div class="meta">'+esc(d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"})+" "+p2(d.getHours())+":"+p2(d.getMinutes()))+'<span>'+g.length+' Fotos</span></div>'+
+      '<div class="thumbs">'+th+'</div>'+
+      '<div class="btns"><button type="button" data-share="'+id+'">Teilen / Speichern</button><button type="button" class="danger" data-del="'+id+'">Alle löschen</button></div></div>';
+  }).join("");
+}
+$("list").addEventListener("click",async function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.share){b.disabled=true;try{await shareSession(Number(b.dataset.share));}finally{b.disabled=false;}}
+  if(b.dataset.del){
+    if(b.dataset.armed){await delSession(Number(b.dataset.del));renderList();return;}
+    b.dataset.armed="1";b.textContent="Wirklich löschen?";
+    setTimeout(function(){if(b.isConnected&&b.dataset.armed){delete b.dataset.armed;b.textContent="Alle löschen";}},4000);
+  }
+});
+$("banner").addEventListener("click",async function(e){
+  var b=e.target.closest("button");if(!b)return;
+  b.disabled=true;try{await shareSession(Number(b.dataset.share));}finally{b.disabled=false;}
+});
+
+/* ---------- Kamera ---------- */
+var stream=null,wake=null,run=null,previewing=false;
+var cam=$("cam");
+async function openCam(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("Kamera-API nicht verfügbar (HTTPS nötig).");
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:S.cam},width:{ideal:1920},height:{ideal:1080}},audio:false});
+  cam.srcObject=stream;
+  cam.classList.toggle("mirror",S.cam==="user");
+  await cam.play();
+  try{if(navigator.wakeLock)wake=await navigator.wakeLock.request("screen");}catch(e){}
+}
+function closeCam(){
+  try{if(stream)stream.getTracks().forEach(function(t){t.stop();});}catch(e){}
+  stream=null;cam.srcObject=null;
+  try{if(wake)wake.release();}catch(e){}
+  wake=null;
+}
+document.addEventListener("visibilitychange",async function(){
+  if(document.visibilityState==="visible"&&stream&&navigator.wakeLock&&!wake){try{wake=await navigator.wakeLock.request("screen");}catch(e){}}
+});
+function showStage(on){$("stage").hidden=!on;$("home").hidden=on;}
+function snap(){
+  var w=cam.videoWidth,h=cam.videoHeight;
+  if(!w||!h)return Promise.reject(new Error("Kein Videobild"));
+  var sc=Math.min(1,1920/Math.max(w,h)),c=document.createElement("canvas");
+  c.width=Math.round(w*sc);c.height=Math.round(h*sc);
+  c.getContext("2d").drawImage(cam,0,0,c.width,c.height);
+  return new Promise(function(res,rej){c.toBlob(function(b){b?res(b):rej(new Error("Foto konnte nicht erzeugt werden"));},"image/jpeg",0.88);});
+}
+function flash(){var f=$("flash");f.classList.remove("on");void f.offsetWidth;f.classList.add("on");}
+
+/* ---------- Ablauf ---------- */
+function chk(){if(!run||run.abort)throw "abort";}
+async function sleep(ms){await sleepPlain(ms);chk();}
+async function countdown(n){
+  for(var i=n;i>=1;i--){
+    $("big").textContent=String(i);
+    if(i<=3){beep(i===1?1300:850,0.13);if(S.nums)say(String(i),false);}
+    await sleep(1000);
+  }
+  $("big").textContent="";
+}
+async function startSession(){
+  readSettings();
+  var poses=POSES.filter(function(p){return S.poses[p.k];});
+  if(!poses.length){showMsg("<b>Keine Pose gewählt.</b> Bitte mindestens eine Pose wählen.");return;}
+  clearMsg();
+  ac();
+  try{if("speechSynthesis" in window){var w=new SpeechSynthesisUtterance(" ");w.volume=0;speechSynthesis.speak(w);}}catch(e){}
+  try{await openCam();}catch(e){showMsg(camError(e));closeCam();return;}
+  previewing=false;
+  run={abort:false};
+  showStage(true);
+  $("phase").textContent="";$("sub").textContent="";$("big").textContent="";$("prog").textContent="";
+  var session=Date.now(),stamp=stampOf(new Date(session)),count=0,saved=0;
+  try{
+    $("phase").textContent="Position einnehmen";
+    $("sub").textContent="Es geht gleich los";
+    $("prog").textContent=poses.length+" Posen";
+    await say("Position einnehmen. Es geht gleich los.",true);chk();
+    await countdown(S.lead);
+    for(var i=0;i<poses.length;i++){
+      var p=poses[i];
+      $("phase").textContent=p.n;$("sub").textContent=p.h;
+      $("prog").textContent="Pose "+(i+1)+" von "+poses.length;
+      await say(p.n+". "+p.h,true);chk();
+      await countdown(S.pause);
+      for(var s=0;s<S.shots;s++){
+        shutterSound();flash();
+        var blob=await snap();
+        count++;
+        await putShot({id:session*10+count,session:session,pose:p.k,name:stamp+"_"+p.k+(s>0?"_"+(s+1):"")+".jpg",blob:blob,at:Date.now()});
+        saved++;
+        $("prog").textContent="Pose "+(i+1)+" von "+poses.length+" · "+saved+" Fotos";
+        if(s<S.shots-1){await sleep(1500);}
+      }
+      await sleep(900);
+    }
+    $("phase").textContent="Fertig";$("sub").textContent="";
+    await say("Fertig. Gut gemacht.",true);
+  }catch(e){
+    if(e!=="abort"){console.error(e);showMsg("<b>Fehler während der Aufnahme.</b> "+esc(e&&e.message||e));}
+  }finally{
+    try{speechSynthesis.cancel();}catch(e){}
+    run=null;closeCam();showStage(false);
+    $("big").textContent="";
+    var bn=$("banner");
+    if(saved){bn.hidden=false;bn.innerHTML='<b>'+saved+' Fotos gespeichert.</b> Jetzt teilen oder speichern und danach in Baseline hochladen.<div class="btns"><button type="button" data-share="'+session+'">Teilen / Speichern</button></div>';}
+    else bn.hidden=true;
+    renderList();window.scrollTo(0,0);
+    $("btn-start").focus();
+  }
+}
+async function startPreview(){
+  readSettings();ac();clearMsg();
+  try{await openCam();}catch(e){showMsg(camError(e));closeCam();return;}
+  previewing=true;run=null;
+  $("phase").textContent="Vorschau";$("sub").textContent="Handy so hinstellen, dass du komplett im Bild bist.";
+  $("big").textContent="";$("prog").textContent="";
+  showStage(true);
+  beep(900,0.15);
+}
+$("abort").addEventListener("click",function(){
+  if(run){run.abort=true;try{speechSynthesis.cancel();}catch(e){}}
+  else if(previewing){previewing=false;closeCam();showStage(false);$("btn-start").focus();}
+});
+$("btn-start").addEventListener("click",startSession);
+$("btn-test").addEventListener("click",startPreview);
+
+renderSettings();
+renderList();
+})();
+</script>
+</body>
+</html>

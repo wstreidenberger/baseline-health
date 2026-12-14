@@ -1,0 +1,9 @@
+{
+ "sp3.zeit.gruppe": "Innametijd",
+ "sp3.blatt.neu": "Invoer toevoegen",
+ "sp3.blatt.bearbeiten": "Invoer bewerken",
+ "sp3.gespeichert": "Opgeslagen",
+ "sp3.paket.nurTraining": "alleen op trainingsdagen",
+ "sp3.pf.abHinweis": "De A/B-wissel stel je in bij het ritme van de routine.",
+ "intake.sheet.titelAus": "{zeit} · {n, plural, one {# item} other {# items}}"
+}

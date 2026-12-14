@@ -1,0 +1,22 @@
+# FIXTURE: erfundene REWE-Rechnung (Online-Bestellung), Textform. Keine echten Adressen oder Nummern.
+# ACHTUNG: Das Layout der REWE-Rechnung ist GESCHÄTZT (kein echtes Beispiel verfügbar). Vor Release mit einem echten PDF prüfen.
+# Angenommen: Spalten Kategorie | Artikel | Menge | Einzelpreis | Gesamtpreis, getrennt durch Lücken; Zeilen mit # entfernen die Tests vor dem Parsen.
+REWE Digital GmbH
+Rechnung
+Rechnungsnummer: PN0000000000
+Rechnungsdatum: 02.11.2026        Lieferdatum: 02.11.2026
+Lieferadresse: Erika Mustermann, Musterweg 2, 12345 Musterstadt
+
+Kategorie                Artikel                        Menge   Einzelpreis   Gesamtpreis
+Käse, Eier & Molkerei    ja! Skyr Natur 500g              4      1,29 €       5,16 €
+Obst & Gemüse            REWE Bio Bananen 1kg             2      2,19 €       4,38 €
+Brot & Backwaren         Harry Vollkornbrot 500g          1      2,49 €       2,49 €
+Getränke                 Hafer Drink Barista 1l           6      1,45 €       8,70 €
+Haushalt                 Spülmittel Zitrone 500ml         1      1,19 €       1,19 €
+Blumen                   Tulpen Bund                      1      3,99 €       3,99 €
+Pfand                    Pfand Mehrweg Kasten             1      3,42 €       3,42 €
+Pfand                    Pfandtasche                      1      0,99 €       0,99 €
+Gebühren                 Liefergebühr                     1      2,90 €       2,90 €
+
+Rechnungsbetrag                                              33,22 €
+Vielen Dank für Ihre Bestellung!

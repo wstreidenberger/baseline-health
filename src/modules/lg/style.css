@@ -1,0 +1,37 @@
+/* Longevity: vier Kacheln (VO2max, Griffkraft, Körperzusammensetzung, Glukose). Komponenten kommen aus components.css */
+.wrap{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding-block:0 8px}
+.wrap>*{min-width:0}
+.status{margin:0;padding:10px 14px;border-radius:12px;background:var(--wash);border:1.5px solid var(--line2);color:var(--ink2);font-size:.9rem}
+.hidden{display:none}
+.lg-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.lg-tile{display:grid;gap:8px}
+.lg-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lg-h h3{margin:0;font:var(--t-h2);letter-spacing:var(--ls-h2)}
+.lg-add{min-width:44px;min-height:44px;padding:0 14px}
+.lg-val{margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font:700 2rem/1.1 var(--f-ui);font-variant-numeric:tabular-nums;color:var(--ink)}
+.lg-val small{font:500 .8rem var(--f-mono);letter-spacing:.04em;color:var(--g1)}
+.lg-sub{margin:0;color:var(--ink2);font-size:.92rem;line-height:1.45}
+.lg-sub.mute{color:var(--g1)}
+.lg-kz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin:0}
+.lg-kz div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;border-bottom:1px solid var(--line);padding:4px 0}
+.lg-kz dt{color:var(--g1);font-size:.85rem}
+.lg-kz dd{margin:0 0 0 auto;font-weight:600;font-variant-numeric:tabular-nums}
+.lg-ch{display:block;width:100%;height:auto;max-height:110px}
+.lg-ch .ax{stroke:var(--line2);stroke-width:1}
+.lg-ch .band{fill:var(--mint-l)}
+.lg-ch .l1{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lg-ch .l2{fill:none;stroke:var(--g1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lg-ch .p1{fill:var(--accent)}
+.lg-ch .p2{fill:var(--g1)}
+.lg-ch text{fill:var(--g1);font:10px var(--f-mono)}
+.lg-legend{display:flex;gap:14px;font:var(--t-small);color:var(--g1)}
+.lg-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.lg-leer{margin:0;color:var(--g1)}
+/* Sheet */
+.lg-form{display:grid;gap:12px}
+.lg-form .field input,.lg-form .field select{width:100%}
+.lg-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lg-est{margin:0;padding:10px 14px;border-radius:12px;background:var(--wash);border:1.5px solid var(--line2);font-weight:600}
+.lg-form details{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
+.lg-form summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.lg-form details p{margin:6px 0 10px}

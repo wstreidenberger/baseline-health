@@ -1,0 +1,9 @@
+{
+ "sleep.grund.fitbit_teile": "Fitbit ({n} parts)",
+ "sleep.grund.ohne_daten": "{min} min without data",
+ "sleep.grund.withings_luecke": "Withings – Fitbit night incomplete ({min} min without data)",
+ "sleep.grund.withings_kurz": "Withings – Fitbit night too short",
+ "sleep.grund.withings_passiv": "Withings – passive only",
+ "sleep.quellen": "Sleep sources in the last sync: {liste}",
+ "sleep.neu_eingelesen": "Sleep re-read once (nights merged from parts, Withings nights added)."
+}

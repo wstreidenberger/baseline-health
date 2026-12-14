@@ -1,0 +1,49 @@
+<div class="wrap">
+  <!-- Chat-Leiste: Titel des aktuellen Chats, Liste der Chats als Sheet, neuer Chat -->
+  <div class="chatbar" id="chatbar">
+    <span class="ctitle" id="chatTitle">Neuer Chat</span>
+    <span class="cacts">
+      <button class="btn ghost sm" id="chats" type="button">Chats</button>
+      <button class="btn ghost sm" id="newChat" type="button">Neu</button>
+    </span>
+  </div>
+  <div class="msg bad emergency" id="emergency" role="alert" hidden></div>
+  <!-- KI nicht eingerichtet / Einwilligung fehlt / nicht erreichbar: eine Karte mit einer Aktion (kein Warnkasten) -->
+  <section class="card unavail" id="unavail" aria-live="polite" hidden>
+    <b class="uh" id="unavailH">KI einrichten</b>
+    <p class="small" id="unavailT">KI nicht eingerichtet.</p>
+    <button class="btn primary wide" id="unavailBtn" type="button" data-goto="einstellungen:kicloud">Zu den Einstellungen</button>
+    <!-- Ohne eigene KI: Übergabe an eine Claude-Sitzung (BL.handoff); die Zusatzwege stehen nur dort -->
+    <div class="alt" id="unavailAlt" hidden>
+      <button class="btn ghost sm" id="unavailClaude" type="button" data-act="claude" hidden>In der Claude-App fragen</button>
+      <button class="btn ghost sm" id="unavailConnect" type="button" hidden></button>
+      <button class="btn ghost sm" id="unavailShare" type="button" hidden>An andere App teilen …</button>
+      <button class="btn ghost sm" id="unavailKey" type="button" data-goto="einstellungen:kicloud">Eigenen Schlüssel eintragen</button>
+    </div>
+  </section>
+  <!-- Platz für die Karte „Mit Claude oder ChatGPT nutzen“ (Baseline Cloud / Connector, kommt aus dem Connector-Arbeitspaket) -->
+  <div id="connectorCard"></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="compose" id="compose">
+    <!-- „Einlesen als“ nur mit Anhang -->
+    <div class="kinds" id="kinds" role="group" aria-label="Was soll aus dem Anhang importiert werden?" hidden>
+      <span class="kl" aria-hidden="true">Einlesen als</span>
+      <button class="chip" type="button" aria-pressed="false" data-kind="werte">Blutbefund</button>
+      <button class="chip" type="button" aria-pressed="false" data-kind="sp_items">Supplement-Etikett</button>
+      <button class="chip" type="button" aria-pressed="false" data-kind="lebensmittel">Nährwert-Etikett</button>
+      <button class="chip" type="button" aria-pressed="false" data-kind="einkaeufe">Kassenbon</button>
+      <button class="chip" type="button" aria-pressed="false" data-kind="trainingsplan">Trainingsplan</button>
+      <button class="chip" type="button" aria-pressed="true" data-kind="">Frei</button>
+    </div>
+    <div class="atts" id="atts"></div>
+    <div class="cbar">
+      <button class="cat" id="attach" type="button" aria-label="Datei oder Foto anhängen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></button>
+      <textarea id="inp" class="input" rows="1" data-i18n-attr="placeholder:Frag den Coach …;aria-label:Nachricht an den Coach" placeholder="Frag den Coach …" aria-label="Nachricht an den Coach"></textarea>
+      <span class="right"><button class="btn ghost sm" id="stop" type="button" hidden>Abbrechen</button><button class="btn primary" id="send" type="button">Senden</button></span>
+    </div>
+    <div class="hint" id="hint" role="status"></div>
+    <button class="prov" id="prov" type="button" title="Anbieter und Modell unter Einstellungen, KI &amp; Cloud ändern"><span id="provT">prüfe …</span></button>
+    <input type="file" id="fileIn" hidden multiple accept="image/*,application/pdf,.pdf,.txt,.csv,.json,.md">
+    <input type="file" id="camIn" hidden accept="image/*" capture="environment">
+  </div>
+</div>

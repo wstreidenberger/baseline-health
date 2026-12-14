@@ -1,0 +1,20 @@
+# Abhängigkeiten, lokale Laufzeitdaten
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+
+# Deploy-Konfiguration mit den IDs des eigenen Cloudflare-Kontos (vom Setup erzeugt)
+wrangler.deploy.toml
+
+# erzeugte Dateien (enthalten Eigentümerdaten aus store/owner.json)
+src/generated/
+*.pem
+*.log
+coverage/
+
+# Setup-Zustand (ohne Geheimnisse)
+.setup-state.json

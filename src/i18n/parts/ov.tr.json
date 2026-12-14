@@ -1,0 +1,9 @@
+{
+ "Letzte 7 Tage: {a} von {b} Einheiten.": "Son 7 gün: {b} antrenmandan {a}.",
+ "Heute entsteht beim Öffnen der App und nach jedem Abruf oder Import aus den lokalen Daten. Die Erholung ist der Score aus Nachtpuls, HRV, Schlaf und Trainingslast und braucht mindestens 14 Nächte. Der Schlaf-Ring misst die letzte Nacht gegen 8 Stunden, der Trainings-Ring die Einheiten der letzten 7 Tage gegen das Wochenziel deines Plans (dieselbe Zahl wie im Training). Pulszonen und Erholungs-Score entstehen aus dem Minutenpuls, sobald du „Körper“ öffnest. „Biologisches Alter“ rechnet die Seite beim Öffnen selbst aus den Blutwerten (Rechenkern des Longevity-World-Cup-Rechners).": "Bugün, uygulama açıldığında ve her çekme veya içe aktarmadan sonra yerel verilerden oluşturulur. Toparlanma; gece nabzı, KHD, uyku ve antrenman yükünden oluşan puandır ve en az 14 gece gerektirir. Uyku halkası son geceyi 8 saatle, antrenman halkası son 7 günün seanslarını planının haftalık hedefiyle karşılaştırır (Antrenman'daki sayıyla aynı). Nabız bölgeleri ve toparlanma puanı, «Vücut» bölümünü açtığın anda dakikalık nabızdan oluşur. «Biyolojik yaş»ı sayfa, açılırken kan değerlerinden kendisi hesaplar (Longevity World Cup hesaplayıcısının hesaplama çekirdeği).",
+ "kein Wochenziel": "haftalık hedef yok",
+ "Einheiten in den letzten 7 Tagen: {trained}, kein Wochenziel": "Son 7 günde seans: {trained}, haftalık hedef yok",
+ "Tagesuhr": "Gün saati",
+ "Dein Tag": "Günün",
+ "Bereiche ändern": "Alanları değiştir"
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kleines Benachrichtigungssymbol (monochrom, nur Weiß/Transparent): Puls-Linie aus dem App-Symbol (Logo D, 22.11.2026).
+     Wird von @capacitor/local-notifications über smallIcon "ic_stat_baseline" geladen (capacitor.config.ts). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="680"
+    android:viewportHeight="680">
+    <group
+        android:translateX="-177"
+        android:translateY="-175">
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M226,540H346L392,430L462,650L524,380L574,540H738"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="64" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M800,500a40,40 0 1,0 0,80a40,40 0 1,0 0,-80z" />
+    </group>
+</vector>

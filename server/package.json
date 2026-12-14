@@ -1,0 +1,42 @@
+{
+  "name": "baseline-cloud",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Baseline Cloud: Cloudflare Worker mit OAuth-Provider, Sync-API und Remote-MCP-Server",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787 --var DEV_MODE:1 --var EMAIL_MODE:log",
+    "typecheck": "node scripts/build-privacy.mjs && tsc --noEmit",
+    "test": "vitest run",
+    "build:privacy": "node scripts/build-privacy.mjs",
+    "defs": "node scripts/gen-defs.mjs",
+    "defs:check": "node scripts/gen-defs.mjs --check",
+    "migrate:local": "wrangler d1 migrations apply baseline-cloud --local",
+    "setup": "node scripts/setup.mjs",
+    "setup:dry": "node scripts/setup.mjs --dry-run",
+    "setup:local": "node scripts/setup.mjs --local",
+    "smoke": "node scripts/smoke.mjs",
+    "deploy": "wrangler deploy -c wrangler.deploy.toml"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.2.4",
+    "@modelcontextprotocol/server": "2.4.0",
+    "hono": "4.13.16",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.5.0",
+    "@cloudflare/workers-types": "5.20261102.1",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/node": "^22.15.17",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "wrangler": "4.156.2"
+  },
+  "overrides": {
+    "vitest": "4.1.12"
+  }
+}

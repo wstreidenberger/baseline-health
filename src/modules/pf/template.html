@@ -1,0 +1,66 @@
+<div class="wrap">
+<div id="status" class="status hidden" role="status"></div>
+<!-- Reiter: BL.ui.panels (Hülle bindet sie nach dem Start); Standard ist „Heute“ -->
+<div class="seg full" data-panels data-default="heute" role="group" aria-label="Haut & Pflege">
+  <button type="button" data-panel-for="heute" aria-pressed="false">Heute</button>
+  <button type="button" data-panel-for="routinen" aria-pressed="false">Routinen</button>
+  <button type="button" data-panel-for="produkte" aria-pressed="false">Produkte</button>
+  <button type="button" data-panel-for="verlauf" aria-pressed="false">Verlauf</button>
+</div>
+
+<!-- Heute: Karten der fälligen Routinen, „Bei Bedarf“, Raster (Erweiterungspunkte pflege:heute und pflege:rows für spätere Haut-Teile) -->
+<div data-panel="heute" class="panel" hidden>
+  <div id="heuteKarten" class="pf-cards"></div>
+  <section id="bedarfBox" class="pf-bedarf" aria-labelledby="bedarfT" hidden>
+    <h3 id="bedarfT" class="sec-t"></h3>
+    <div id="bedarfListe" class="pf-cards"></div>
+  </section>
+  <div data-ext-host="pflege:heute" id="extHeute"></div>
+  <div class="empty act" id="heuteLeer" hidden>
+    <span id="heuteLeerT"></span>
+    <span class="small" id="heuteLeerH" hidden></span>
+    <button class="btn sm ghost" id="heuteLeerBtn" type="button"></button>
+  </div>
+  <details class="fold" id="heuteVerlauf" hidden>
+    <summary id="heuteVerlaufT"></summary>
+    <div id="heuteGrid" class="rast"></div>
+  </details>
+  <div data-ext-host="pflege:rows" id="extRows"></div>
+</div>
+
+<!-- Routinen: Liste, Blatt zum Anlegen und Bearbeiten -->
+<div data-panel="routinen" class="panel" hidden>
+  <div id="routinenListe"></div>
+  <p class="small pf-hinweis" id="routinenHinweis" hidden></p>
+  <details class="fold" id="routinenPaus" hidden>
+    <summary id="routinenPausT"></summary>
+    <div id="routinenPausListe"></div>
+  </details>
+  <div class="empty act" id="routinenLeer" hidden>
+    <span id="routinenLeerT"></span>
+    <button class="btn sm ghost" id="routinenLeerBtn" type="button"></button>
+  </div>
+</div>
+
+<!-- Produkte: Filter nach Körperstelle, Liste, Blatt zum Anlegen und Bearbeiten -->
+<div data-panel="produkte" class="panel" hidden>
+  <div class="pf-filters" id="produktFilter" role="group"></div>
+  <div id="produkteListe"></div>
+  <div class="empty act" id="produkteLeer" hidden>
+    <span id="produkteLeerT"></span>
+    <button class="btn sm ghost" id="produkteLeerBtn" type="button"></button>
+  </div>
+</div>
+
+<!-- Verlauf: Raster 30 Tage je Routine, Kennzahlen, letzte Einträge -->
+<div data-panel="verlauf" class="panel" hidden>
+  <div id="verlaufBox" class="pf-verlauf" hidden>
+    <div id="verlaufGrid" class="rast"></div>
+    <div id="verlaufStats" class="pf-stats"></div>
+    <div id="verlaufZahlen" class="pf-zvs"></div>
+    <h3 class="sec-t" id="verlaufListeT"></h3>
+    <div id="verlaufListe"></div>
+  </div>
+  <div class="empty act" id="verlaufLeer" hidden><span id="verlaufLeerT"></span></div>
+</div>
+</div>

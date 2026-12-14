@@ -1,0 +1,830 @@
+{
+  "stand": "2026-11-02T20:56:18Z",
+  "app": {
+    "version": "test",
+    "platform": "vitest"
+  },
+  "koerperdaten": true,
+  "items": [
+    {
+      "tool": "get_profile",
+      "variant": "-",
+      "hash": "Z2V0X3Byb2ZpbGUt",
+      "data": {
+        "profil": {
+          "name": "Testperson",
+          "geburtsjahr": 1990,
+          "groesse_cm": 180
+        }
+      }
+    },
+    {
+      "tool": "get_config",
+      "variant": "-",
+      "hash": "Z2V0X2NvbmZpZy0x",
+      "data": {
+        "config": {
+          "sprache": "de",
+          "einheiten": "metrisch"
+        },
+        "schema": "Beispielschema: Änderungen nur über set_config({patch}) vorschlagen."
+      }
+    },
+    {
+      "tool": "get_training",
+      "variant": "days=7",
+      "hash": "Z2V0X3RyYWluaW5nZGF5cz03",
+      "data": {
+        "zeitraum_tage": 7,
+        "einheiten": [
+          {
+            "datum": "2026-10-28",
+            "art": "Testtraining 1",
+            "dauer_min": 40
+          }
+        ],
+        "summe_einheiten": 1
+      }
+    },
+    {
+      "tool": "get_training",
+      "variant": "days=14",
+      "hash": "Z2V0X3RyYWluaW5nZGF5cz0x",
+      "data": {
+        "zeitraum_tage": 14,
+        "einheiten": [
+          {
+            "datum": "2026-10-28",
+            "art": "Testtraining 1",
+            "dauer_min": 40
+          },
+          {
+            "datum": "2026-10-25",
+            "art": "Testtraining 2",
+            "dauer_min": 41
+          }
+        ],
+        "summe_einheiten": 2
+      }
+    },
+    {
+      "tool": "get_training",
+      "variant": "days=28",
+      "hash": "Z2V0X3RyYWluaW5nZGF5cz0y",
+      "data": {
+        "zeitraum_tage": 28,
+        "einheiten": [
+          {
+            "datum": "2026-10-28",
+            "art": "Testtraining 1",
+            "dauer_min": 40
+          },
+          {
+            "datum": "2026-10-25",
+            "art": "Testtraining 2",
+            "dauer_min": 41
+          },
+          {
+            "datum": "2026-10-22",
+            "art": "Testtraining 3",
+            "dauer_min": 42
+          },
+          {
+            "datum": "2026-10-19",
+            "art": "Testtraining 4",
+            "dauer_min": 43
+          }
+        ],
+        "summe_einheiten": 4
+      }
+    },
+    {
+      "tool": "get_training",
+      "variant": "days=60",
+      "hash": "Z2V0X3RyYWluaW5nZGF5cz02",
+      "data": {
+        "zeitraum_tage": 60,
+        "einheiten": [
+          {
+            "datum": "2026-10-28",
+            "art": "Testtraining 1",
+            "dauer_min": 40
+          },
+          {
+            "datum": "2026-10-25",
+            "art": "Testtraining 2",
+            "dauer_min": 41
+          },
+          {
+            "datum": "2026-10-22",
+            "art": "Testtraining 3",
+            "dauer_min": 42
+          },
+          {
+            "datum": "2026-10-19",
+            "art": "Testtraining 4",
+            "dauer_min": 43
+          },
+          {
+            "datum": "2026-10-16",
+            "art": "Testtraining 5",
+            "dauer_min": 44
+          },
+          {
+            "datum": "2026-10-13",
+            "art": "Testtraining 6",
+            "dauer_min": 45
+          }
+        ],
+        "summe_einheiten": 6
+      }
+    },
+    {
+      "tool": "get_training",
+      "variant": "days=120",
+      "hash": "Z2V0X3RyYWluaW5nZGF5cz0x",
+      "data": {
+        "zeitraum_tage": 120,
+        "einheiten": [
+          {
+            "datum": "2026-10-28",
+            "art": "Testtraining 1",
+            "dauer_min": 40
+          },
+          {
+            "datum": "2026-10-25",
+            "art": "Testtraining 2",
+            "dauer_min": 41
+          },
+          {
+            "datum": "2026-10-22",
+            "art": "Testtraining 3",
+            "dauer_min": 42
+          },
+          {
+            "datum": "2026-10-19",
+            "art": "Testtraining 4",
+            "dauer_min": 43
+          },
+          {
+            "datum": "2026-10-16",
+            "art": "Testtraining 5",
+            "dauer_min": 44
+          },
+          {
+            "datum": "2026-10-13",
+            "art": "Testtraining 6",
+            "dauer_min": 45
+          }
+        ],
+        "summe_einheiten": 6
+      }
+    },
+    {
+      "tool": "get_training_sessions",
+      "variant": "days=14",
+      "hash": "Z2V0X3RyYWluaW5nX3Nlc3Npb25z",
+      "data": {
+        "tage": 14,
+        "seit": "2026-11-08",
+        "anzahl": 2,
+        "sessions": [
+          {
+            "id": "2026-11-20-1795600000000",
+            "n": 30,
+            "date": "2026-11-20",
+            "title": "Oberkörper A",
+            "finished": true,
+            "t": 1795604000000,
+            "ex": [
+              {
+                "name": "Brustpresse",
+                "grp": "Brust",
+                "sets": [
+                  {
+                    "tag": "W",
+                    "kg": 30,
+                    "reps": 12,
+                    "done": true
+                  },
+                  {
+                    "tag": "1",
+                    "kg": 50,
+                    "reps": 9,
+                    "done": true,
+                    "part": 3
+                  },
+                  {
+                    "tag": "2",
+                    "kg": 50,
+                    "reps": 5,
+                    "done": true,
+                    "mini": true
+                  }
+                ]
+              }
+            ],
+            "feedback": {
+              "sessionId": "2026-11-20-1795600000000",
+              "date": "2026-11-20",
+              "t": 1795604100000,
+              "ki": "Gute Einheit."
+            }
+          },
+          {
+            "id": "2026-11-10-1794700000000",
+            "n": 29,
+            "date": "2026-11-10",
+            "title": "Unterkörper A",
+            "finished": true,
+            "t": 1794704000000,
+            "ex": [
+              {
+                "name": "Beinstrecker",
+                "grp": "Beine",
+                "sets": [
+                  {
+                    "tag": "1",
+                    "kg": 40,
+                    "reps": 12,
+                    "done": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_body",
+      "variant": "days=7",
+      "hash": "Z2V0X2JvZHlkYXlzPTc",
+      "data": {
+        "zeitraum_tage": 7,
+        "messungen": [
+          {
+            "datum": "2026-10-31",
+            "gewicht_kg": 80,
+            "koerperfett_prozent": 18
+          }
+        ],
+        "trend": "stabil"
+      }
+    },
+    {
+      "tool": "get_body",
+      "variant": "days=14",
+      "hash": "Z2V0X2JvZHlkYXlzPTE0",
+      "data": {
+        "zeitraum_tage": 14,
+        "messungen": [
+          {
+            "datum": "2026-10-31",
+            "gewicht_kg": 80,
+            "koerperfett_prozent": 18
+          }
+        ],
+        "trend": "stabil"
+      }
+    },
+    {
+      "tool": "get_body",
+      "variant": "days=30",
+      "hash": "Z2V0X2JvZHlkYXlzPTMw",
+      "data": {
+        "zeitraum_tage": 30,
+        "messungen": [
+          {
+            "datum": "2026-10-31",
+            "gewicht_kg": 80,
+            "koerperfett_prozent": 18
+          }
+        ],
+        "trend": "stabil"
+      }
+    },
+    {
+      "tool": "get_body",
+      "variant": "days=60",
+      "hash": "Z2V0X2JvZHlkYXlzPTYw",
+      "data": {
+        "zeitraum_tage": 60,
+        "messungen": [
+          {
+            "datum": "2026-10-31",
+            "gewicht_kg": 80,
+            "koerperfett_prozent": 18
+          }
+        ],
+        "trend": "stabil"
+      }
+    },
+    {
+      "tool": "get_blood_latest",
+      "variant": "-",
+      "hash": "Z2V0X2Jsb29kX2xhdGVzdC0",
+      "data": {
+        "datum": "2026-09-15",
+        "werte": [
+          {
+            "marker": "Testmarker",
+            "wert": 1,
+            "einheit": "Einheit",
+            "referenz": "0.5-1.5"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_bio_age",
+      "variant": "-",
+      "hash": "Z2V0X2Jpb19hZ2Ut",
+      "data": {
+        "biologisches_alter": 35,
+        "hinweis": "synthetischer Testwert"
+      }
+    },
+    {
+      "tool": "get_nutrition",
+      "variant": "-",
+      "hash": "Z2V0X251dHJpdGlvbi0",
+      "data": {
+        "protokoll_tage": 7,
+        "kcal_mittel": 2400,
+        "protein_g_mittel": 150
+      }
+    },
+    {
+      "tool": "get_supplements",
+      "variant": "alle=0",
+      "hash": "Z2V0X3N1cHBsZW1lbnRzYWxs",
+      "data": {
+        "aktiv": [
+          {
+            "name": "Testsupplement",
+            "dosis": "1 Kapsel"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_supplements",
+      "variant": "alle=1",
+      "hash": "Z2V0X3N1cHBsZW1lbnRzYWxs",
+      "data": {
+        "aktiv": [
+          {
+            "name": "Testsupplement",
+            "dosis": "1 Kapsel"
+          }
+        ],
+        "pausiert": [
+          {
+            "name": "Altsupplement"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_goals",
+      "variant": "alle=0",
+      "hash": "Z2V0X2dvYWxzYWxsZT0w",
+      "data": {
+        "ziele": [
+          {
+            "id": "g1",
+            "titel": "Testziel",
+            "status": "aktiv"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_goals",
+      "variant": "alle=1",
+      "hash": "Z2V0X2dvYWxzYWxsZT0x",
+      "data": {
+        "ziele": [
+          {
+            "id": "g1",
+            "titel": "Testziel",
+            "status": "aktiv"
+          },
+          {
+            "id": "g0",
+            "titel": "Altes Testziel",
+            "status": "erreicht"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_wellbeing",
+      "variant": "days=14",
+      "hash": "Z2V0X3dlbGxiZWluZ2RheXM9MTQ",
+      "data": {
+        "tage": 14,
+        "anzahl": 3,
+        "eintraege": [
+          {
+            "datum": "2026-11-01",
+            "werte": {
+              "energie": 4,
+              "stimmung": 4,
+              "stress": 2
+            },
+            "symptome": [
+              {
+                "tag": "Testsymptom",
+                "staerke": 1
+              }
+            ],
+            "notiz": "Testnotiz Befinden"
+          },
+          {
+            "datum": "2026-10-30",
+            "werte": {
+              "energie": 3,
+              "stimmung": 4,
+              "stress": 3
+            }
+          },
+          {
+            "datum": "2026-10-28",
+            "werte": {
+              "energie": 4,
+              "stimmung": 3,
+              "stress": 2
+            }
+          }
+        ],
+        "morgen_check": [
+          {
+            "datum": "2026-11-01",
+            "kss": 3,
+            "erholt": 4,
+            "qualitaet": 4
+          }
+        ],
+        "mittel_7_tage": {
+          "energie": 3.5,
+          "stimmung": 4,
+          "stress": 2.5
+        }
+      }
+    },
+    {
+      "tool": "get_wellbeing",
+      "variant": "days=30",
+      "hash": "Z2V0X3dlbGxiZWluZ2RheXM9MzA",
+      "data": {
+        "tage": 30,
+        "anzahl": 5,
+        "eintraege": [
+          {
+            "datum": "2026-11-01",
+            "werte": {
+              "energie": 4,
+              "stimmung": 4,
+              "stress": 2
+            },
+            "symptome": [
+              {
+                "tag": "Testsymptom",
+                "staerke": 1
+              }
+            ],
+            "notiz": "Testnotiz Befinden"
+          },
+          {
+            "datum": "2026-10-30",
+            "werte": {
+              "energie": 3,
+              "stimmung": 4,
+              "stress": 3
+            }
+          },
+          {
+            "datum": "2026-10-28",
+            "werte": {
+              "energie": 4,
+              "stimmung": 3,
+              "stress": 2
+            }
+          },
+          {
+            "datum": "2026-10-20",
+            "werte": {
+              "energie": 2,
+              "stimmung": 3,
+              "stress": 4
+            }
+          },
+          {
+            "datum": "2026-10-14",
+            "werte": {
+              "energie": 3,
+              "stimmung": 3,
+              "stress": 3
+            }
+          }
+        ],
+        "morgen_check": [
+          {
+            "datum": "2026-11-01",
+            "kss": 3,
+            "erholt": 4,
+            "qualitaet": 4
+          }
+        ],
+        "mittel_7_tage": {
+          "energie": 3.5,
+          "stimmung": 4,
+          "stress": 2.5
+        }
+      }
+    },
+    {
+      "tool": "get_intake",
+      "variant": "days=30",
+      "hash": "Z2V0X2ludGFrZWRheXM9MzA",
+      "data": {
+        "adhaerenz_7t": 86,
+        "adhaerenz_30t": 91,
+        "tage": [
+          {
+            "datum": "2026-11-01",
+            "pakete": [
+              {
+                "zeit": "Morgens",
+                "genommen": 3,
+                "geplant": 3,
+                "offen": []
+              },
+              {
+                "zeit": "Sleep",
+                "genommen": 1,
+                "geplant": 2,
+                "offen": [
+                  "Testmittel B"
+                ]
+              }
+            ]
+          },
+          {
+            "datum": "2026-10-31",
+            "pakete": [
+              {
+                "zeit": "Morgens",
+                "genommen": 3,
+                "geplant": 3,
+                "offen": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_injections",
+      "variant": "days=90",
+      "hash": "Z2V0X2luamVjdGlvbnNkYXlzPTkw",
+      "data": {
+        "tage": 90,
+        "anzahl": 2,
+        "injektionen": [
+          {
+            "datum": "2026-10-30",
+            "zeit": "08:00",
+            "praeparat": "Testpräparat",
+            "dosis": "10 mg",
+            "stelle": "Bauch links"
+          },
+          {
+            "datum": "2026-10-23",
+            "zeit": "08:10",
+            "praeparat": "Testpräparat",
+            "dosis": "10 mg",
+            "stelle": "Bauch rechts"
+          }
+        ],
+        "faellig": [
+          {
+            "praeparat": "Testpräparat",
+            "datum": "2026-11-06",
+            "in_tagen": 4,
+            "ueberfaellig": false,
+            "zuletzt": "2026-10-30"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_experiments",
+      "variant": "-",
+      "hash": "Z2V0X2V4cGVyaW1lbnRzLQ",
+      "data": {
+        "anzahl": 2,
+        "experimente": [
+          {
+            "id": "exp1",
+            "titel": "Testexperiment A",
+            "status": "laeuft",
+            "start": "2026-10-20",
+            "ende": null,
+            "intervention": "Testintervention A",
+            "zielgroessen": [
+              "Ruhepuls"
+            ],
+            "stoerfaktoren": 0
+          },
+          {
+            "id": "exp2",
+            "titel": "Testexperiment B",
+            "status": "beendet",
+            "start": "2026-09-01",
+            "ende": "2026-09-28",
+            "intervention": "Testintervention B",
+            "zielgroessen": [
+              "Schlafdauer",
+              "Stimmung"
+            ],
+            "stoerfaktoren": 1
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_longevity",
+      "variant": "-",
+      "hash": "Z2V0X2xvbmdldml0eS0",
+      "data": {
+        "vo2max": {
+          "datum": "2026-10-15",
+          "wert": 45,
+          "methode": "Testmethode",
+          "quelle": "manuell"
+        },
+        "griffkraft": {
+          "datum": "2026-10-20",
+          "links_kg": 42,
+          "rechts_kg": 44
+        },
+        "koerperzusammensetzung": {
+          "datum": "2026-10-10",
+          "koerperfett_pct": 18,
+          "fettfreie_masse_kg": 65
+        },
+        "glukose": null
+      }
+    },
+    {
+      "tool": "get_measurements",
+      "variant": "art=gewicht",
+      "hash": "Z2V0X21lYXN1cmVtZW50c2FydD1nZXdpY2h0",
+      "data": {
+        "art": "gewicht",
+        "tage": 90,
+        "anzahl": 2,
+        "werte": [
+          {
+            "datum": "2026-10-31",
+            "wert": 80,
+            "quelle": "manuell"
+          },
+          {
+            "datum": "2026-10-17",
+            "wert": 80.6,
+            "quelle": "manuell"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_measurements",
+      "variant": "art=blutdruck",
+      "hash": "Z2V0X21lYXN1cmVtZW50c2FydD1ibHV0ZHJ1Y2s",
+      "data": {
+        "art": "blutdruck",
+        "tage": 90,
+        "anzahl": 1,
+        "gezeigt": 1,
+        "format": 2,
+        "felder": [
+          "zeit",
+          "sys",
+          "dia",
+          "puls",
+          "quelle"
+        ],
+        "quellen": {
+          "man": "manuell"
+        },
+        "hinweis": "zeit = Ortszeit des Geräts JJJJ-MM-TTTHH:MM:SS (mit Sekunden), neueste zuerst; puls null = nicht gemessen",
+        "werte": [
+          [
+            "2026-10-29T07:30:14",
+            120,
+            78,
+            60,
+            "man"
+          ]
+        ]
+      }
+    },
+    {
+      "tool": "get_measurements",
+      "variant": "art=griffkraft",
+      "hash": "Z2V0X21lYXN1cmVtZW50c2FydD1ncmlmZmtyYWZ0",
+      "data": {
+        "art": "griffkraft",
+        "tage": 90,
+        "anzahl": 1,
+        "werte": [
+          {
+            "datum": "2026-10-20",
+            "links_kg": 42,
+            "rechts_kg": 44
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_measurements",
+      "variant": "art=vo2max",
+      "hash": "Z2V0X21lYXN1cmVtZW50c2FydD12bzJtYXg",
+      "data": {
+        "art": "vo2max",
+        "tage": 90,
+        "anzahl": 1,
+        "werte": [
+          {
+            "datum": "2026-10-15",
+            "wert": 45,
+            "quelle": "manuell"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_measurements",
+      "variant": "art=kz",
+      "hash": "Z2V0X21lYXN1cmVtZW50c2FydD1reg",
+      "data": {
+        "art": "koerperzusammensetzung",
+        "tage": 90,
+        "anzahl": 1,
+        "gezeigt": 1,
+        "werte": [
+          {
+            "id": "2026-10-28",
+            "datum": "2026-10-28",
+            "koerperfett_pct": 18,
+            "fettfreie_masse_kg": 65
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_measurements",
+      "variant": "art=taille",
+      "hash": "Z2V0X21lYXN1cmVtZW50c2FydD10YWlsbGU",
+      "data": {
+        "art": "taille",
+        "tage": 90,
+        "anzahl": 1,
+        "gezeigt": 1,
+        "werte": [
+          {
+            "id": "2026-10-28",
+            "datum": "2026-10-28",
+            "taille_cm": 88
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_notes",
+      "variant": "days=30",
+      "hash": "Z2V0X25vdGVzZGF5cz0zMA",
+      "data": {
+        "tage": 30,
+        "anzahl": 2,
+        "notizen": [
+          {
+            "id": "n1abc",
+            "datum": "2026-11-01",
+            "text": "Testnotiz eins"
+          },
+          {
+            "id": "n2def",
+            "datum": "2026-10-25",
+            "text": "Testnotiz zwei",
+            "bezug": "exp1"
+          }
+        ]
+      }
+    }
+  ]
+}

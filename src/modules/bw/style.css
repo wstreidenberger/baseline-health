@@ -1,0 +1,116 @@
+/* Blutwerte: Kopfkarte mit Zählern, Gruppe „Auffällig“ vor den Kategorien, Marker-Detail als Sheet, Altersuhren, Formular im Sheet, Aniva als Sheet.
+   Komponenten (Karte, Zeilen, Ring, Sheet, Chip, Pille) kommen aus components.css; hier steht nur, was dieses Modul zusätzlich braucht.
+   Eine Spalte, keine Seitenleiste: jedes Kind darf schrumpfen (min-width:0), damit bei 320 px nichts seitlich überläuft. */
+.wrap{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);min-width:0;padding-block:0 8px}
+.wrap>*{min-width:0}
+h2{font-size:1.15rem;font-weight:700;letter-spacing:-.02em}
+h3{font-size:1rem;font-weight:700;letter-spacing:-.015em}
+.hidden{display:none}
+.csvhidden{display:none}
+.status{margin:0;padding:10px 14px;border-radius:12px;background:var(--wash);border:1.5px solid var(--line2);color:var(--ink2);font-size:.9rem;overflow-wrap:anywhere}
+.meta{margin:4px 0 12px;color:var(--g1);overflow-wrap:anywhere}
+.note{margin-top:10px;font-size:.85rem}
+
+/* Kopfkarte: Ring links, Zähler und Stand rechts, darunter die eine Primäraktion */
+.bwhead{display:grid;gap:14px}
+.bwh-top{display:flex;align-items:center;gap:14px;min-width:0}
+#bwRing{flex:none}
+.bwh-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bwh-t b{font:var(--t-h2);letter-spacing:var(--ls-h2);overflow-wrap:anywhere}
+.bwh-s{color:var(--g1);font-size:.86rem;line-height:1.4;overflow-wrap:anywhere}
+.bwh-s:empty{display:none}
+
+/* Gruppen: „Auffällig“ und Kategorien als zuklappbare Karten */
+#list{display:grid;gap:10px;min-width:0}
+#list:empty{display:none}
+details.grp{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+details.grp>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:6px 14px;list-style:none;cursor:pointer}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::after{content:"";flex:none;width:8px;height:8px;border-top:2px solid var(--g2);border-right:2px solid var(--g2);transform:rotate(135deg);margin:0 4px 4px 0;transition:transform .15s}
+details.grp[open]>summary::after{transform:rotate(-45deg);margin:4px 4px 0 0}
+details.grp>summary .gt{flex:1;min-width:0;font:600 .98rem var(--f-ui);letter-spacing:-.01em;overflow-wrap:anywhere}
+details.grp>summary .gc{flex:none;max-width:55%;color:var(--g1);font:500 .74rem/1.3 var(--f-mono);letter-spacing:.02em;text-align:right;overflow-wrap:anywhere}
+details.grp.auff{border-color:var(--coral)}
+details.grp.auff>summary .gt{color:var(--ink)}
+.grp-b{display:flex;flex-direction:column;min-width:0}
+
+/* Markerzeile: Punkt, Name, Wert, Pfeil (zu hoch/niedrig), Mini-Verlauf, Pfeil rechts */
+.mk{display:flex;align-items:center;gap:10px;width:100%;min-width:0;min-height:48px;padding:8px 14px;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.mk:hover{background:var(--wash)}
+.mk .n{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.mk .v{flex:0 1 auto;min-width:0;font:500 .78rem var(--f-mono);color:var(--g1);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mk .arr{flex:none;font-weight:700;line-height:1}
+.mk .arr.hi{color:var(--coral)}
+.mk .arr.lo{color:var(--lo)}
+.mk .chev{margin-left:0}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--line2)}
+.dot.ok{background:var(--mint)} .dot.hi{background:var(--coral)} .dot.lo{background:var(--lo)}
+.mspark{flex:none;display:block;width:52px;height:22px;overflow:visible}
+.mspark polyline{fill:none;stroke:var(--g1);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.mspark circle{fill:var(--accent)}
+/* Marker ohne Wert: gedämpfte Farbe statt Deckkraft (Kontrast bleibt über 4,5:1) */
+.mk.leer .n{color:var(--g1);font-weight:500}
+@media (max-width:359px){.mspark{display:none}.mk{gap:8px;padding-inline:12px}}
+
+.listtools{display:flex;justify-content:center;min-width:0}
+.listtools[hidden]{display:none}
+.listtools .chip{min-height:44px;padding:8px 14px;font-size:.72rem;max-width:100%;text-align:center}
+
+/* Reiter (Plan 1.9, B2): Werte · Altersuhren · Report; jedes Panel ist eine Spalte wie vorher die ganze Seite */
+[data-panel]{display:grid;gap:12px;min-width:0}
+[data-panel][hidden]{display:none}
+[data-panel]>*{min-width:0}
+.seg.full>button{min-height:44px}
+/* Altersuhren: offene Karte mit Kurzfassung im Kopf */
+.clkcard{display:grid;gap:12px}
+.clkcard>*{margin:0}
+.clk-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.clk-h h2{margin:0;flex:none;font:600 .95rem var(--f-ui);letter-spacing:-.01em}
+#clocksSum{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal;text-align:right;overflow-wrap:anywhere}
+.clk{display:grid;gap:12px}
+.clk-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding-bottom:12px;border-bottom:1px solid var(--line);min-width:0}
+.clk-row:last-child{border-bottom:0;padding-bottom:0}
+.clk-n{font-weight:700;letter-spacing:-.01em}
+.clk-c{font-variant-numeric:tabular-nums;color:var(--coral);font-weight:700}
+.clk-c.full{color:var(--mint)}
+.clk-v{font-variant-numeric:tabular-nums;font-weight:700;overflow-wrap:anywhere}
+.clk-d{color:var(--g1);font-size:.88rem}
+.clk-m{flex-basis:100%;color:var(--g1);font-size:.88rem;overflow-wrap:anywhere}
+#dobnote:empty,#clkDobNote:empty{display:none}
+
+/* Marker-Detail im Sheet: Verlauf, Erweiterungspunkt, Tabelle */
+#detail{display:grid;gap:10px;min-width:0}
+#detail .meta{margin:0}
+.chart{width:100%;max-width:100%;overflow-x:auto}
+.chart svg{display:block;width:100%;max-width:560px;height:auto}
+svg{display:block;width:100%;height:auto}
+.detail-ext:empty{display:none}
+.tbl,.tw{overflow-x:auto;max-width:100%}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9rem}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .68rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1);white-space:nowrap}
+td:nth-child(1),td:nth-child(2){white-space:nowrap}
+.hi-t{color:var(--coral);font-weight:700} .lo-t{color:var(--lo);font-weight:700}
+button.x{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;background:none;border:0;color:var(--g1);font:inherit;padding:2px 6px;border-radius:8px}
+button.x::after{content:"";position:absolute;inset:-6px}
+button.x:hover{color:var(--coral)}
+.ico{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;pointer-events:none}
+
+/* Formular im Sheet: eine Spalte auf dem Telefon */
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end;min-width:0}
+@media (max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:flex;flex-direction:column;gap:6px;min-width:0;font:500 .68rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+label input,label select,label textarea{width:100%;text-transform:none;letter-spacing:0;font:500 1rem var(--f-ui);color:var(--ink)}
+.wide{grid-column:1/-1}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Aniva: Empfehlung für den nächsten Bluttest (Sheet, Kennzeichnung als Empfehlungslink) */
+#aniva{display:grid;gap:12px;min-width:0}
+#aniva h3{margin:0}
+.aniva-text{color:var(--ink2);font-size:.95rem;line-height:1.55;max-width:62ch}
+.aniva-due{display:flex;flex-wrap:wrap;gap:8px}
+.aniva-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.aniva-prep{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--wash)}
+.aniva-prep summary{font-weight:700;min-height:44px;display:flex;align-items:center}
+.aniva-prep ul{margin:8px 0 2px;padding-left:20px;color:var(--ink2);font-size:.9rem;line-height:1.6}
+.aniva-ref{margin:0;padding:8px 12px;border-left:3px solid var(--amber);background:var(--amber-l);border-radius:0 10px 10px 0;color:var(--ink2);font-size:.85rem}

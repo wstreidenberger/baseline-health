@@ -1,0 +1,9 @@
+{
+ "sp3.zeit.gruppe": "Время приёма",
+ "sp3.blatt.neu": "Добавить запись",
+ "sp3.blatt.bearbeiten": "Изменить запись",
+ "sp3.gespeichert": "Сохранено",
+ "sp3.paket.nurTraining": "только в дни тренировок",
+ "sp3.pf.abHinweis": "Чередование A/B задаётся в ритме рутины.",
+ "intake.sheet.titelAus": "{zeit} · {n, plural, one {# шт.} few {# шт.} many {# шт.} other {# шт.}}"
+}

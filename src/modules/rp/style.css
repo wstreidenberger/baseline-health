@@ -1,0 +1,29 @@
+/* Arzt-Report: Formular, Vorschau, frühere Reports. Komponenten kommen aus components.css */
+.wrap{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding-block:0 8px}
+.wrap>*{min-width:0}
+.status{margin:0;padding:10px 14px;border-radius:12px;background:var(--wash);border:1.5px solid var(--line2);color:var(--ink2);font-size:.9rem}
+.hidden{display:none}
+.card h3{margin:0 0 8px;font:var(--t-h2);letter-spacing:var(--ls-h2)}
+.card .sub{margin:0 0 8px}
+.rp-chips{display:flex;flex-wrap:wrap;gap:10px 8px;margin:2px 0 10px}
+.rp-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rp-dates .input{width:100%}
+.rp-opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-top:1px solid var(--line);margin-top:6px;cursor:pointer}
+.rp-opt .row-t{display:grid;gap:2px;min-width:0}
+.rp-opt small{font:var(--t-small);color:var(--g1)}
+.rp-opt input.switch{margin-left:auto}
+.rp-fr{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.rp-fr li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
+.rp-fr textarea{width:100%;min-height:44px;resize:vertical}
+.rp-fr .pill{margin-top:4px}
+.rp-fr .rp-x{min-width:44px;min-height:44px}
+.rp-add{display:flex;gap:8px;align-items:center;margin:4px 0 10px}
+.rp-add .input{flex:1;min-width:0}
+.rp-frame{display:block;width:100%;height:70vh;min-height:420px;border:1.5px solid var(--line2);border-radius:12px;background:#fff}
+#rpListe{display:grid;gap:8px}
+#rpListe .sec-t{margin:0}
+/* 2.35.0 (B8, Meldung Nutzer 22.11.): Titel oben in voller Breite, Knöpfe darunter (vorher quetschten die Knöpfe den Titel auf eine Buchstabenbreite) */
+#rpRows .row{flex-wrap:wrap;align-items:flex-start;padding-block:12px}
+#rpRows .row-t{flex:1 1 100%}
+.rp-act{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
+.rp-act .btn{min-height:44px;padding-inline:12px}

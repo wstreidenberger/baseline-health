@@ -1,0 +1,80 @@
+<div class="wrap">
+<div id="status" class="status hidden"></div>
+
+<div class="seg full" data-panels data-default="werte" role="group" aria-label="Blutwerte">
+  <button type="button" data-panel-for="werte" aria-pressed="false" data-i18n="bw.tab.werte">Werte</button>
+  <button type="button" data-panel-for="altersuhren" aria-pressed="false" data-i18n="bw.tab.altersuhren">Altersuhren</button>
+  <button type="button" data-panel-for="report" aria-pressed="false" data-i18n="bw.tab.report">Report</button>
+</div>
+
+<div data-panel="werte">
+<section class="card bwhead" id="bwHead" aria-label="Überblick">
+  <div class="bwh-top">
+    <div id="bwRing"></div>
+    <div class="bwh-t"><b id="bwHeadT">Noch keine Werte</b><span class="bwh-s" id="bwHeadS"></span><span class="bwh-s" id="sub"></span></div>
+  </div>
+  <button class="btn primary wide" id="bwAdd" type="button">Wert eintragen</button>
+</section>
+
+<div class="rows" id="bwRows"></div>
+
+<div id="list" aria-label="Marker"></div>
+<div class="listtools"><button class="chip" id="bwShowEmpty" type="button" aria-pressed="false">Nicht gemessene anzeigen</button></div>
+</div>
+
+<section data-panel="altersuhren" class="card clkcard" id="clocksCard" aria-labelledby="h-clk" hidden>
+  <div class="clk-h"><h2 id="h-clk">Altersuhren</h2><span class="pill" id="clocksSum">–</span></div>
+  <p class="meta">Berechnet nur aus Markern einer Blutabnahme (gleiches Datum). <span id="clkDobNote"></span></p>
+  <div id="clocks" class="clk"><p class="meta">Noch keine Werte.</p></div>
+  <p class="note">Lymphozyten-% = Lymphozyten ÷ Leukozyten × 100. Rechenkern des Longevity-World-Cup-Rechners (PhenoAge mit dessen Originalkonstante aus Levine 2018). n = 1: Unterschiede unter 2 Jahren sind nicht belastbar; unter TRT drücken niedriges SHBG und hohe Erythrozyten die Bortz-Uhr nach unten.</p>
+</section>
+
+<!-- Report: darunter steht der Host von rp (Light-DOM, data-panel-host="bw:report"); hier nur die CSV-Zeile -->
+<div data-panel="report" hidden>
+  <div class="rows"><button class="row" id="csvRow" type="button"><span class="row-ic" id="csvRowIc"></span><span class="row-t"><b>CSV exportieren</b><small>Alle Werte als Datei</small></span><i class="chev" aria-hidden="true"></i></button></div>
+</div>
+
+<!-- Blätter (BL.ui.sheet): Knoten wandern ins Sheet und zurück, IDs und Listener bleiben -->
+<button class="csvhidden" id="csv" type="button" hidden>CSV exportieren</button>
+
+<section id="detail" hidden><p class="meta">Marker auswählen.</p></section>
+
+<div id="aniva" hidden data-title="Nächster Bluttest">
+  <div class="eyebrow">Bluttest</div>
+  <h3 id="aniva-t">Nächsten Bluttest buchen</h3>
+  <p class="aniva-text">Aniva misst über ein akkreditiertes Labor; Cystatin C und ApoA1 für die Altersuhren extra dazubuchen.</p>
+  <div class="aniva-due" id="aniva-due" hidden></div>
+  <div class="aniva-act"><button class="btn primary wide" id="aniva-go" type="button">Bei Aniva buchen</button></div>
+  <details class="aniva-prep"><summary>Vor der Abnahme beachten</summary>
+    <ul>
+      <li>Nüchtern erscheinen, wenn der Marker es verlangt (üblich: 8 bis 12 Stunden, nur Wasser).</li>
+      <li>Biotin-Präparate vorher pausieren: Biotin kann Hormon- und Schilddrüsenwerte verfälschen. Wie lange, steht in den Hinweisen deines Tests.</li>
+      <li>Am Vortag kein intensives Training; Einnahmezeiten von Medikamenten und Supplements notieren.</li>
+    </ul>
+  </details>
+  <p class="note aniva-ref">Empfehlungslink – du unterstützt damit die Entwicklung, für dich keine Mehrkosten.</p>
+</div>
+
+<div id="formBox" hidden data-title="Wert eintragen">
+  <form id="f">
+    <label>Marker<select id="fm" required></select></label>
+    <label>Datum<input type="date" id="fd" required></label>
+    <label>Wert<input id="fv" inputmode="decimal" placeholder="z. B. 47 oder <0,1" required></label>
+    <label>Labor<input id="fl" list="labs" placeholder="z. B. Aniva"></label>
+    <label>TRT-Dosis zu dem Zeitpunkt<input id="fk" placeholder="z. B. 100 mg/Wo"></label>
+    <label class="wide">Notiz<input id="fn" placeholder="optional"></label>
+    <label>Labor-Ref. unten<input id="frlo" inputmode="decimal" placeholder="optional, in der Einheit des Werts"></label>
+    <label>Labor-Ref. oben<input id="frhi" inputmode="decimal" placeholder="optional, in der Einheit des Werts"></label>
+    <div id="newm" class="wide hidden" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 12px">
+      <label>Name neuer Marker<input id="nn"></label>
+      <label>Kategorie<input id="nc" list="cats"></label>
+      <label>Einheit<input id="nu"></label>
+      <label>Ref. unten<input id="nlo" inputmode="decimal"></label>
+      <label>Ref. oben<input id="nhi" inputmode="decimal"></label>
+    </div>
+    <div class="wide"><button class="btn primary wide" type="submit">Speichern</button></div>
+  </form>
+  <datalist id="labs"></datalist><datalist id="cats"></datalist>
+  <p class="note">Referenzbereiche sind allgemeine Richtwerte, nicht die der einzelnen Labore. Werte aus verschiedenen Laboren sind nur bedingt vergleichbar.</p>
+</div>
+</div>

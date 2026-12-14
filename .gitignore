@@ -1,0 +1,50 @@
+# Abhängigkeiten und Build-Ausgabe
+node_modules
+www/
+www-*/
+test-results/
+playwright-report/
+*.log
+
+# Echte Gesundheitsdaten und Exporte NIE committen
+/export/
+export/
+*.export.json
+baseline-export*.json
+.env
+.env.*
+
+# Signierung und Eigentümerdaten (Datenschutzerklärung wird aus store/owner.json befüllt)
+*.jks
+*.keystore
+store/owner.json
+
+# Android / iOS (erzeugte Teile)
+android/.gradle/
+android/build/
+android/app/build/
+android/app/release/
+android/local.properties
+android/captures/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+ios/App/Pods/
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/build/
+ios/DerivedData/
+
+# Editor / System
+.DS_Store
+.idea/
+.vscode/
+*.swp
+tools/raw/
+arbeitsstand/*.txt
+arbeitsstand/stufen-block.js
+
+# Sichtprüfungs-Bilder, nicht ins Repo
+arbeitsstand/
+test/haiku-0112/

@@ -1,0 +1,15 @@
+# Vorlage für server/.dev.vars (lokale Entwicklung). Kopieren nach .dev.vars; .dev.vars wird nie eingecheckt.
+# Alle Werte hier sind Platzhalter ohne Wert für echte Konten.
+SESSION_SECRET=dev-only-session-secret-change-me-0123456789
+CODE_PEPPER=dev-only-code-pepper-change-me-0123456789
+# Google-Login lokal testen (optional): Web-Client aus der Google Cloud Console,
+# Redirect-URI http://127.0.0.1:8787/login/google/callback
+# GOOGLE_CLIENT_SECRET=
+# Resend lokal testen (optional)
+# RESEND_API_KEY=
+# Entwicklungsmodus: E-Mail-Code wird angezeigt bzw. unter /dev/last-code abrufbar (nur Loopback-Host)
+DEV_MODE=1
+EMAIL_MODE=log
+# Coach-Guthaben lokal testen: Schlüssel aus einem eigenen Console-Workspace mit Spend-Limit eintragen (nie einchecken)
+# ANTHROPIC_API_KEY=
+# COACH_MODE=all

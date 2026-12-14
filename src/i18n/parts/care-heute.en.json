@@ -1,0 +1,11 @@
+{
+ "care.heute.title": "{name} today",
+ "care.heute.gruppe": "{name}: today's routines",
+ "care.heute.chip": "{name} {n}/{m}",
+ "care.heute.chip.skip": "{name} skipped",
+ "care.heute.aria": "{name}, {n} of {m} steps done",
+ "care.heute.aria.skip": "{name}, skipped today",
+ "care.heute.note.training": "Due after training.",
+ "care.mehr.sub": "{n, plural, one {# routine} other {# routines}} · {m} due today",
+ "care.mehr.sub.leer": "No routines yet"
+}

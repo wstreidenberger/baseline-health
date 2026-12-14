@@ -1,0 +1,138 @@
+/* Einrichtung (Modul ob, docs/ONBOARDING-PLAN.md D und G.5): ein Karten-Stapel, ein Gedanke je Karte.
+   Nur Tokens aus theme.css und Klassen aus components.css; die Antwortflächen (.ob-opt) übernehmen den Stil von .wz-opt aus tl/style.css (Kopie, keine Abhängigkeit).
+   Bewegung: pop (Eintritt), 160 ms Ausblenden zur Seite, draw (Haken, Schloss), fade (Zeilen). Unter prefers-reduced-motion steht alles still. */
+.ob{display:flex;flex-direction:column;gap:14px;padding-bottom:8px}
+
+/* ---------- Kopf: Schrittzähler, "Später weitermachen", Segmentbalken ---------- */
+.ob-top{display:flex;flex-direction:column;gap:2px}
+.ob-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.ob-meta .eyebrow{min-width:0;white-space:nowrap}
+.ob-later{flex:none;margin-right:-4px;padding:0 4px 0 12px;font-weight:600;white-space:nowrap}
+.ob-bar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px}
+.ob-bar i{display:block;height:5px;border-radius:3px;background:var(--line2);overflow:hidden}
+.ob-bar b{display:block;height:100%;width:0;border-radius:3px;background:var(--accent);transition:width .5s var(--pop)}
+.ob-bar i.on b{width:100%}
+.ob-bar i.part b{width:calc(var(--f,0) * 100%)}
+.ob-top[data-quiet] .ob-bar,.ob-top[data-quiet] .eyebrow{visibility:hidden}
+.ob-top[data-quiet] .ob-later{visibility:hidden}
+
+/* ---------- Stapel: eine Karte, dahinter die nächste angedeutet ---------- */
+.ob-stage{position:relative;padding-bottom:14px;touch-action:pan-y}
+.ob-peek{position:absolute;inset:0;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);opacity:.5;transform:scale(.97) translateY(10px)}
+.ob-stage[data-last] .ob-peek{display:none}
+.ob-card{position:relative;z-index:1;display:flex;flex-direction:column;gap:16px;min-width:0;min-height:min(480px,calc(100svh - 250px));padding:24px 20px 18px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
+.ob-card.in{animation:pop .42s var(--pop) backwards}
+.ob-card.in.back{animation:obin .32s var(--pop) backwards}
+.ob-card.out{position:absolute;left:0;right:0;top:0;z-index:2;pointer-events:none;animation:obout .16s var(--io) forwards}
+.ob-card.out.back{animation-name:obout-r}
+@keyframes obin{from{transform:translateX(-22px);opacity:0}to{transform:none;opacity:1}}
+@keyframes obout{to{transform:translateX(-26px);opacity:0}}
+@keyframes obout-r{to{transform:translateX(26px);opacity:0}}
+@keyframes obring{from{transform:scale(1.4);opacity:0}to{transform:none;opacity:1}}
+
+.ob-h{margin:0;font:700 1.7rem/1.1 var(--f-ui);letter-spacing:-.035em;text-wrap:balance;overflow-wrap:anywhere;outline:0}
+.ob-p{margin:-6px 0 0;color:var(--g1);font-size:.98rem;line-height:1.5;text-wrap:pretty}
+.ob-body{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+.ob-foot{display:flex;gap:10px;margin-top:auto;padding-top:6px}
+.ob-foot .btn{flex:1 1 0;min-width:0}
+.ob-foot .btn.ghost{flex:0 0 auto;min-width:96px}
+.ob-foot .btn.ghost:only-child{flex:1 1 0}
+.ob-card[data-card="health"] .ob-foot .btn,.ob-card[data-card="start"] .ob-foot .btn{flex:1 1 0}
+.ob-skip{align-self:center;min-height:44px;padding:0 12px;color:var(--g1);font-weight:600}
+.ob-skip:hover{color:var(--ink)}
+.ob-msg{margin:0}
+.ob-note{color:var(--g1);font-size:.88rem;line-height:1.45}
+.ob-ic{display:block;width:52px;height:52px;fill:none;stroke:var(--accent-t);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Linien zeichnen sich (Schloss, Haken) */
+.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s var(--io) .12s forwards}
+.dr.d2{animation-delay:.5s}
+.dr.d3{animation-delay:.75s}
+
+/* ---------- Datenschutz ---------- */
+.ob-lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ob-lines li{padding:13px 0;border-top:1px solid var(--line);color:var(--ink2);font-size:1.02rem;line-height:1.45;text-wrap:pretty;animation:fade .5s ease backwards;animation-delay:calc(var(--i,0) * 120ms + 350ms)}
+.ob-lines li:last-child{border-bottom:1px solid var(--line)}
+
+/* ---------- Antwortflächen ---------- */
+.ob-opt{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:60px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--wash);color:var(--ink);text-align:left;font:600 1rem var(--f-ui);transition:border-color .18s,background .18s}
+.ob-opt small{margin-top:2px;color:var(--g1);font:500 13px/1.35 var(--f-ui)}
+.ob-opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-l)}
+.ob-opt:hover{border-color:var(--line2)}
+.ob-opt[aria-pressed="true"]:hover{border-color:var(--accent)}
+.ob-list{display:grid;gap:10px}
+.ob-list.stag .ob-opt{animation:pop .4s var(--pop) backwards;animation-delay:calc(var(--i,0) * 60ms)}
+.ob-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ob-ber .ob-opt{flex-direction:row;align-items:center;gap:12px;min-height:72px}
+.ob-ic{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--bg);color:var(--accent)}
+.ob-ic svg{width:22px;height:22px}
+.ob-opt[aria-pressed="true"] .ob-ic{background:var(--accent);color:var(--bg)}
+.ob-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.ob-nm{font:600 1rem var(--f-ui)}
+.ob-ck{flex:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px;border-radius:50%;border:2px solid var(--g1);color:transparent}
+.ob-opt[aria-pressed="true"] .ob-ck{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.ob-grid .ob-opt{min-width:0;min-height:84px}
+.ob-grid.stag .ob-opt{animation:pop .4s var(--pop) backwards;animation-delay:calc(var(--i,0) * 60ms)}
+.ob-seg{align-self:flex-start}
+.seg.full.ob-seg>button{min-height:44px}   /* Tippfläche 44 px wie überall in der Einrichtung (seg.full hat 40 px plus unsichtbaren Rand) */
+@media (max-width:340px){.ob-grid{grid-template-columns:1fr}}
+
+/* ---------- Jahresrad ---------- */
+.ob-wheelw{position:relative;height:176px;border-radius:14px;background:var(--wash);border:1.5px solid var(--line);overflow:hidden}
+.ob-wheelw::before{content:"";position:absolute;left:0;right:0;top:66px;height:44px;border-top:1.5px solid var(--line2);border-bottom:1.5px solid var(--line2);background:var(--accent-l);pointer-events:none}
+.ob-wheel{position:relative;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;padding:66px 0;scrollbar-width:none;outline:0;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent)}
+.ob-wheel::-webkit-scrollbar{display:none}
+.ob-wheelw:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-l)}
+.ob-yr{display:flex;align-items:center;justify-content:center;height:44px;scroll-snap-align:center;color:var(--g1);font:600 1.25rem/1 var(--f-ui);font-variant-numeric:tabular-nums;cursor:pointer;transition:color .15s,font-size .15s}
+.ob-yr.sel{color:var(--ink);font-size:1.6rem;font-weight:700}
+
+/* ---------- Zahlenfelder ---------- */
+.ob-num{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:10px 0 2px}
+.ob-num .input{width:9ch;min-height:64px;padding:8px 12px;text-align:center;font:700 2.4rem/1 var(--f-ui);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ob-num .u{color:var(--g1);font:600 1.1rem var(--f-ui)}
+.ob-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ob-two .input{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;text-align:center}
+.ob-two>.field{display:flex;flex-direction:column;justify-content:flex-end}   /* Felder bündig, auch wenn „geschätzt“ bei 320 px umbricht */
+.ob-field-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 6px;min-height:20px}
+.ob-field-h label{min-width:0}
+.ob-tag{display:inline-flex;align-items:center;border:1.5px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--g1);font:500 .64rem/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.ob-tag[hidden]{display:none}
+.ob-big{margin:2px 0 0;font:700 2.4rem/1 var(--f-ui);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.ob-big small{margin-left:6px;color:var(--g1);font:600 1.1rem var(--f-ui);letter-spacing:0}
+
+/* ---------- Gesundheitsdaten: Ergebnis mit Zähler ---------- */
+.ob-res{display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--wash)}
+.ob-res-row{display:flex;align-items:center;gap:14px}
+.ob-res .ob-ic{width:34px;height:34px;flex:none;stroke:var(--mint)}
+.ob-count{font:700 3rem/1 var(--f-ui);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--accent-t)}
+.ob-res-l{color:var(--ink2);font:600 .98rem/1.3 var(--f-ui)}
+.ob-res-d{color:var(--g1);font:500 .88rem/1.4 var(--f-ui)}
+.ob-reading{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--wash);color:var(--ink2);font-size:.95rem}
+.ob-reading .pbar>i{width:40%;animation:obslide 1.4s var(--io) infinite alternate}
+@keyframes obslide{from{margin-left:0}to{margin-left:60%}}
+
+/* ---------- Erledigt-Haken, Fertig, Zusammenfassung ---------- */
+.ob-done{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--wash)}
+.ob-done .ob-ic{width:30px;height:30px;flex:none;stroke:var(--mint)}
+.ob-fin{align-items:flex-start}
+.ob-ring{display:grid;place-items:center;width:72px;height:72px;border:3px solid var(--mint);border-radius:50%;animation:obring .3s var(--pop) backwards}
+.ob-ring .ob-ic{width:40px;height:40px;stroke:var(--mint);stroke-width:2.6}
+.ob-sum{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.ob-sum li+li{border-top:1px solid var(--line)}
+.ob-sum button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 0;border:0;background:none;color:var(--ink);text-align:left;font:600 .95rem/1.3 var(--f-ui)}
+.ob-sum .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--mint)}
+.ob-sum .dot.off{background:none;border:2px solid var(--g2)}
+.ob-sum .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.ob-sum button:hover .t{color:var(--accent-t)}
+
+/* ---------- Extras: zwei Fragen ---------- */
+.ob-q{display:flex;flex-direction:column;gap:10px}
+.ob-q+.ob-q{padding-top:14px;border-top:1px solid var(--line)}
+.ob-q h3{margin:0;font:600 1rem/1.3 var(--f-ui)}
+.ob-q .ob-two{gap:10px}
+.ob-q .ob-opt{min-height:52px;justify-content:center;text-align:center;align-items:center}
+
+@media (prefers-reduced-motion:reduce){
+  .ob *,.ob *::before,.ob *::after{animation:none!important;transition:none!important}
+  .dr{stroke-dashoffset:0}
+}

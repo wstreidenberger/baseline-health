@@ -1,0 +1,110 @@
+<div class="wrap">
+  <!-- Einstellungen als Unterseiten (PLAN-REDESIGN 5.7): Startliste #stList, jede Karte trägt data-panel; BL.ui.settingsPages (core/62-ui.js) schaltet um -->
+  <div class="sthead" id="stHead" hidden>
+    <button class="stback" id="stBack" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Einstellungen</button>
+    <p class="stt" id="stTitle" role="heading" aria-level="2"></p>
+  </div>
+  <div class="rows" id="stList"></div>
+  <header><p class="dim" id="saved">Änderungen werden sofort gespeichert und angewendet.</p></header>
+
+  <!-- Bereiche (Paket A, E9): vier Schalter; Zeilen und Zustand füllt st/script.js (renderBer), Texte aus bereiche2.* -->
+  <section class="card" aria-labelledby="h-ber" data-panel="bereiche">
+    <header><h2 id="h-ber">Bereiche</h2><p class="dim" id="berIntro"></p></header>
+    <div id="berList"></div>
+    <p class="dim" id="berBeta" hidden></p>
+    <p class="dim" id="berNote"></p>
+    <p class="status" id="berMsg" role="status"></p>
+  </section>
+
+  <!-- Thema (Design 2.0, D1): Dunkel ist die Vorgabe; Hell ist eine Vorschau bis D4. Zeilen füllt st/script.js (renderTheme), Texte aus stg.theme.* -->
+  <section class="card" aria-labelledby="h-theme" data-panel="darstellung">
+    <header><h2 id="h-theme">Thema</h2><p class="dim" id="themeIntro"></p></header>
+    <div class="langs" id="themeList" role="radiogroup" aria-label="Thema"></div>
+    <p class="dim" id="themeNote"></p>
+  </section>
+
+  <!-- Tagesuhr (Design 2.0, D2): übliche Zeiten der Punkte auf Heute (config/ui.tagesuhr.zeiten). Zeilen füllt st/script.js (renderTU), Texte aus stg.tu.* -->
+
+  <section class="card" aria-labelledby="h-pre" data-panel="darstellung">
+    <header><h2 id="h-pre">Voreinstellung</h2><p class="dim">Fester Satz aus Sichtbarkeit und Reihenfolge. Danach lässt sich alles einzeln anpassen.</p></header>
+    <div class="presets" id="presets"></div>
+    <p class="status" id="presetNote"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-mod" data-panel="darstellung">
+    <header><h2 id="h-mod">Module</h2><p class="dim">Haken = sichtbar. Text = Name. Pfeile = Reihenfolge. Das Dock zeigt Heute, die ersten drei sichtbaren Module aus Training, Körper, Ernährung und Blutwerte (in dieser Reihenfolge) und den Coach. Alles andere steht unter Profil &amp; Mehr.</p></header>
+    <div id="mods"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-ov" data-panel="darstellung">
+    <header><h2 id="h-ov">Heute</h2><p class="dim">Abschnitte, Kacheln und der dritte Ring der Heute-Ansicht. Der Titel lässt sich umbenennen.</p></header>
+    <div class="lbl">Ring 3 (neben Erholung und Schlaf)</div>
+    <div class="seg" role="group" aria-label="Ring 3 der Heute-Ansicht" id="ring3">
+      <button type="button" data-ring3="training" aria-pressed="true">Training</button>
+      <button type="button" data-ring3="ernaehrung" aria-pressed="false">Ernährung</button>
+    </div>
+    <div class="lbl">Abschnitte</div>
+    <div class="sec" id="secs"></div>
+    <div class="lbl">Werte in der Kachel „Körper“</div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <!-- Sprache & Einheiten (PLAN-STUFE2 F8): die Liste #langList füllt st/script.js aus BL.i18n.LANGS; Einheiten sind eine reine Anzeigeschicht (BL.units) -->
+  <section class="card" aria-labelledby="h-tu" data-panel="darstellung">
+    <header><h2 id="h-tu">Tagesuhr</h2><p class="dim" id="tuIntro"></p></header>
+    <div class="tu-rows" id="tuList"></div>
+    <p class="dim" id="tuNote"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-lang" data-panel="sprache">
+    <header><h2 id="h-lang">Sprache</h2><p class="dim">Standard ist die Sprache deines Geräts. Du kannst jederzeit eine feste Sprache wählen. Nach dem Wechsel lädt die App neu.</p></header>
+    <div class="langs" id="langList" role="radiogroup" aria-label="Sprache"></div>
+    <p class="dim" id="langNote"></p>
+    <div class="msg warn" id="langPending" role="status" hidden></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-units" data-panel="sprache">
+    <header><h2 id="h-units">Einheiten</h2><p class="dim">Die Einheiten ändern nur die Anzeige. Gespeichert wird weiter in kg, cm, °C, km und der Einheit des jeweiligen Blutwerts.</p></header>
+    <div class="field"><label for="unSys">Einheitensystem</label>
+      <select class="input" id="unSys"><option value="auto">Automatisch (nach Region des Geräts)</option><option value="metric">Metrisch</option><option value="imperial">Imperial (US)</option></select></div>
+    <div class="lbl">Einzelne Größen</div>
+    <div class="field"><label for="unGewicht">Gewicht</label>
+      <select class="input" id="unGewicht" data-unit="gewicht"><option value="auto">Automatisch</option><option value="kg">Kilogramm (kg)</option><option value="lb">Pfund (lb)</option></select></div>
+    <div class="field"><label for="unLaenge">Körpergröße</label>
+      <select class="input" id="unLaenge" data-unit="laenge"><option value="auto">Automatisch</option><option value="cm">Zentimeter (cm)</option><option value="in">Zoll (in)</option></select></div>
+    <div class="field"><label for="unTemp">Temperatur</label>
+      <select class="input" id="unTemp" data-unit="temp"><option value="auto">Automatisch</option><option value="c">Celsius (°C)</option><option value="f">Fahrenheit (°F)</option></select></div>
+    <div class="field"><label for="unDistanz">Distanz</label>
+      <select class="input" id="unDistanz" data-unit="distanz"><option value="auto">Automatisch</option><option value="km">Kilometer (km)</option><option value="mi">Meilen (mi)</option></select></div>
+    <div class="field"><label for="unGlukose">Blutzucker</label>
+      <select class="input" id="unGlukose" data-unit="glukose"><option value="auto">Automatisch (mg/dl)</option><option value="mgdl">mg/dl</option><option value="mmoll">mmol/l</option></select></div>
+    <details><summary>Einheiten einzelner Blutwerte</summary>
+      <p class="dim">Bei jedem Blutwert lässt sich eine andere Einheit anzeigen. Referenzbereiche werden mit umgerechnet. Befunde werden weiter in der Einheit des Katalogs gespeichert.</p>
+      <div id="unMarker"></div>
+    </details>
+    <p class="status" id="unNote" role="status"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-pro" data-panel="profil">
+    <header><h2 id="h-pro">Profil</h2><p class="dim">Das ist der Kontext für den Coach. Er sieht diese Angaben, wenn er sie abfragt.</p></header>
+    <div class="field"><label for="pName">Name</label><input type="text" id="pName" autocomplete="off"></div>
+    <div class="field"><label for="pGoals">Ziele (eine Zeile pro Ziel, höchstens 12)</label><textarea id="pGoals" placeholder="z. B. 75 kg erreichen&#10;Kraft halten"></textarea></div>
+    <div class="field"><label for="pNotes">Notizen (Verletzungen, Vorlieben, Zeitfenster …)</label><textarea id="pNotes"></textarea></div>
+    <p class="status" id="proNote"></p>
+  </section>
+
+
+
+  <!-- KI & Cloud: der Connector-Agent füllt #cloudBox und entfernt hidden (Baseline Cloud und KI-Connector) -->
+  <section class="card" id="cloudSec" aria-label="Baseline Cloud und KI-Connector" data-panel="kicloud" hidden>
+    <div id="cloudBox"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-rs" data-panel="daten">
+    <header><h2 id="h-rs">Zurücksetzen</h2><p class="dim">Stellt Module, Heute-Ansicht, Labels und Modell auf den Ursprung zurück. Das Profil bleibt.</p></header>
+    <div class="btns"><button class="btn warn" id="reset" type="button">Auf Standard zurücksetzen</button></div>
+    <p class="status" id="rsNote" role="status"></p>
+  </section>
+
+  <p class="dim" id="about" data-panel="ueber"></p>
+</div>

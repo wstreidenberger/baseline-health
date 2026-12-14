@@ -1,0 +1,9 @@
+{
+ "sp3.zeit.gruppe": "Time of intake",
+ "sp3.blatt.neu": "Add entry",
+ "sp3.blatt.bearbeiten": "Edit entry",
+ "sp3.gespeichert": "Saved",
+ "sp3.paket.nurTraining": "training days only",
+ "sp3.pf.abHinweis": "Set the A/B switch in the routine's rhythm.",
+ "intake.sheet.titelAus": "{zeit} · {n, plural, one {# item} other {# items}}"
+}

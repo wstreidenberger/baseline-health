@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Logo D „Puls wird Linie“ (Wahl Nutzer 22.11.2026): Puls von Nacht (violett) zu Tag (gelb), endet ruhig. -->
+  <defs><linearGradient id="bl" x1="226" y1="0" x2="738" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7C78FF"/><stop offset=".55" stop-color="#7C78FF"/><stop offset="1" stop-color="#FFB81F"/></linearGradient></defs><rect width="1024" height="1024" fill="#0B0C14"/>
+  <g transform="translate(512 512) scale(1.2) translate(-517 -515)"><path d="M226 540H346L392 430L462 650L524 380L574 540H738" fill="none" stroke="url(#bl)" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/><circle cx="800" cy="540" r="36" fill="#FFB81F"/></g>
+</svg>

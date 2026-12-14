@@ -1,0 +1,18 @@
+/* Design-Muster: zwei Themen nebeneinander auf derselben Seite. Die Tokens stehen hier noch einmal je Fläche (Werte wie in shell/theme.css; test/unit/design2.spec.mjs
+   vergleicht sie), weil die Seite beide Themen gleichzeitig zeigt und theme.css nur das Wurzelelement umschaltet. */
+.wrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);padding-block:0 8px}
+.wrap>*{min-width:0}
+.dm-intro{color:var(--g1);font:var(--t-small)}
+.dm-th{border-radius:var(--r-card);padding:16px;background:var(--gr);color:var(--ink);font:var(--t-body);border:1px solid var(--tr);display:grid;gap:16px}
+.dm-th[data-th="dark"]{color-scheme:dark;--gr:#0B0C14;--sf:#171928;--sf2:#1F2233;--ink:#EEF0F6;--ink2:#C9CEDB;--mu:#A0A6B8;--tr:#262A3C;--tr2:#353A52;--night:#7C78FF;--night-t:#9A97FF;--night2:#B7B4FF;--nightl:#262757;--night-ink:#0B0C14;--sun:#FFB81F;--sun-ink:#11131A;--ok:#4FD1A5;--okl:#123A30;--ok-ink:#06281B;--dv:#FF9A5C;--dvl:#3A2010;--dv-ink:#2B1400;--crit:#FF8597;--critl:#40161F;--crit-ink:#3B0A14;--old:#7F8799;--old-t:#9199AB;--hl:rgba(124,120,255,.32);--sh:0 10px 30px rgba(0,0,0,.45)}
+.dm-th[data-th="light"]{color-scheme:light;--gr:#E9ECF2;--sf:#FFFFFF;--sf2:#F4F6FA;--ink:#11131A;--ink2:#2B3040;--mu:#555C6B;--tr:#D0D5E0;--tr2:#B4BBCB;--night:#2A2A86;--night-t:#2A2A86;--night2:#8C8CD6;--nightl:#E2E2F4;--night-ink:#FFFFFF;--sun:#E69500;--sun-ink:#11131A;--ok:#0B7556;--okl:#D9F0E7;--ok-ink:#FFFFFF;--dv:#B93A08;--dvl:#FBE4D6;--dv-ink:#FFFFFF;--crit:#B4233C;--critl:#FBE3E7;--crit-ink:#FFFFFF;--old:#7A8290;--old-t:#626A79;--hl:rgba(42,42,134,.18);--sh:0 6px 20px rgba(17,19,26,.10)}
+.dm-th-h{font:var(--t-h1);letter-spacing:var(--ls-h1);margin:0}
+.dm-body{display:grid;gap:22px;min-width:0}
+.dm-c{display:grid;gap:10px;min-width:0}
+.dm-c>.bl2-lbl{display:flex;gap:8px;align-items:baseline}
+.dm-c>.bl2-lbl b{color:var(--ink);font-weight:700}
+.dm-list{display:grid}
+.dm-col{display:grid;gap:8px}
+.dm-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dm-dockbox{display:flex;justify-content:center;padding:6px 0}
+@media (max-width:340px){.dm-th{padding:16px 12px}}

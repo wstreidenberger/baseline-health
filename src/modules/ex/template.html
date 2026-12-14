@@ -1,0 +1,30 @@
+<div class="wrap">
+  <div id="status" class="status hidden" role="status"></div>
+  <div class="seg full" id="exSeg" role="group">
+    <button type="button" id="exTabE" aria-pressed="true"></button>
+    <button type="button" id="exTabZ" aria-pressed="false"></button>
+  </div>
+  <p class="note" id="exHint"></p>
+
+  <!-- Experimente (N-of-1): Liste, Anlegen, Detail im Sheet -->
+  <div id="exSecE">
+    <button id="exNeu" class="btn primary wide" type="button"></button>
+    <div class="rows" id="exRows"></div>
+    <p class="note" id="exLeer" hidden></p>
+  </div>
+
+  <!-- Zusammenhänge: zwei Größen, Verzögerung, Zeitraum -->
+  <div id="exSecZ" hidden>
+    <section class="card" aria-labelledby="exZT">
+      <h3 id="exZT"></h3>
+      <div class="field"><label for="exX" id="exXL"></label><select id="exX" class="input"></select></div>
+      <div class="field"><label for="exY" id="exYL"></label><select id="exY" class="input"></select></div>
+      <div class="field"><label for="exLag" id="exLagL"></label><select id="exLag" class="input"></select></div>
+      <div class="ex-chips" id="exTage" role="group" aria-labelledby="exTageL"></div>
+      <span class="sr-only" id="exTageL"></span>
+      <button id="exVgl" class="btn primary wide" type="button"></button>
+    </section>
+    <div id="exErg" class="card" hidden></div>
+    <div id="exMehr" class="msg warn" role="status" hidden></div>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+{
+ "beta.name": "Beta",
+ "beta.frage": "Beta. What does that mean?",
+ "beta.titel": "Beta",
+ "beta.text": "This area is still in progress. Features may be missing or may change. Your data is kept.",
+ "beta.ok": "Got it",
+ "beta.zeile": "Beta: still in progress",
+ "beta.legende": "β Beta: still in progress. Features may be missing or may change. Your data is kept.",
+ "beta.dm.titel": "Beta mark",
+ "beta.dm.sub": "Fixed (not interactive) and as a button that opens the notice sheet"
+}

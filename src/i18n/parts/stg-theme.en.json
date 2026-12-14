@@ -1,0 +1,12 @@
+{
+ "stg.theme.intro": "Dark is the default. Light is a preview: not all screens are tuned for it yet.",
+ "stg.theme.dark": "Dark",
+ "stg.theme.dark.sub": "Default",
+ "stg.theme.light": "Light (preview)",
+ "stg.theme.light.sub": "Some screens do not look finished yet",
+ "stg.theme.system": "System",
+ "stg.theme.system.sub": "Follows your device theme",
+ "stg.theme.light.note": "Light is a preview. Please report places that look wrong.",
+ "stg.theme.saved": "Theme saved.",
+ "stg.theme.fehler": "The theme could not be saved: {fehler}"
+}

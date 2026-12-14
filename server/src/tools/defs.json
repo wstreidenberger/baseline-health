@@ -1,0 +1,1124 @@
+[
+  {
+    "name": "get_sync_status",
+    "description": "Zeigt, wann die Baseline-App zuletzt Daten übertragen hat (Stand und Alter in Minuten), ob Körperwerte freigegeben sind und welche Auswertungen verfügbar sind. Zuerst aufrufen, wenn die Aktualität der Daten wichtig ist.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    },
+    "mutates": false,
+    "appTool": null,
+    "variants": []
+  },
+  {
+    "name": "get_profile",
+    "description": "Liefert das Nutzerprofil (Name, Ziele, Notizen, Alter in Jahren, Geschlecht, Ruhepuls- und HFmax-Basis), das der Nutzer in den Einstellungen gepflegt hat. Leere Felder sind nicht gesetzt.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    },
+    "mutates": false,
+    "appTool": "get_profile",
+    "variants": [
+      "-"
+    ]
+  },
+  {
+    "name": "get_config",
+    "description": "Liefert die aktuelle UI-Konfiguration der App (Module, Reihenfolge, Sichtbarkeit, Labels, Übersicht, Profil, Anzeige im Training) und eine Kurzbeschreibung des Schemas.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    },
+    "mutates": false,
+    "appTool": "get_config",
+    "variants": [
+      "-"
+    ]
+  },
+  {
+    "name": "get_training",
+    "description": "Trainingsdaten: Sessions der letzten N Tage (Übung, Sätze als kg×Wdh; „+3P“ = 3 Partials nach dem Versagen, zählen nicht als Wdh) und der aktuelle Trainingsplan (config/plan) in Kurzform. Format von config/plan (Trainingslog): {blocks:[{grp, key?, label?, rotate:[[Übungsname,...],...]}], catalog:{<Übung>:{grp, sets, rest(Sek.), warm(Anzahl Aufwärmsätze oder true/false), myo?, home?, kind?('db'|'bw'|'band' bei Heimübungen), step?, muscle?, drop?(Anzahl Drops je Arbeitssatz 0–3: Dropsatz als Standard der Übung, nicht bei myo; bei Körpergewicht-Übungen ohne Gewicht), dropAuf?('letzter': Drops nur am letzten Arbeitssatz, sonst an jedem), folge?('auf': Satzfolge aufsteigend, leichter Einstiegssatz vor dem Top-Satz; sonst Top-Satz zuerst), stack?([Gerätestufen in kg]), addon?([Zusatzgewichte in kg]), base?, max?, type?('C' Grundübung|'I' Isolation), wdh?([von, bis] Wiederholungsbereich der Arbeitssätze, z. B. [5, 8]; ohne Feld gilt der Bereich des Trainingsziels), schwer?(true: bei Myo-Übungen ein schwerer Satz vor der Aktivierung, Bereich wdh oder 5–8 Wdh, zählt als Arbeitssatz), part?({auf:'letzter'|'alle', pos?:'unten'|'oben'|'egal', n?:'max'|'3-5'|'5-8'}: Partials (Teilwiederholungen nach dem Versagen) als Vorgabe – am letzten oder an jedem Arbeitssatz, Stelle im Bewegungsweg (Standard unten = gedehnt), Anzahl; null entfernt die Vorgabe; Partials zählen nie für Bestwert, Ziel oder Volumen), device?(Text), stufenQ?('hand'|'coach'|'frage': Herkunft der eingetragenen Gerätestufen, nur lesen), stufenG?(Name der Gerätegruppe: Übungen mit gleichem Namen sind dasselbe Gerät, nur lesen)}}, goal?:string, homeInit?:Zahl, supersets?:([[Übung A, Übung B],…] Antagonisten-Paare, in der Einheit im Wechsel), zirkel?:([{ex:[Übung A, B, C, D?], pause:true|false}] Zirkel mit 3–4 Übungen im Wechsel, nur in der App angelegt, nur lesen), supersetsNo?:(abgelehnte Paare; das Log lernt Paare und Übungsreihenfolge aus den Einheiten), lernen?:false (schaltet das Lernen des Standards aus den Einheiten ab), lernLog?:(Protokoll der gelernten Änderungen, nur lesen), lernNein?:(vom Nutzer abgelehnte gelernte Werte [{uebung, feld, wert, t}], höchstens 50, nur lesen: ein Wert darin wird nicht wieder gelernt), supersetsOrd?:(gelernt getauschte Reihenfolge von Paaren [[vorn, hinten],…], nur lesen; sonst steht in der Einheit vorn, was im Plan früher steht), cycle?:{name, days:[{name, pick:{<Blockschlüssel>:Variantenindex}}]} (fester Zyklus von Einheiten, z. B. Oberkörper A, Unterkörper A, …; pick nennt je Einheit die Variante jedes Blocks, Blöcke ohne Eintrag sind in dieser Einheit nicht dran; ohne cycle enthält jede Einheit alle Blöcke und die Varianten rotieren je Block), meta?:object (Erzeugungsdaten des Plan-Assistenten), stufen?:(Fragen und Einzelstufen je Gerät, nur lesen; Gerätestufen mit Herkunft ändert ein Plan nicht, das geht nur mit propose_geraetestufen)}. Jeder Block = eine Muskelgruppe pro Einheit; 'rotate' ist eine Liste von Varianten, die von Einheit zu Einheit durchgewechselt werden (jede Variante = Liste von Übungen, die in dieser Einheit gemacht werden). grp ist eine von: Beine, Rücken, Schulter, Brust, Arme, Rumpf, Sonstiges. Jede in blocks genannte Übung braucht einen catalog-Eintrag (fehlende werden mit sets=3, rest=60 ergänzt).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer",
+          "description": "Zeitraum in Tagen, Standard 28"
+        }
+      }
+    },
+    "mutates": false,
+    "appTool": "get_training",
+    "variants": [
+      "days=7",
+      "days=14",
+      "days=28",
+      "days=60",
+      "days=120"
+    ]
+  },
+  {
+    "name": "get_training_sessions",
+    "description": "Trainingseinheiten der letzten N Tage (höchstens 14) vollständig, wie die App sie speichert (Felder der App: id, date, n, title, finished, ex:[{name, sets:[{tag, kg, reps, done, part, mini, drops, at}]}], feedback = Rückmeldung nach der Einheit). Gedacht zum Abgleich zwischen der Handy-App und der Browser-Version; für Auswertungen reicht get_training. Abgeschlossene Einheiten und liegen gebliebene offene (über 6 Stunden ohne Änderung), neueste zuerst. Mit seit (JJJJ-MM-TT) nur Einheiten ab diesem Tag.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer",
+          "description": "Zeitraum in Tagen, Standard und höchstens 14"
+        },
+        "seit": {
+          "type": "string",
+          "description": "Nur Einheiten ab diesem Tag (JJJJ-MM-TT)"
+        }
+      }
+    },
+    "mutates": false,
+    "appTool": "get_training_sessions",
+    "variants": [
+      "days=14"
+    ]
+  },
+  {
+    "name": "get_body",
+    "description": "Körperwerte der letzten N Tage aus dem Gesundheits-Cockpit: je Tag Gewicht, Ruhepuls, HRV (Nacht), Schritte, Schlafdauer/Tiefschlaf/REM in Minuten der Nacht (Fitbit, Teile einer Nacht zusammengeführt; ist die Fitbit-Nacht unvollständig, also über 60 min ohne Phasendaten oder unter 70 % des Withings-Schlafs, oder fehlt sie, gilt die passive Withings-Messung, begründet in schlaf_quelle; schlaf_ohne_daten_min nur wenn größer 0; Nickerchen getrennt als nickerchen_min), Erholungs-Score, Blutdruck, SpO2 (Nacht, %), Atemfrequenz (Nacht, pro Minute) und verbrannte Energie (kcal, Tagessumme). Mit EEG-Nächten des Stirnbands Muse zusätzlich tief_eeg_min (Tiefschlaf laut Muse, Referenz) und tief_kal_min (Gerätewert, aus den eigenen EEG-Nächten je Gerät kalibriert; tief_kal_n = Anzahl der gepaarten Nächte); tief_min bleibt der Gerätewert. tief_eeg_min steht für jede erfasste Muse-Nacht, auch bei ausgeschalteter Kalibrierung; die App selbst ersetzt den Gerätewert erst, wenn die Muse-Nacht die Gerätenacht zu mindestens 80 % überlappt. Passt die Ausgabe nicht ins Limit, fehlen die ältesten Tage (gezeigt_tage, hinweis_gekuerzt). Nur verfügbar, wenn der Nutzer die Freigabe für Körperdaten erteilt hat.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer",
+          "description": "Zeitraum in Tagen, Standard 14"
+        }
+      }
+    },
+    "mutates": false,
+    "appTool": "get_body",
+    "variants": [
+      "days=7",
+      "days=14",
+      "days=30",
+      "days=60"
+    ],
+    "koerper": true
+  },
+  {
+    "name": "get_blood_latest",
+    "description": "Letzter Wert je Blutmarker mit Einheit, Referenzbereich (Richtwert), Status (hi/lo/ok), Datum, Labor und TRT-Dosis zum Zeitpunkt. Nur beschreiben, nicht diagnostizieren.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    },
+    "mutates": false,
+    "appTool": "get_blood_latest",
+    "variants": [
+      "-"
+    ]
+  },
+  {
+    "name": "get_bio_age",
+    "description": "Biologisches Alter je Blutabnahme: Bortz Age und PhenoAge, berechnet mit dem Rechenkern des Longevity-World-Cup-Rechners nur aus Markern derselben Abnahme. Mit chronologischem Alter, Differenz, Vollständigkeit, fehlenden Markern und greifenden Caps; PhenoAge zusätzlich mit der Konstante der PLOS-Korrektur 2019.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    },
+    "mutates": false,
+    "appTool": "get_bio_age",
+    "variants": [
+      "-"
+    ]
+  },
+  {
+    "name": "get_nutrition",
+    "description": "Ernährung kompakt: typischer Tag (Mahlzeiten, Zeiten, Lebensmittel), Tageswerte (kcal, Protein, Ballaststoffe), Nährstoff-Check mit Lücken, offene Vorschläge. Im Feld profil steht das Ernährungsprofil des Nutzers (Ernährungsform, Konzepte, Allergien und Unverträglichkeiten, Abneigungen, Zielrichtung, berechnete Zielwerte), falls er eines angelegt hat; beachte es bei allen Ernährungsfragen. Über die Cloud nur mit freigegebenen Körperwerten. Ein Profil legst du mit propose_nutrition_profile als Vorschlag an. tage_14: erfasste Tage der letzten 14 Tage mit Quelle (auto = automatisch angenommen, nicht bestätigt). nicht_ausgewertet: Tage, die der Nutzer von der Auswertung ausgeschlossen hat (nicht zählen, nicht als Lücke werten).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    },
+    "mutates": false,
+    "appTool": "get_nutrition",
+    "variants": [
+      "-"
+    ]
+  },
+  {
+    "name": "get_supplements",
+    "description": "Aktive Supplements und Medikamente (aus dem Ernährungsplan/Supplements) mit Dosierung und Einnahmezeit. Hat ein Eintrag feste Einnahmetage, steht wochentage dabei (1 = Montag bis 7 = Sonntag); ohne wochentage gilt täglich. Mit alle=true auch pausierte und geplante.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "alle": {
+          "type": "boolean"
+        }
+      }
+    },
+    "mutates": false,
+    "appTool": "get_supplements",
+    "variants": [
+      "alle=0",
+      "alle=1"
+    ]
+  },
+  {
+    "name": "get_goals",
+    "description": "Die Ziele des Nutzers (Tab „Ziele“) mit automatisch berechnetem Fortschritt: Start, aktuell, Prozent, Trend, Quelle, Deadline. Standard nur aktive; mit alle=true auch erreichte, pausierte und verworfene. Bei Trainings- und Ernährungsplänen zuerst aufrufen. Zusätzlich stehen Freitext-Ziele im Profil (get_profile).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "alle": {
+          "type": "boolean"
+        }
+      }
+    },
+    "mutates": false,
+    "appTool": "get_goals",
+    "variants": [
+      "alle=0",
+      "alle=1"
+    ]
+  },
+  {
+    "name": "get_wellbeing",
+    "description": "Befindens-Tagebuch der letzten N Tage (Standard 14): je Tag Werte (1-5), Symptome, Notiz, dazu 7-Tage-Mittel je Dimension. Selbst erfasste Werte, keine Bewertung.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer"
+        }
+      }
+    },
+    "mutates": false,
+    "appTool": "get_wellbeing",
+    "variants": [
+      "days=14",
+      "days=30"
+    ],
+    "koerper": true
+  },
+  {
+    "name": "get_intake",
+    "description": "Einnahme-Log der letzten N Tage (Standard 7): je Tag die Pakete mit genommen/geplant und offenen Einträgen, dazu Adhärenz (Anteil genommener Einträge) über 7 und 30 Tage. auto:true = von der App automatisch als genommen angenommen (Auto-Füllen), nicht vom Nutzer bestätigt; automatisch_anteil_* nennt den Anteil. Trainingspakete (Pre-/Post-Workout, Zeiten mit Training) zählen nur an Tagen mit Eintrag; quelle training = beim Trainingsstart abgefragt.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer"
+        }
+      }
+    },
+    "mutates": false,
+    "appTool": "get_intake",
+    "variants": [
+      "days=30"
+    ]
+  },
+  {
+    "name": "get_injections",
+    "description": "Injektions-Log der letzten N Tage (Standard 30): Präparat, Dosis, Stelle, Zeit; dazu die nächste Fälligkeit je Präparat, falls ein Abstand eingestellt ist.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer"
+        }
+      }
+    },
+    "mutates": false,
+    "appTool": "get_injections",
+    "variants": [
+      "days=90"
+    ]
+  },
+  {
+    "name": "get_measurements",
+    "description": "Messwerte einer Art der letzten N Tage (Standard 90): art gewicht, blutdruck, griffkraft, vo2max, koerperzusammensetzung oder taille. Selbst erfasste oder vom Gerät gemessene Werte, keine Bewertung. Blutdruck und Gewicht kommen kompakt (format 2): felder nennt die Spalten, werte sind Zeilen als Listen, quellen löst die Kurzquellen auf, zeit ist die Ortszeit JJJJ-MM-TTTHH:MM:SS (mit Sekunden), neueste zuerst; gezeigt kleiner als anzahl heißt, die ältesten fehlen (hinweis_gekuerzt). Ältere App-Versionen liefern stattdessen Objekte mit datum und zeit.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "art": {
+          "type": "string",
+          "enum": [
+            "gewicht",
+            "blutdruck",
+            "griffkraft",
+            "vo2max",
+            "koerperzusammensetzung",
+            "taille"
+          ]
+        },
+        "days": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "art"
+      ]
+    },
+    "mutates": false,
+    "appTool": "get_measurements",
+    "variants": [
+      "art=gewicht",
+      "art=blutdruck",
+      "art=griffkraft",
+      "art=vo2max",
+      "art=kz",
+      "art=taille"
+    ],
+    "koerper": true
+  },
+  {
+    "name": "get_longevity",
+    "description": "Longevity-Marker kompakt: letzte VO2max, Griffkraft, Körperzusammensetzung und Glukose-Kennzahlen mit Datum und Quelle. Selbst erfasste oder vom Gerät gemessene Werte, keine Bewertung.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    },
+    "mutates": false,
+    "appTool": "get_longevity",
+    "variants": [
+      "-"
+    ],
+    "koerper": true
+  },
+  {
+    "name": "get_experiments",
+    "description": "Liste der Experimente (Selbstversuche) mit Status, Zeitraum und Zielgrößen. Optional nach status filtern (geplant, laeuft, beendet).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "geplant",
+            "laeuft",
+            "beendet"
+          ]
+        }
+      }
+    },
+    "mutates": false,
+    "appTool": "get_experiments",
+    "variants": [
+      "-"
+    ]
+  },
+  {
+    "name": "get_notes",
+    "description": "Notizen aus dem Notizbuch der letzten N Tage (Standard 30), neueste zuerst.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer"
+        }
+      }
+    },
+    "mutates": false,
+    "appTool": "get_notes",
+    "variants": [
+      "days=30"
+    ]
+  },
+  {
+    "name": "get_proposals",
+    "description": "Listet die Vorschläge, die über diesen Connector angelegt wurden, mit Status (offen, uebernommen, verworfen, abgeholt). Der Inhalt der Vorschläge wird nicht zurückgegeben.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "offen",
+            "uebernommen",
+            "verworfen",
+            "abgeholt",
+            "alle"
+          ],
+          "description": "Filter, Standard alle"
+        }
+      }
+    },
+    "mutates": false,
+    "appTool": null,
+    "variants": []
+  },
+  {
+    "name": "propose_config",
+    "descriptionPrefix": "VORSCHLAG (wird nicht sofort gespeichert; der Nutzer bestätigt in der Baseline-App unter Einstellungen > Cloud & KI-Connector > Vorschläge): ",
+    "description": "VORSCHLAG (wird nicht sofort gespeichert; der Nutzer bestätigt in der Baseline-App unter Einstellungen > Cloud & KI-Connector > Vorschläge): Schlägt eine Änderung der UI-Konfiguration vor (Module ein-/ausblenden, umbenennen, umsortieren, Übersichts-Abschnitte/Kacheln, Labels, Profil). Die Änderung wird dem Nutzer als Karte gezeigt und erst nach „Übernehmen“ validiert, gespeichert und angewendet. propose_config(patch) nimmt einen Teil dieses Objekts: {preset:'alles'|'kraftsport'|'abnehmen'|'longevity'|'custom', modules:{<modulKey>:{visible:boolean,label:string(<=40),order:Zahl}} (Kurzform: <modulKey>:boolean setzt nur visible), dock:string[] (bis zu drei aus training, koerper, ernaehrung, supplements, blutwerte, ziele; Reihenfolge = Dock-Plätze 2 bis 4, Heute und Coach sind feste Plätze; ersetzt die ganze Liste), overview:{sections:{signals|ziele|bioage|body|training|food|blood|supp:boolean}, tiles:{ruhepuls|hrv|schlaf|gewicht|blutdruck|schritte:boolean}}, labels:{brand|ov_signals|ov_ziele|ov_bioage|ov_body|ov_training|ov_food|ov_blood|ov_supp:string}, profile:{name:string, goals:string[](max 12), notes:string, geburtsdatum:'JJJJ-MM-TT', geschlecht:'m'|'w'|'d'}, pz:{ruhepuls:Zahl(30–120), hfmax:Zahl(120–230)} (Basis für Pulszonen), tl:{preset:'minimal'|'standard'|'ausfuehrlich'|'eigene', show:{ziel|zuletzt|zielzeile|hints|erklaer|vorerm|analyse|analyseVoll|ki|ablauf|warm|krone|pause|dauer|banner|modusdoc:boolean}, vorfrage:boolean (Frage nach den Trainings-Einnahmen beim Start einer Einheit, Standard an)} (Anzeige im Trainingslog; ein Preset setzt alle Schalter, einzelne Schalter machen daraus 'eigene'; Bluttest-Hinweise bleiben immer sichtbar)}. modulKeys: uebersicht, ziele, koerper (Körper & Schlaf), training, ernaehrung, supplements (Supps & Meds: Supplements & Medikamente), blutwerte, coach. order ist die Reihenfolge der Bereiche in der Liste unter Mehr (0 = zuerst); welche Bereiche im Dock stehen, bestimmt nur dock. Unbekannte Felder werden verworfen. KI-Einstellungen (Anbieter, Schlüssel, Endpunkt) kann nur der Nutzer in den Einstellungen ändern.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "patch": {
+          "type": "object",
+          "description": "Teilobjekt der Konfiguration, siehe Beschreibung"
+        }
+      },
+      "required": [
+        "patch"
+      ]
+    },
+    "mutates": true,
+    "appTool": "set_config",
+    "variants": []
+  },
+  {
+    "name": "propose_training_plan",
+    "descriptionPrefix": "VORSCHLAG (wird nicht sofort gespeichert; der Nutzer bestätigt in der Baseline-App unter Einstellungen > Cloud & KI-Connector > Vorschläge): ",
+    "description": "VORSCHLAG (wird nicht sofort gespeichert; der Nutzer bestätigt in der Baseline-App unter Einstellungen > Cloud & KI-Connector > Vorschläge): Schlägt einen Trainingsplan für config/plan vor, den das Trainingslog liest. Der Nutzer bestätigt ihn als Karte, erst dann wird gespeichert. Katalog und goal/homeInit werden mit dem bestehenden Plan gemergt, der alte Plan wird als config/plan_backup gesichert. Format von config/plan (Trainingslog): {blocks:[{grp, key?, label?, rotate:[[Übungsname,...],...]}], catalog:{<Übung>:{grp, sets, rest(Sek.), warm(Anzahl Aufwärmsätze oder true/false), myo?, home?, kind?('db'|'bw'|'band' bei Heimübungen), step?, muscle?, drop?(Anzahl Drops je Arbeitssatz 0–3: Dropsatz als Standard der Übung, nicht bei myo; bei Körpergewicht-Übungen ohne Gewicht), dropAuf?('letzter': Drops nur am letzten Arbeitssatz, sonst an jedem), folge?('auf': Satzfolge aufsteigend, leichter Einstiegssatz vor dem Top-Satz; sonst Top-Satz zuerst), stack?([Gerätestufen in kg]), addon?([Zusatzgewichte in kg]), base?, max?, type?('C' Grundübung|'I' Isolation), wdh?([von, bis] Wiederholungsbereich der Arbeitssätze, z. B. [5, 8]; ohne Feld gilt der Bereich des Trainingsziels), schwer?(true: bei Myo-Übungen ein schwerer Satz vor der Aktivierung, Bereich wdh oder 5–8 Wdh, zählt als Arbeitssatz), part?({auf:'letzter'|'alle', pos?:'unten'|'oben'|'egal', n?:'max'|'3-5'|'5-8'}: Partials (Teilwiederholungen nach dem Versagen) als Vorgabe – am letzten oder an jedem Arbeitssatz, Stelle im Bewegungsweg (Standard unten = gedehnt), Anzahl; null entfernt die Vorgabe; Partials zählen nie für Bestwert, Ziel oder Volumen), device?(Text), stufenQ?('hand'|'coach'|'frage': Herkunft der eingetragenen Gerätestufen, nur lesen), stufenG?(Name der Gerätegruppe: Übungen mit gleichem Namen sind dasselbe Gerät, nur lesen)}}, goal?:string, homeInit?:Zahl, supersets?:([[Übung A, Übung B],…] Antagonisten-Paare, in der Einheit im Wechsel), zirkel?:([{ex:[Übung A, B, C, D?], pause:true|false}] Zirkel mit 3–4 Übungen im Wechsel, nur in der App angelegt, nur lesen), supersetsNo?:(abgelehnte Paare; das Log lernt Paare und Übungsreihenfolge aus den Einheiten), lernen?:false (schaltet das Lernen des Standards aus den Einheiten ab), lernLog?:(Protokoll der gelernten Änderungen, nur lesen), lernNein?:(vom Nutzer abgelehnte gelernte Werte [{uebung, feld, wert, t}], höchstens 50, nur lesen: ein Wert darin wird nicht wieder gelernt), supersetsOrd?:(gelernt getauschte Reihenfolge von Paaren [[vorn, hinten],…], nur lesen; sonst steht in der Einheit vorn, was im Plan früher steht), cycle?:{name, days:[{name, pick:{<Blockschlüssel>:Variantenindex}}]} (fester Zyklus von Einheiten, z. B. Oberkörper A, Unterkörper A, …; pick nennt je Einheit die Variante jedes Blocks, Blöcke ohne Eintrag sind in dieser Einheit nicht dran; ohne cycle enthält jede Einheit alle Blöcke und die Varianten rotieren je Block), meta?:object (Erzeugungsdaten des Plan-Assistenten), stufen?:(Fragen und Einzelstufen je Gerät, nur lesen; Gerätestufen mit Herkunft ändert ein Plan nicht, das geht nur mit propose_geraetestufen)}. Jeder Block = eine Muskelgruppe pro Einheit; 'rotate' ist eine Liste von Varianten, die von Einheit zu Einheit durchgewechselt werden (jede Variante = Liste von Übungen, die in dieser Einheit gemacht werden). grp ist eine von: Beine, Rücken, Schulter, Brust, Arme, Rumpf, Sonstiges. Jede in blocks genannte Übung braucht einen catalog-Eintrag (fehlende werden mit sets=3, rest=60 ergänzt).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "plan": {
+          "type": "object",
+          "description": "{blocks:[...], catalog?:{...}, goal?:string, homeInit?:number}"
+        }
+      },
+      "required": [
+        "plan"
+      ]
+    },
+    "mutates": true,
+    "appTool": "save_training_plan",
+    "variants": []
+  },
+  {
+    "name": "propose_goal",
+    "descriptionPrefix": "VORSCHLAG (wird nicht sofort gespeichert; der Nutzer bestätigt in der Baseline-App unter Einstellungen > Cloud & KI-Connector > Vorschläge): ",
+    "description": "VORSCHLAG (wird nicht sofort gespeichert; der Nutzer bestätigt in der Baseline-App unter Einstellungen > Cloud & KI-Connector > Vorschläge): Legt ein strukturiertes Ziel an. NUR nach ausdrücklicher Bestätigung des Nutzers. Wird validiert (ungültige Typen/Metriken werden abgelehnt), start wird bei messbaren Typen automatisch mit dem aktuellen Wert belegt. Liefert den Fortschritt zurück. Zielwerte für Blutmarker nie selbst vorschlagen, nur vom Nutzer genannte übernehmen. Ziel-Dokument: {titel:string(<=80), typ:'gewicht'|'koerperwert'|'kraft'|'blutmarker'|'gewohnheit'|'frei', metrik: gewicht='gewicht'; koerperwert='ruhepuls'|'hrv'|'schritte'|'schlaf_dauer'(in Stunden)|'tiefschlaf'(in Minuten); kraft=Übungsname exakt wie im Trainingslog (get_training); blutmarker=Marker-ID (z. B. 'hk','tt'); gewohnheit/frei: weglassen, richtung:'runter'|'hoch'|'halten', start:Zahl|null (bei messbaren Typen automatisch mit dem aktuellen Wert belegt), ziel:Zahl, einheit:string, deadline:'JJJJ-MM-TT'|null, notiz:string, nur gewohnheit: haeufigkeit:{proWoche:1–14}, tracking:'training'(zählt Trainingseinheiten)|'manuell'}. Unbekannte Felder werden verworfen.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "doc": {
+          "type": "object",
+          "description": "Ziel-Dokument, siehe Beschreibung"
+        }
+      },
+      "required": [
+        "doc"
+      ]
+    },
+    "mutates": true,
+    "appTool": "create_goal",
+    "variants": []
+  },
+  {
+    "name": "propose_goal_update",
+    "descriptionPrefix": "VORSCHLAG (wird nicht sofort gespeichert; der Nutzer bestätigt in der Baseline-App unter Einstellungen > Cloud & KI-Connector > Vorschläge): ",
+    "description": "VORSCHLAG (wird nicht sofort gespeichert; der Nutzer bestätigt in der Baseline-App unter Einstellungen > Cloud & KI-Connector > Vorschläge): Ändert ein bestehendes Ziel (Felder wie bei propose_goal, auch status: 'aktiv'|'erreicht'|'pausiert'|'verworfen'). NUR nach Bestätigung des Nutzers; typ lässt sich nicht ändern. id aus get_goals.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "patch": {
+          "type": "object",
+          "description": "zu ändernde Felder"
+        }
+      },
+      "required": [
+        "id",
+        "patch"
+      ]
+    },
+    "mutates": true,
+    "appTool": "update_goal",
+    "variants": []
+  },
+  {
+    "name": "propose_import",
+    "descriptionPrefix": "VORSCHLAG (wird nicht sofort gespeichert; der Nutzer bestätigt in der Baseline-App unter Einstellungen > Cloud & KI-Connector > Vorschläge): ",
+    "description": "VORSCHLAG (wird nicht sofort gespeichert; der Nutzer bestätigt in der Baseline-App unter Einstellungen > Cloud & KI-Connector > Vorschläge): Legt aus ausgelesenen Dokumenten (Blutbefund, Supplement-Etikett, Pflege-Etikett, Nährwert-Etikett, Kassenbon, Trainingsplan, Blutdruckliste) eine Importvorschau an. Es wird nichts gespeichert, bis der Nutzer die Vorschau bestätigt. Nur Werte übernehmen, die im Dokument stehen; Unleserliches in hinweise melden, nichts erfinden. Zeilenformate je kind. werte: {marker_name (wie im Befund), wert (Zahl; bei „<0,5“ wert 0.5 und q '<'), einheit_original (exakt wie im Befund), datum (Abnahmetag JJJJ-MM-TT), labor, ref_lo, ref_hi (in derselben Einheit wie wert), ref_text, notiz}; NICHT selbst umrechnen. sp_items: {name, kategorie ('Supplement'|'Medikament'), dosierung, form, zutaten (mehrzeilig 'Zutat, Menge'), notizen, zweck}. lebensmittel: {name, kategorie, portion ('100 g'), kcal, protein_g, fett_g, ges_fett_g, kh_g, zucker_g, ballaststoffe_g, salz_g, mikronaehrstoffe ('Stoff: Menge Einheit; …'), quelle_typ ('Etikett …'), notiz}; nicht deklarierte Werte null lassen, nie 0 erfinden. einkaeufe: {datum, shop, artikel, menge, einheit, gesamtpreis}; kein Pfand, keine Non-Food-Positionen. trainingsplan: genau eine Zeile {plan:{blocks:[…], catalog?:{…}}} wie bei der Plan-Beschreibung. hc_blutdruck: {datum, zeit ('HH:MM'), sys, dia, puls?}. pf_produkte: {name, marke, typ ('creme'|'serum'|'reiniger'|'sonnenschutz'|'shampoo'|'spuelung'|'zahnpasta'|'deo'|'oel'|'sonstiges'), stellen (Liste aus 'gesicht'|'koerper'|'haare'|'zaehne'|'sonstiges'), inci (Liste, ein Eintrag je Inhaltsstoff in gedruckter Reihenfolge)}; nur ablesen, nicht bewerten.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "werte",
+            "sp_items",
+            "lebensmittel",
+            "einkaeufe",
+            "trainingsplan",
+            "hc_blutdruck",
+            "pf_produkte"
+          ],
+          "description": "Art der Daten"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "Zeilen im Format der jeweiligen Art"
+        },
+        "quelle": {
+          "type": "string",
+          "description": "Name des Dokuments oder Labors"
+        },
+        "datum": {
+          "type": "string",
+          "description": "Datum des Dokuments JJJJ-MM-TT, falls nicht je Zeile"
+        },
+        "hinweise": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Unleserliches oder Unsicheres"
+        }
+      },
+      "required": [
+        "kind",
+        "rows"
+      ]
+    },
+    "mutates": true,
+    "appTool": "propose_import",
+    "variants": []
+  },
+  {
+    "name": "propose_nutrition_profile",
+    "descriptionPrefix": "VORSCHLAG (wird nicht sofort gespeichert; der Nutzer bestätigt in der Baseline-App unter Einstellungen > Cloud & KI-Connector > Vorschläge): ",
+    "description": "VORSCHLAG (wird nicht sofort gespeichert; der Nutzer bestätigt in der Baseline-App unter Einstellungen > Cloud & KI-Connector > Vorschläge): Schlägt das Ernährungsprofil des Nutzers vor (config/ernaehrungsprofil), damit er den Fragebogen nicht von Hand ausfüllen muss: form, konzepte, allergene, unvertraeglichkeiten, abneigungen, mahlzeiten_pro_tag, essensfenster, kocht, laeden, budget_monat, ziel, aktivitaet. Nur Angaben, die der Nutzer genannt hat; fehlt etwas, frag nach. Nur die gesetzten Felder ändern sich. Zielwerte (kcal, Protein, Ballaststoffe) gibst du nicht vor: die App berechnet sie aus Profil, Gewicht und Ziel und zeigt sie in der Karte; ein Zielgewicht gibt es nicht. Die App bildet die gewählte Leitlinie ab, sie empfiehlt keine Ernährungsweise; empfiehl selbst keine. Bei Hinweisen auf eine Essstörung rufst du dieses Werkzeug nicht auf. Der Nutzer bestätigt als Karte; der Beispieltag bleibt unverändert.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "form": {
+          "type": "string",
+          "enum": [
+            "omnivor",
+            "flexitarisch",
+            "pescetarisch",
+            "vegetarisch",
+            "vegan",
+            "carnivor"
+          ],
+          "description": "Ernährungsform"
+        },
+        "konzepte": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "dge",
+              "phd",
+              "mediterran",
+              "mind",
+              "dash",
+              "blueprint",
+              "optimix",
+              "basisch",
+              "paleo",
+              "lowcarb",
+              "keto",
+              "carnivore",
+              "if168",
+              "if1410",
+              "tre_early",
+              "highprotein",
+              "wfpb",
+              "okinawa",
+              "nordic"
+            ]
+          },
+          "description": "Konzepte, denen der Nutzer folgt (Mehrfachwahl); leer = dge. Nur Konzepte, die der Nutzer genannt hat"
+        },
+        "allergene": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "gluten",
+              "krebstiere",
+              "eier",
+              "fisch",
+              "erdnuesse",
+              "soja",
+              "milch",
+              "schalenfruechte",
+              "sellerie",
+              "senf",
+              "sesam",
+              "sulfite",
+              "lupinen",
+              "weichtiere"
+            ]
+          },
+          "description": "Allergien (EU-Allergene)"
+        },
+        "unvertraeglichkeiten": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "laktose",
+              "fruktose_hoch",
+              "histamin_hoch",
+              "zoeliakie"
+            ]
+          },
+          "description": "Unverträglichkeiten"
+        },
+        "abneigungen": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Lebensmittel, die der Nutzer nicht mag (Namen)"
+        },
+        "mahlzeiten_pro_tag": {
+          "type": "integer",
+          "description": "Mahlzeiten pro Tag (1 bis 8)"
+        },
+        "essensfenster": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "[von, bis] als HH:MM; leere Liste = kein festes Fenster"
+        },
+        "kocht": {
+          "type": "string",
+          "enum": [
+            "ja",
+            "manchmal",
+            "nein"
+          ],
+          "description": "kocht der Nutzer selbst"
+        },
+        "laeden": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "rewe",
+              "lidl",
+              "aldi",
+              "edeka",
+              "bio",
+              "wochenmarkt",
+              "online",
+              "sonstiges"
+            ]
+          },
+          "description": "Einkaufsorte"
+        },
+        "budget_monat": {
+          "type": "number",
+          "description": "Budget pro Monat in Euro, optional"
+        },
+        "ziel": {
+          "type": "string",
+          "enum": [
+            "halten",
+            "abnehmen",
+            "aufbauen"
+          ],
+          "description": "Zielrichtung (halten, abnehmen, aufbauen); kein Zielgewicht"
+        },
+        "aktivitaet": {
+          "type": "string",
+          "enum": [
+            "sitzend",
+            "leicht",
+            "aktiv",
+            "sehr"
+          ],
+          "description": "Aktivität im Alltag ohne Training"
+        }
+      }
+    },
+    "mutates": true,
+    "appTool": "propose_nutrition_profile",
+    "variants": []
+  },
+  {
+    "name": "propose_entry",
+    "descriptionPrefix": "VORSCHLAG (wird nicht sofort gespeichert; der Nutzer bestätigt in der Baseline-App unter Einstellungen > Cloud & KI-Connector > Vorschläge): ",
+    "description": "VORSCHLAG (wird nicht sofort gespeichert; der Nutzer übernimmt oder verwirft ihn in der Baseline-App unter Einstellungen > Cloud & KI-Connector > Vorschläge): Schlägt einen einfachen Eintrag für das Tagebuch der App vor. art wählt die Eintragsart, input enthält die Felder dazu (* = Pflicht; datum JJJJ-MM-TT, Standard heute). Nur Angaben eintragen, die der Nutzer genannt hat; fehlt etwas, frage nach. Arten:\n- wellbeing: Trägt das Befinden eines Tages ein (Befindens-Tagebuch) und mergt in ein vorhandenes Tagesdokument: vorhandene Werte bleiben. Selbst erfasste Werte, keine Bewertung. werte: {energie|stimmung|stress|libido|verdauung|haut|schlafgefuehl|schmerzen: 1-5} (1 = schlecht/niedrig, 5 = sehr gut/hoch; bei stress und schmerzen 1 = keine). symptome: [{tag, staerke? 1-3, text?}]. morgen: {kss? 1-9, erholt? 1-5, qualitaet? 1-5} (Morgen-Check, Schlafqualität). Felder: werte (Objekt) - Dimension: 1-5; symptome (Liste); notiz; morgen (Objekt) - {kss?, erholt?, qualitaet?}.\n- intake: Trägt eine Supplement-/Medikamenten-Einnahme ab: ein Einnahmepaket (zeit: Morgens, Mittags, Pre-Workout, Post Workout, Sleep oder eine weitere Einnahmezeit, die bei einem aktiven Eintrag steht, z. B. „Training abends“ – siehe zeiten in get_supplements) komplett oder einzelne Einträge daraus (items: Namen oder Ids aus get_supplements). Einträge mit festen Einnahmetagen (wochentage in get_supplements) gehören nur an diesen Tagen zum Paket. genommen=false markiert als nicht genommen. Felder: zeit* - Morgens, Mittags, Pre-Workout, Post Workout, Sleep oder eine weitere Einnahmezeit eines aktiven Eintrags (Text wie gespeichert); items (Liste) - Namen oder Ids; ohne Angabe das ganze Paket; genommen (true|false) - Standard true.\n- injection: Protokolliert eine Injektion (Präparat, Dosis, Stelle, Zeit). Ohne stelle nimmt die App den Rotationsvorschlag (nächste Stelle nach der letzten desselben Präparats) und nennt ihn im Ergebnis. Weicht die Dosis von der letzten Injektion ab, markiert die App das für den Körper-Bereich. Felder: praeparat*; dosis_mg (Zahl); dosis_text - z. B. 250 mg; stelle; zeit - HH:MM, Standard jetzt; notiz.\n- measurement: Trägt einen Messwert ein: art gewicht (wert kg), koerperfett (wert %), blutdruck (sys, dia, puls?), griffkraft (links_kg und/oder rechts_kg), vo2max (wert, methode?), koerperzusammensetzung (felder: {koerperfett_pct, fettfreie_masse_kg, skelettmuskel_kg, …}; Körperumfänge in cm 10–250: hals_cm, schulter_cm, brust_cm, taille_cm, bauch_cm, hueften_cm, oberarm_l_cm, oberarm_r_cm, unterarm_l_cm, unterarm_r_cm, oberschenkel_l_cm, oberschenkel_r_cm, wade_l_cm, wade_r_cm; DEXA regional in kg: fett_arme_kg, fett_beine_kg, fett_rumpf_kg, mager_arme_kg, mager_beine_kg, mager_rumpf_kg, viszeralfett_kg; fett_android_pct, fett_gynoid_pct in % 0–70; Knochen: knochenmasse_kg, bmd_gcm2, t_score, z_score als reine Zahlen von −6 bis 6; optional anbieter als Text; bei einem DEXA-Scan zusätzlich quelle dexa), taille (wert cm). Die Körpergröße ist Konfiguration: dafür propose_config nutzen. Gerätewerte (Waage, Uhr) werden nicht überschrieben. Selbst erfasste Werte, keine Bewertung. Achtung: input hat hier ein eigenes Feld art (die Messart), z. B. art \"measurement\" mit input {art:\"gewicht\", wert:81.2}. Felder: art* (gewicht|koerperfett|blutdruck|griffkraft|vo2max|koerperzusammensetzung|groesse|taille); zeit - HH:MM (Blutdruck), Standard jetzt; wert (Zahl); sys (Zahl); dia (Zahl); puls (Zahl); links_kg (Zahl); rechts_kg (Zahl); methode; felder (Objekt); anbieter - Anbieter bzw. Praxis des Scans oder Messgeräts (höchstens 60 Zeichen); quelle (dexa) - nur bei Werten aus einem DEXA-Befund: dexa; notiz.\n- note: Speichert eine kurze Notiz des Nutzers im Notizbuch der App (z. B. Ereignis, Beobachtung, Reise, Krankheit). bezug nennt optional, worauf sich die Notiz bezieht (z. B. ein Experiment). Felder: text*; bezug.\n- meal: Ergänzt eine Mahlzeit oder einzelne Lebensmittel im Ernährungslog des Tages (Extras). Gibt es für das Datum noch kein Log, wird eines ohne Referenzmahlzeiten angelegt. Lebensmittel per ref (Id aus der Lebensmittel-Datenbank) oder name; unbekannte Namen werden nur als Text ohne Nährwerte gespeichert. Felder: items* (Liste) - [{ref? oder name?, f? (Portionen, Standard 1), menge_text? (z. B. 150 g)}], höchstens 20; mahlzeit - optional, z. B. Frühstück (wird dem Eintrag vorangestellt).\n- set: Trägt einen einzelnen Trainingssatz ein (Schnellsatz des Tages, zählt zum Volumen, keine volle Einheit). uebung muss im Übungskatalog des Plans stehen (get_training). Bei Kurzhantel/Gewichtsübungen kg angeben; bei Zeitübungen sekunden statt wdh; bei Bandübungen band (leicht, mittel, stark, extra stark). Partials (Teilwiederholungen nach dem Versagen, z. B. „8 + 3“ oder „8 und 3 Partials“) getrennt in partials, nie zu wdh addieren. Felder: uebung*; kg (Zahl); wdh (ganze Zahl); partials (ganze Zahl) - Partials nach dem Versagen (0–30), nicht in wdh enthalten; sekunden (ganze Zahl); band (leicht|mittel|stark|extra stark).\n- day: Trägt einen ganzen Ernährungstag ein (Tage mit auswerten:false gelten als nicht auswertbar): übernimmt die Mahlzeiten des Referenztags (Standard „standard“, siehe get_nutrition) abzüglich der ausgelassenen Mahlzeiten, dazu optionale Extras. Summen werden aus der Lebensmittel-Datenbank berechnet. Existiert für das Datum schon ein Tageslog, wird nichts überschrieben (dann art meal oder eine Korrektur in der App). Automatisch gefüllte Tage (quelle auto) gelten als angenommen, nicht bestätigt; korrigieren per eine Korrektur in der App. Felder: referenz - Id des Referenztags, Standard standard; ausgelassen (Liste) - Mahlzeiten des Referenztags, die an diesem Tag nicht stattfanden (Schlüssel oder Name); extra (Liste) - Zusätzlich Gegessenes: {ref? (Lebensmittel-Id), name?, f? (Portionen, Standard 1), menge_text?}; notiz.\n- session: Trägt eine abgeschlossene Trainingseinheit nach (z. B. vom Nutzer berichtet): uebungen mit saetze je Übung. Übungen müssen im Übungskatalog des Plans stehen (get_training). Partials („8 + 3“, „8 und 3 Partials“) getrennt in partials, nie zu wdh addieren. Felder: uebungen* (Liste) [{name*, saetze* [{kg, wdh, partials, sekunden, band}]}] - höchstens 15 Übungen mit je höchstens 12 Sätzen; loc (gym|home); notiz.\n- eeg_night: Trägt eine Schlafnacht des EEG-Stirnbands Muse (Zusammenfassung der Muse-App) ein: datum = Aufwachtag, also das Datum des Endes (JJJJ-MM-TT, Standard heute), start und ende als Uhrzeit HH:MM (Einschlafen bzw. Aufwachen), Phasen in Minuten (tief_min, rem_min, leicht_min, wach_min), optional schlafhilfe_min, score (0-100), intensitaet (Tiefschlafintensität 0-100), stille_pct, hf_mittel und hf_min (Herzfrequenz in bpm), position {aufrecht, links, ruecken, rechts, bauch} in Minuten, geraet (muse_s oder muse2) und notiz. Nur Werte eintragen, die der Nutzer genannt hat oder die auf einem Screenshot der Muse-App zu lesen sind; nichts schätzen, bei fehlenden Phasen nachfragen. Zeigt die App Minuten mit Sekunden, wird auf eine Nachkommastelle umgerechnet (57 min 32 s sind 57,5 min). Die Nacht dient als Referenz für den Tiefschlaf der Geräte (Kalibrierung in Einstellungen > Tiefschlaf). Selbst erfasste Werte, keine Bewertung. datum ist der Aufwachtag (Datum des Endes); start und ende als HH:MM; Werte nur aus dem Screenshot bzw. von den Angaben des Nutzers, nichts schätzen. Felder: start* - HH:MM, Einschlafzeit laut Muse-App; ende* - HH:MM, Aufwachzeit laut Muse-App; tief_min* (Zahl) - Tiefschlaf in Minuten (Dezimal erlaubt); rem_min* (Zahl) - REM in Minuten; leicht_min* (Zahl) - Leichtschlaf in Minuten; wach_min* (Zahl) - Wach in Minuten; schlafhilfe_min (Zahl); score (Zahl) - Schlaf-Score 0-100; intensitaet (Zahl) - Tiefschlafintensität 0-100; stille_pct (Zahl) - Stille in %; hf_mittel (Zahl) - Herzfrequenz Mittel in bpm; hf_min (Zahl) - Herzfrequenz Minimum in bpm; position (Objekt) {aufrecht, links, ruecken, rechts, bauch} - Schlafpositionen in Minuten; geraet (muse_s|muse2); notiz.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "art": {
+          "type": "string",
+          "enum": [
+            "wellbeing",
+            "intake",
+            "injection",
+            "measurement",
+            "note",
+            "meal",
+            "set",
+            "day",
+            "session",
+            "eeg_night"
+          ],
+          "description": "Eintragsart"
+        },
+        "input": {
+          "type": "object",
+          "description": "Felder der gewählten Art (siehe Beschreibung); nur die genannten Felder"
+        }
+      },
+      "required": [
+        "art",
+        "input"
+      ]
+    },
+    "mutates": true,
+    "appTool": null,
+    "variants": [],
+    "entries": {
+      "wellbeing": {
+        "appTool": "log_wellbeing",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "datum": {
+              "type": "string",
+              "description": "JJJJ-MM-TT, Standard heute"
+            },
+            "werte": {
+              "type": "object",
+              "description": "Dimension: 1-5"
+            },
+            "symptome": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "notiz": {
+              "type": "string"
+            },
+            "morgen": {
+              "type": "object",
+              "description": "{kss?, erholt?, qualitaet?}"
+            }
+          }
+        }
+      },
+      "intake": {
+        "appTool": "log_intake",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "datum": {
+              "type": "string",
+              "description": "JJJJ-MM-TT, Standard heute"
+            },
+            "zeit": {
+              "type": "string",
+              "description": "Morgens, Mittags, Pre-Workout, Post Workout, Sleep oder eine weitere Einnahmezeit eines aktiven Eintrags (Text wie gespeichert)"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Namen oder Ids; ohne Angabe das ganze Paket"
+            },
+            "genommen": {
+              "type": "boolean",
+              "description": "Standard true"
+            }
+          },
+          "required": [
+            "zeit"
+          ]
+        }
+      },
+      "injection": {
+        "appTool": "log_injection",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "praeparat": {
+              "type": "string"
+            },
+            "dosis_mg": {
+              "type": "number"
+            },
+            "dosis_text": {
+              "type": "string",
+              "description": "z. B. 250 mg"
+            },
+            "stelle": {
+              "type": "string"
+            },
+            "datum": {
+              "type": "string",
+              "description": "JJJJ-MM-TT, Standard heute"
+            },
+            "zeit": {
+              "type": "string",
+              "description": "HH:MM, Standard jetzt"
+            },
+            "notiz": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "praeparat"
+          ]
+        }
+      },
+      "measurement": {
+        "appTool": "log_measurement",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "art": {
+              "type": "string",
+              "enum": [
+                "gewicht",
+                "koerperfett",
+                "blutdruck",
+                "griffkraft",
+                "vo2max",
+                "koerperzusammensetzung",
+                "groesse",
+                "taille"
+              ]
+            },
+            "datum": {
+              "type": "string",
+              "description": "JJJJ-MM-TT, Standard heute"
+            },
+            "zeit": {
+              "type": "string",
+              "description": "HH:MM (Blutdruck), Standard jetzt"
+            },
+            "wert": {
+              "type": "number"
+            },
+            "sys": {
+              "type": "number"
+            },
+            "dia": {
+              "type": "number"
+            },
+            "puls": {
+              "type": "number"
+            },
+            "links_kg": {
+              "type": "number"
+            },
+            "rechts_kg": {
+              "type": "number"
+            },
+            "methode": {
+              "type": "string"
+            },
+            "felder": {
+              "type": "object"
+            },
+            "anbieter": {
+              "type": "string",
+              "description": "Anbieter bzw. Praxis des Scans oder Messgeräts (höchstens 60 Zeichen)"
+            },
+            "quelle": {
+              "type": "string",
+              "enum": [
+                "dexa"
+              ],
+              "description": "nur bei Werten aus einem DEXA-Befund: dexa"
+            },
+            "notiz": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "art"
+          ]
+        }
+      },
+      "note": {
+        "appTool": "add_note",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "datum": {
+              "type": "string",
+              "description": "JJJJ-MM-TT, Standard heute"
+            },
+            "bezug": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ]
+        }
+      },
+      "meal": {
+        "appTool": "log_meal",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "datum": {
+              "type": "string",
+              "description": "JJJJ-MM-TT, Standard heute"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "[{ref? oder name?, f? (Portionen, Standard 1), menge_text? (z. B. 150 g)}], höchstens 20"
+            },
+            "mahlzeit": {
+              "type": "string",
+              "description": "optional, z. B. Frühstück (wird dem Eintrag vorangestellt)"
+            }
+          },
+          "required": [
+            "items"
+          ]
+        }
+      },
+      "set": {
+        "appTool": "log_set",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "uebung": {
+              "type": "string"
+            },
+            "kg": {
+              "type": "number"
+            },
+            "wdh": {
+              "type": "integer"
+            },
+            "partials": {
+              "type": "integer",
+              "description": "Partials nach dem Versagen (0–30), nicht in wdh enthalten"
+            },
+            "sekunden": {
+              "type": "integer"
+            },
+            "band": {
+              "type": "string",
+              "enum": [
+                "leicht",
+                "mittel",
+                "stark",
+                "extra stark"
+              ]
+            },
+            "datum": {
+              "type": "string",
+              "description": "JJJJ-MM-TT, Standard heute"
+            }
+          },
+          "required": [
+            "uebung"
+          ]
+        }
+      },
+      "day": {
+        "appTool": "log_day",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "datum": {
+              "type": "string",
+              "description": "JJJJ-MM-TT, Standard heute"
+            },
+            "referenz": {
+              "type": "string",
+              "description": "Id des Referenztags, Standard standard"
+            },
+            "ausgelassen": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Mahlzeiten des Referenztags, die an diesem Tag nicht stattfanden (Schlüssel oder Name)"
+            },
+            "extra": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Zusätzlich Gegessenes: {ref? (Lebensmittel-Id), name?, f? (Portionen, Standard 1), menge_text?}"
+            },
+            "notiz": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "session": {
+        "appTool": "log_session",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "datum": {
+              "type": "string",
+              "description": "JJJJ-MM-TT, Standard heute"
+            },
+            "uebungen": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "saetze": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "kg": {
+                          "type": "number"
+                        },
+                        "wdh": {
+                          "type": "integer"
+                        },
+                        "partials": {
+                          "type": "integer",
+                          "description": "Partials nach dem Versagen (0–30), nicht in wdh enthalten"
+                        },
+                        "sekunden": {
+                          "type": "integer"
+                        },
+                        "band": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "name",
+                  "saetze"
+                ]
+              },
+              "description": "höchstens 15 Übungen mit je höchstens 12 Sätzen"
+            },
+            "loc": {
+              "type": "string",
+              "enum": [
+                "gym",
+                "home"
+              ]
+            },
+            "notiz": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "uebungen"
+          ]
+        }
+      },
+      "eeg_night": {
+        "appTool": "log_eeg_night",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "datum": {
+              "type": "string",
+              "description": "Aufwachtag (Datum des Endes) JJJJ-MM-TT, Standard heute"
+            },
+            "start": {
+              "type": "string",
+              "description": "HH:MM, Einschlafzeit laut Muse-App"
+            },
+            "ende": {
+              "type": "string",
+              "description": "HH:MM, Aufwachzeit laut Muse-App"
+            },
+            "tief_min": {
+              "type": "number",
+              "description": "Tiefschlaf in Minuten (Dezimal erlaubt)"
+            },
+            "rem_min": {
+              "type": "number",
+              "description": "REM in Minuten"
+            },
+            "leicht_min": {
+              "type": "number",
+              "description": "Leichtschlaf in Minuten"
+            },
+            "wach_min": {
+              "type": "number",
+              "description": "Wach in Minuten"
+            },
+            "schlafhilfe_min": {
+              "type": "number"
+            },
+            "score": {
+              "type": "number",
+              "description": "Schlaf-Score 0-100"
+            },
+            "intensitaet": {
+              "type": "number",
+              "description": "Tiefschlafintensität 0-100"
+            },
+            "stille_pct": {
+              "type": "number",
+              "description": "Stille in %"
+            },
+            "hf_mittel": {
+              "type": "number",
+              "description": "Herzfrequenz Mittel in bpm"
+            },
+            "hf_min": {
+              "type": "number",
+              "description": "Herzfrequenz Minimum in bpm"
+            },
+            "position": {
+              "type": "object",
+              "description": "Schlafpositionen in Minuten",
+              "properties": {
+                "aufrecht": {
+                  "type": "number"
+                },
+                "links": {
+                  "type": "number"
+                },
+                "ruecken": {
+                  "type": "number"
+                },
+                "rechts": {
+                  "type": "number"
+                },
+                "bauch": {
+                  "type": "number"
+                }
+              }
+            },
+            "geraet": {
+              "type": "string",
+              "enum": [
+                "muse_s",
+                "muse2"
+              ]
+            },
+            "notiz": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "ende",
+            "tief_min",
+            "rem_min",
+            "leicht_min",
+            "wach_min"
+          ]
+        }
+      }
+    }
+  }
+]

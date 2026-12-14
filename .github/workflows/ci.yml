@@ -1,0 +1,204 @@
+# Automatische Prüfung.
+# - Bei jedem Push auf main oder feature/2.0-design und bei jedem Pull Request: schnelle Prüfung
+#   (Build, Altlasten, IDs, Server-Beschreibungen, Server-Tests), rund 5 Minuten.
+# - Bei Pull Requests und auf Knopfdruck zusätzlich die Artifact-Tests (rund 7 Minuten).
+# - Volllauf (rund 2.900 Tests, auf einem Rechner 1,5 Stunden) nur auf Knopfdruck
+#   (Actions > CI > Run workflow, „Volllauf“ ankreuzen), aufgeteilt auf 6 parallele Teile.
+#   Früher lief er bei jedem Push in einem Job mit 30 Minuten Grenze und wurde immer abgebrochen.
+# - Debug-APK nur auf main und auf Knopfdruck.
+# Reine Doku-Commits (docs/, *.md) lösen keinen Push-Lauf aus: spart Actions-Minuten.
+name: CI
+
+on:
+  push:
+    branches: [main, feature/2.0-design]
+    paths-ignore: ['docs/**', '**/*.md']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      volllauf:
+        description: 'Volllauf aller Web-Tests (6 Teile parallel)'
+        type: boolean
+        default: false
+      apk:
+        description: 'Debug-APK bauen'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  schnell:
+    name: Build und schnelle Prüfung
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+
+      - name: Abhängigkeiten installieren (App)
+        run: npm ci
+
+      - name: Build (Prüfung, native.js, Web-App)
+        run: npm run build
+
+      - name: Strenge Prüfung auf Altlasten und Eigentümerdaten
+        run: npm run check:strict
+
+      - name: IDs prüfen
+        run: npm run check:ids
+
+      - name: Abhängigkeiten installieren (Server)
+        run: npm ci
+        working-directory: server
+
+      - name: Server-Werkzeugbeschreibungen passen zu den App-Quellen
+        run: npm run defs:check
+        working-directory: server
+
+      - name: Server-Typprüfung
+        run: npm run typecheck
+        working-directory: server
+
+      - name: Server-Tests
+        run: npm test
+        working-directory: server
+
+  artifact:
+    name: Artifact-Tests
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    needs: schnell
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Playwright-Browser installieren
+        run: npx playwright install --with-deps chromium
+
+      - name: Artifact bauen und testen
+        run: npm run test:artifact
+
+      - name: Testergebnisse sichern
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-artifact
+          path: test-results/
+          retention-days: 7
+
+  volllauf:
+    name: Volllauf Teil ${{ matrix.teil }}/6
+    if: github.event_name == 'workflow_dispatch' && inputs.volllauf
+    needs: schnell
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Playwright-Browser installieren
+        run: npx playwright install --with-deps chromium
+
+      - name: Tests (Chromium, headless), Teil ${{ matrix.teil }}
+        run: npx playwright test --shard=${{ matrix.teil }}/6
+
+      - name: Testergebnisse sichern
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-teil-${{ matrix.teil }}
+          path: test-results/
+          retention-days: 7
+
+  android-debug:
+    name: Debug-APK
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.apk)
+    needs: schnell
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Android-Plattform und Build-Tools
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Web-App bauen
+        run: npm run build
+
+      - name: In das Android-Projekt übernehmen
+        run: npx cap sync android
+
+      - name: Debug-APK bauen
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: APK prüfen (Berechtigungen, native Bibliotheken, 16-KB-Ausrichtung)
+        run: |
+          AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          "$AAPT" dump badging "$APK" | grep -E "^package:|sdkVersion|targetSdkVersion"
+          "$AAPT" dump permissions "$APK"
+          if "$AAPT" dump permissions "$APK" | grep -E "permission\.health\.WRITE_"; then echo "Schreibrechte für Health Connect gefunden"; exit 1; fi
+          N=$("$AAPT" dump permissions "$APK" | grep -c "permission\.health\.READ_")
+          if [ "$N" -ne 12 ]; then echo "Erwartet 12 Health-Leserechte, gefunden $N"; exit 1; fi
+          # Einzige native Bibliotheken: CameraX (über @capacitor/camera). Alles andere schlägt fehl.
+          if unzip -l "$APK" | grep -E '\.so$' | grep -v -E 'lib/[a-z0-9_-]+/(libimage_processing_util_jni|libsurface_util_jni)\.so$'; then echo "Unerwartete native Bibliothek im APK"; exit 1; fi
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "$APK" || { echo "APK ist nicht für 16-KB-Seiten ausgerichtet"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baseline-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14

@@ -1,0 +1,21 @@
+{
+ "_kommentar": "Synthetische Antworten im Format der Open-Food-Facts-API v2 (erfundene Produkte, keine echten Daten). Schlüssel = EAN.",
+ "4009990001239": {
+  "code": "4009990001239", "status": 1, "status_verbose": "product found",
+  "product": {
+   "product_name": "Haferdrink Natur", "product_name_de": "Haferdrink ungesüßt", "brands": "Testmarke,Zweitmarke", "quantity": "1 l",
+   "nutriments": {"energy-kcal_100g": 45.4, "proteins_100g": 1, "fat_100g": 1.5, "saturated-fat_100g": 0.2, "carbohydrates_100g": 7.1, "sugars_100g": 4, "fiber_100g": 0.8, "salt_100g": 0.1},
+   "allergens_tags": ["en:gluten", "en:sulphur-dioxide-and-sulphites"],
+   "categories_tags": ["en:beverages"]
+  }
+ },
+ "4000417025005": {
+  "code": "4000417025005", "status": 1,
+  "product": {
+   "product_name": "Test-Riegel", "brands": "Beispiel", "quantity": "5 x 25 g",
+   "nutriments": {"energy_100g": 2092, "proteins_100g": "8,5", "fat_100g": 22, "carbohydrates_100g": 55, "sodium_100g": 0.2, "fiber_100g": 0},
+   "allergens_tags": ["en:milk", "en:nuts", "en:unbekannt"]
+  }
+ },
+ "99900014": {"code": "99900014", "status": 0, "status_verbose": "product not found"}
+}

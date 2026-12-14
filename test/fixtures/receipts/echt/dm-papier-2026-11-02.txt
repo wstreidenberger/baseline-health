@@ -1,0 +1,30 @@
+# ABSCHRIFT eines echten dm-Papierbons (Foto vom 07.11.2026), anonymisiert.
+# Entfernt: Adresse, Telefon, Steuernummer, PAYBACK-Nummer, TSE-Daten, Beleg-, Trace-, Genehmigungs- und Terminal-Nr., Kartendaten.
+# Der digitale Bon der dm-App kann abweichen. Zeilen mit # am Anfang entfernen die Tests vor dem Parsen.
+dm-drogerie markt
+<Straße entfernt>
+<PLZ> Musterstadt
+02.11.2026  18:35  <Kassen-Nr. entfernt>
+S&S Toipa Classic                   3,75  1
+2x 2,45 Bastelkalender 2027 Ho      4,90  1
+Forest GUM Kaugummi Minze zf20      1,35  2
+dmBio Kürbiskerne 225 g             2,05  2
+dmBio SmoothieBowl Heid.Kirsch      1,45  2
+dmBio SmoothieBowl Man.Mar.Ko.      1,45  2
+Balea Med US Intensivcr.            3,45  1
+Neutrog. NF Lipp.pfl. LSF4          2,25  1
+2x 5,95 Wild DeoStick CherryBl     11,90  1
+Wild Deostick NF Kokos&Vanilla      5,95  1
+2x 5,95 Wild Deostick Ref.Hone     11,90  1
+Zwischensumme                      50,40
+dm-Rabatte auf rabattfähige Artikel
+2 x Coupon 10% Ernährung           -0,35
+SUMME EUR                          50,05
+Partner-Rabatte auf rabattfähige Artikel
+Coupon 20% Wild                    -5,95
+Zu zahlender Betrag EUR            44,10
+KARTENZAHLUNG EUR                 -44,10
+MwSt-Satz       Brutto     Netto     MwSt
+1=19,00%         44,10     37,06     7,04
+2=7,00%           5,95      5,56     0,39
+Deine PAYBACK Kartennr.: <entfernt>

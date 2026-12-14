@@ -1,0 +1,238 @@
+/* Coach – Chat im KI-Trainer-Stil (Redesign R2, PLAN-REDESIGN 5.5). Komponenten (Karte, Chip, Pill, Sheet, Tabelle) kommen aus components.css, Farben aus theme.css.
+   Layout: Chat-Leiste, Hinweiskarten, Verlauf (leer: Begrüßung mit Kontext-Chips), Eingabe; die Eingabe klebt über dem Dock (--dockh setzt die Navigation, --minih die Mini-Leiste). */
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding-block:0 4px;min-width:0;
+  min-height:calc(100dvh - var(--dockh,76px) - var(--minih,0px) - 150px)}
+.wrap>*{min-width:0}
+
+/* ---------- Chat-Leiste: Titel links, „Chats“ und „Neu“ rechts ---------- */
+.chatbar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.ctitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 .95rem var(--f-ui);color:var(--ink2)}
+.cacts{display:flex;flex:none;gap:8px}
+
+/* Hinweiskarte „KI einrichten“ / Einwilligung: eine Karte, eine Aktion (kein Warnkasten) */
+.unavail{display:grid;gap:8px}
+.unavail .uh{font-size:1.05rem;letter-spacing:-.01em}
+.unavail p{margin:0;line-height:1.45}
+.unavail .btn{min-height:48px}
+.unavail .alt{display:flex;flex-wrap:wrap;gap:8px}
+.unavail .alt .btn{min-height:44px}
+.emergency{display:grid;gap:10px;border-left-width:5px;font-weight:600;line-height:1.5}
+
+/* Anbieter-Pille unter der Eingabe: klein, Mono, tippbar (Einstellungen -> KI & Cloud) */
+.prov{position:relative;justify-self:center;min-height:28px;max-width:100%;padding:2px 10px;border:0;border-radius:8px;background:transparent;color:var(--g1);cursor:pointer;
+  font:500 .68rem/1.3 var(--f-mono);letter-spacing:.02em;white-space:normal;overflow-wrap:break-word;text-align:center;min-width:0}
+.prov::after{content:"";position:absolute;inset:-8px -2px}
+.prov:hover{color:var(--ink)}
+.prov.bad{color:var(--amber)}
+
+/* „Einlesen als“ (nur mit Anhang): eine Zeile, seitlich wischbar, rechts ausgeblendet (die Tippfläche reicht 6 px über die Knöpfe hinaus) */
+.kinds{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;padding-block:6px;margin-block:-6px;scrollbar-width:none;overscroll-behavior-x:contain;
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);padding-right:22px}
+.kinds::-webkit-scrollbar{display:none}
+.kinds>*{flex:none}
+
+/* ---------- Verlauf ---------- */
+.msgs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start;flex:1 1 auto;min-width:0}
+.msgs>*{scroll-margin-bottom:calc(var(--dockh,76px) + var(--minih,0px) + 240px)}
+
+/* Zustand A (leerer Chat): Begrüßung, Kontext-Chips, ein Satz zum Vertrauen */
+.hello{display:grid;gap:10px;align-content:start;padding-top:4px}
+.hello h2{margin:0;font:var(--t-h1);letter-spacing:var(--ls-h1)}
+.hello .small{margin:0;line-height:1.45}
+.hello .fine{margin:2px 0 0;font:var(--t-small);color:var(--g1);line-height:1.45}
+.cqh{margin-top:6px}
+.cqs{display:grid;gap:8px}
+.cq{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line2);border-radius:14px;background:var(--surface);color:var(--ink);
+  font:600 .95rem/1.3 var(--f-ui);text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.cq:hover:not(:disabled){border-color:var(--accent)}
+.cq:disabled{opacity:.6;cursor:not-allowed}
+.wrap[data-ki=no] .cqh,.wrap[data-ki=no] .cqs{display:none}
+#connectorCard:empty{display:none}
+.cq .dot{flex:none;width:8px;height:8px;margin-right:10px;border-radius:50%;background:var(--g1)}
+.cq .dot.warn{background:var(--amber)} .cq .dot.bad{background:var(--coral)}
+.mw{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:start;min-width:0}
+.mw.user{justify-items:end}
+.m{max-width:min(100%,680px);padding:10px 14px;border-radius:16px 16px 16px 5px;border:1.5px solid var(--line);background:var(--surface);overflow-wrap:anywhere;line-height:1.5;min-width:0}
+.mw.user .m{border-radius:16px 16px 5px 16px;background:var(--accent-l);border-color:rgba(59,130,246,.4);white-space:pre-wrap}
+.mw.sys{justify-items:center}
+.sysl{font-size:.78rem;line-height:1.35;color:var(--g1);padding:2px 10px;text-align:center;overflow-wrap:anywhere}
+.m.err{background:var(--coral-l);border-color:var(--coral);color:var(--ink)}
+.m p{margin:0 0 .6em} .m p:last-child{margin-bottom:0}
+.m ul,.m ol{margin:0 0 .6em;padding-left:1.3em} .m li{margin:.15em 0}
+.m strong{font-weight:700}
+.m a{color:var(--accent-t);text-decoration:underline;text-underline-offset:2px}
+.m code{font:.85em var(--f-mono);background:var(--wash);border-radius:4px;padding:1px 5px}
+.m pre{margin:0 0 .6em;padding:8px 10px;background:var(--wash);border-radius:8px;overflow-x:auto;max-width:100%} .m pre code{background:none;padding:0}
+.m h3{font-size:1rem;margin:.4em 0 .3em}
+/* 2.35.0 (B12): Antworten wie im Claude-Chat – Coach-Text ohne Blase über die volle Breite, eigene Nachrichten als ruhige Blase rechts */
+.mw.assistant{justify-items:stretch}
+.mw.assistant .m:not(.err){max-width:100%;padding:2px 0;border:0;border-radius:0;background:none;font-size:1rem;line-height:1.6;color:var(--ink)}
+.mw.assistant .m:not(.err)::before{content:"";display:block;width:18px;height:18px;margin-bottom:6px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,var(--accent) 0 3px,transparent 3.5px),conic-gradient(from 0deg,var(--accent),var(--mint),var(--amber),var(--accent));opacity:.9}
+.mw.user .m{background:var(--wash);border-color:transparent;border-radius:18px;padding:10px 16px;max-width:min(85%,560px)}
+.mw.auto .m{border-style:dashed}
+.m h2{font-size:1.08rem;margin:.9em 0 .35em;letter-spacing:-.01em} .m h2:first-child,.m h3:first-child,.m h4:first-child{margin-top:0}
+.m h4{font-size:.95rem;margin:.6em 0 .25em}
+.m hr{border:0;border-top:1.5px solid var(--line);margin:1em 0}
+.m blockquote{margin:0 0 .8em;padding:2px 0 2px 12px;border-left:3px solid var(--line2);color:var(--ink2)}
+.m li.task{list-style:none;margin-left:-1.3em;display:flex;gap:8px;align-items:baseline}
+.m li.task .box{flex:none;display:inline-grid;place-items:center;width:1em;height:1em;border:1.5px solid var(--line2);border-radius:4px;font-size:.8em}
+.m li.task.done .box{background:var(--mint);border-color:var(--mint)}
+.m li.task.done .box::after{content:"";width:.25em;height:.5em;margin-top:-.1em;border:solid var(--paper);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.m s{color:var(--g1)}
+.m pre{border:1.5px solid var(--line)}
+/* Diagramme aus ```chart-Blöcken (core/65-chatmd.js) */
+.m .ch{margin:.4em 0 1em;padding:12px 12px 10px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface)}
+.m .ch-t{font:600 .9rem var(--f-ui);margin-bottom:6px;color:var(--ink)} .m .ch-u{font-weight:500;color:var(--g1);font-size:.8rem}
+.m .ch-svg{display:block;width:100%;height:auto;max-height:260px;overflow:visible}
+.m .ch-donut{max-width:200px;margin:0 auto}
+.m .ch-grid{stroke:var(--line);stroke-width:1}
+.m .ch-ax{fill:var(--g1);font:500 10px var(--f-mono)}
+.m .ch-big{fill:var(--ink);font:700 22px var(--f-ui)}
+.m .ch-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:.8rem;color:var(--ink2)}
+.m .ch-leg span{display:inline-flex;align-items:center;gap:6px} .m .ch-leg i{width:10px;height:10px;border-radius:3px;flex:none}
+.mw.assistant .macts{gap:4px} .mw.assistant .macts .btn{border-color:transparent}
+.dots{color:var(--g1);font:500 .8rem var(--f-mono);letter-spacing:.04em;animation:codots 1.6s ease-in-out infinite}
+@keyframes codots{50%{opacity:.45}}
+
+/* Tabellen und Scroll-Schatten: der Rand zeigt, dass seitlich noch Inhalt liegt (mitscrollende Deckfläche über festem Schatten) */
+.tbl{overflow-x:auto;max-width:100%;
+  background:linear-gradient(to right,var(--surface) 30%,transparent),linear-gradient(to left,var(--surface) 30%,transparent),
+    radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.5),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.5),transparent);
+  background-position:0 0,100% 0,0 0,100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,12px 100%,12px 100%;background-attachment:local,local,scroll,scroll}
+.m .tbl .table{min-width:max-content}
+.m .tbl{margin-bottom:.6em}
+
+.files,.tools,.atts{display:flex;flex-wrap:wrap;gap:6px}
+.tools:empty,.files:empty,.cards:empty,.atts:empty,.macts:empty{display:none}
+.tools .chip{padding:2px 8px;border-color:var(--line);color:var(--g1);font-size:.64rem}
+.files .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
+.cards{display:grid;gap:10px;width:100%;min-width:0}
+.mw.user .files{justify-content:flex-end}
+
+/* Baseline-Guthaben: Karte „In Claude weiterfragen“ */
+.gcard{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-left:5px solid var(--amber);min-width:0}
+.gcard .gtext{margin:0;overflow-wrap:anywhere}
+.gcard .btn{min-height:44px}
+
+/* ---------- Vorschlagskarten ---------- */
+.prop{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-left:5px solid var(--amber);min-width:0}
+.prop[data-status=uebernommen]{border-left-color:var(--mint);border-color:var(--mint)}
+.prop .note.res{color:var(--ink)}
+.prop[data-status=verworfen]{border-left-color:var(--coral);opacity:.85}
+.phead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.phead{justify-content:space-between}
+.phead .stamp{order:1;font-size:.66rem;padding:2px 8px;border-width:2px;transform:rotate(-2deg);animation:none}
+.phead .pid{display:none}
+.phead b{order:3;flex:1 1 100%;min-width:0;overflow-wrap:anywhere;line-height:1.3;font-size:1.02rem;letter-spacing:-.01em}
+.plines{margin:0;padding-left:1.1em;font-size:.9rem;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere}
+.plines li{margin:.15em 0}
+.impc{font:500 .78rem var(--f-mono);letter-spacing:.02em;color:var(--g1)}
+.prop .note.res{padding:8px 10px;background:var(--wash);border-radius:10px;border:1.5px solid var(--line)}
+.pacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pacts>.btn{min-width:0;padding-inline:10px}
+.pacts:has(>:nth-child(3))>:first-child,.pacts>:only-child{grid-column:1/-1}
+@media (min-width:560px){.pacts{display:flex;flex-wrap:wrap}.pacts>.btn{flex:0 1 auto;padding-inline:18px}}
+.macts{display:flex;flex-wrap:wrap;gap:8px}
+.macts .btn{color:var(--g1);border-color:var(--line)}
+
+/* Import-Vorschau: Tabelle wischbar, Eingabefelder knapp */
+.imp th{padding:8px 8px}
+.imp td{padding:8px 8px;vertical-align:middle}
+.imp .cell{min-height:44px;padding:6px 8px;min-width:76px;font-size:.92rem}
+.imp td.n .cell{max-width:112px;margin-left:auto}
+.imp select.cell{min-width:150px;max-width:240px}
+.imp td:not(:first-child){white-space:nowrap}
+.imp td.ra{white-space:nowrap}
+.imp td .note{margin-top:4px;font-size:.78rem;line-height:1.35;min-width:120px;white-space:normal}
+.imp tr.st-dublette td{opacity:.8} .imp tr.st-fehler td{opacity:.65}
+.imp tr.st-vorgeschlagen td{background:color-mix(in srgb,var(--amber) 7%,transparent)}
+.btn.danger.arm{background:var(--coral);color:var(--coral-ink)}
+.note.res{white-space:pre-wrap}
+@media (max-width:640px){
+  /* Schmale Bildschirme: jede Zeile der Vorschau wird zu einem kleinen Block statt zur wischbaren Tabelle */
+  .tbl:has(.imp){overflow:visible;background:none}
+  .imp{display:block;min-width:0!important;width:100%}
+  .imp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .imp tbody{display:block}
+  .imp tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .imp tr:last-child{border-bottom:0}
+  .imp td{display:block;min-width:0;padding:0;border:0}
+  .imp td:first-child{grid-column:1/-1;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+  .imp td:has(.pill){grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  .imp td:has(.pill) .note{margin:0;min-width:0;flex:1 1 160px}
+  .imp td.ra{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+  .imp .cell{min-width:0;width:100%}
+  .imp select.cell{min-width:0}
+  .imp td.n{text-align:left}
+  .imp td.n .cell{max-width:none;margin:0}
+  .imp select.cell{max-width:none}
+}
+
+/* ---------- Eingabe: klebt über dem Dock (und der Mini-Leiste) ---------- */
+.compose{position:sticky;bottom:calc(var(--dockh,76px) + var(--minih,0px) + 8px);z-index:4;margin-bottom:-26px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px 8px 6px;
+  background:var(--surface);border:1.5px solid var(--line2);border-radius:18px;box-shadow:0 -6px 24px rgba(0,0,0,.4)}
+/* 2.35.0 (B4): die Fläche reicht bis zum unteren Bildschirmrand, damit kein Verlaufstext zwischen Eingabe und Dock oder unter dem Dock durchscheint */
+.compose::before{content:"";position:absolute;z-index:-1;left:-8px;right:-8px;top:-22px;bottom:calc(-14px - var(--dockh,76px) - var(--minih,0px));pointer-events:none;
+  background:linear-gradient(to bottom,transparent,var(--paper) 22px)}
+.compose:focus-within{border-color:var(--accent)}
+.kinds{margin-inline:-2px;padding-inline:2px 22px}
+.kinds .kl{font:500 .66rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1);padding-right:2px}
+.kinds .chip{min-height:36px;padding-inline:12px}
+.atts .chip{max-width:100%}
+.atts .chip.att{padding-block:2px;color:var(--ink);border-color:var(--accent);background:var(--accent-l)}
+.chip .x{position:relative;border:0;background:transparent;color:var(--accent-t);font:inherit;text-transform:none;letter-spacing:0;padding:0 0 0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.chip .x::after{content:"";position:absolute;inset:-16px -8px}
+/* Eingabezeile: Anhang | Textfeld | Senden (bzw. Abbrechen, solange der Coach antwortet) */
+.cbar{display:flex;align-items:flex-end;gap:8px}
+.cat{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:var(--wash);color:var(--ink2);cursor:pointer}
+.cat:hover:not(:disabled){color:var(--ink)}
+.cat:disabled{opacity:.5;cursor:not-allowed}
+.compose textarea{flex:1;min-width:0;width:auto;min-height:44px;max-height:170px;resize:none;field-sizing:content;border-color:transparent;background:transparent;padding-block:10px}
+.compose textarea:focus{outline:0;box-shadow:none}
+.right{display:flex;align-items:center;gap:8px;flex:none}
+.right .btn{min-width:0}
+.compose #send{min-width:84px}
+.compose.busy #send{display:none}
+.hint{font-size:.78rem;line-height:1.35;color:var(--g1);min-width:0;padding-inline:4px} .hint.bad{color:var(--coral)}
+.hint:empty{display:none}
+@media (max-width:560px){
+  /* Auf dem Handy gibt es keine Umschalttaste; Fehlerhinweise bleiben sichtbar */
+  .hint:not(.bad){display:none}
+}
+/* C-7: Eingabe am Handy – das Textfeld hat eine eigene Zeile über die volle Breite, darunter links Anhang, rechts Senden (Pille, 44 px hoch) */
+@media (max-width:560px),(pointer:coarse){
+  .cbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 8px}
+  .cbar textarea{grid-column:1 / -1;grid-row:1;width:100%}
+  .cbar .cat{grid-column:1;grid-row:2}
+  .cbar .right{grid-column:3;grid-row:2}
+  .compose #send{min-width:84px;min-height:44px;border-radius:999px;padding-inline:20px}
+}
+@media (min-width:900px){
+  .wrap{gap:14px}
+  .msgs{gap:16px}
+}
+
+/* ---------- Sheets (Chats, Anhang, Melden, Bearbeiten): Kopf und Abstände liefert BL.ui.sheet ---------- */
+.sheet .note{margin:0}
+.sheet .err{margin:0}
+.sheet .msg{overflow-wrap:anywhere;white-space:pre-wrap}
+.item.cur{border-color:var(--accent);background:var(--accent-l)}
+.chatsel{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;align-self:stretch;display:flex;align-items:center;min-height:44px}
+.chatsel:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+/* Chat-Liste: Titel oben über die volle Breite, darunter rechtsbündig die Aktionen (Umbenennen, Löschen) mit Tippfläche >= 44 px */
+.sheet .list .item{flex-wrap:wrap;row-gap:6px}
+.sheet .list .item .chatsel{flex:1 1 100%}
+.iacts{display:flex;gap:10px;margin-left:auto;align-items:center;padding:6px 2px}
+.iacts .btn{min-height:44px;min-width:44px;padding-inline:14px}   /* Umbenennen, Löschen, Speichern, Abbrechen: Tippfläche mindestens 44 px */
+.item.editing{flex-direction:column;align-items:stretch}
+.item.editing .field{margin:0}
+.item.editing .iacts{justify-content:flex-end}
+.sheet textarea.mono{font:.82rem/1.5 var(--f-mono);min-height:200px;resize:vertical}
+/* Direkt eingetragen (F0): Karte mit „Rückgängig“ */
+.prop[data-status=eingetragen]{border-left-color:var(--mint)}
+.prop[data-status=rueckgaengig]{border-left-color:var(--coral);opacity:.85}
+.pacts.undo{grid-template-columns:auto minmax(0,1fr);align-items:center}
+.pacts.undo>.btn{grid-column:auto}
+.pacts.undo .undo-note{margin:0;min-width:0}
+.prop .btn.danger.arm{white-space:normal}

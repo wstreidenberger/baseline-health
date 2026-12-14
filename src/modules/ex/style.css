@@ -1,0 +1,47 @@
+/* Experimente und Zusammenhänge. Komponenten kommen aus components.css */
+.wrap{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding-block:0 8px}
+.wrap>*{min-width:0}
+.status{margin:0;padding:10px 14px;border-radius:12px;background:var(--wash);border:1.5px solid var(--line2);color:var(--ink2);font-size:.9rem}
+.hidden{display:none}
+#exSecE,#exSecZ{display:grid;gap:12px}
+#exSecE[hidden],#exSecZ[hidden]{display:none}
+.card h3{margin:0 0 8px;font:var(--t-h2);letter-spacing:var(--ls-h2)}
+.card .field{margin-bottom:10px}
+.ex-chips{display:flex;flex-wrap:wrap;gap:10px 8px;margin:2px 0 12px}
+.ex-erg{display:grid;gap:10px}
+.ex-erg .big{font:var(--t-h2);letter-spacing:var(--ls-h2);margin:0}
+.ex-erg p{margin:0}
+/* Sheet-Inhalte (die Sheets liegen im Shadow-Root des Moduls) */
+.ex-form{display:grid;gap:12px}
+.ex-form .field textarea{min-height:64px;resize:vertical}
+.ex-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ex-ziele{display:grid;gap:8px}
+.ex-ziel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.ex-ziel select{min-width:0}
+.ex-grp{margin:8px 0 2px;font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+.ex-det{display:grid;gap:12px}
+.ex-det h3{margin:0;font:var(--t-h2);letter-spacing:var(--ls-h2)}
+.ex-det p{margin:0}
+.ex-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.ex-res{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+.ex-res b{font-weight:600}
+.ex-res .small,.ex-det .small{color:var(--g1);font:var(--t-small)}
+.ex-ch{display:block;width:100%;height:auto;max-height:140px}
+.ex-ch .ax{stroke:var(--line2);stroke-width:1}
+.ex-ch .sep{stroke:var(--g1);stroke-width:1;stroke-dasharray:3 3}
+.ex-ch .mb,.ex-ch .mi{stroke-width:2}
+.ex-ch .mb{stroke:var(--g1)}
+.ex-ch .mi{stroke:var(--accent)}
+.ex-ch .pb{fill:var(--g1)}
+.ex-ch .pi{fill:var(--accent)}
+.ex-ch text{fill:var(--g1);font:10px var(--f-mono)}
+.ex-legend{display:flex;gap:14px;flex-wrap:wrap;font:var(--t-small);color:var(--g1)}
+.ex-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.ex-sf{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ex-sf li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px}
+.ex-sf .btn{min-height:44px;min-width:44px}
+.ex-acts{display:grid;gap:8px}
+.ex-scatter{display:block;width:100%;height:auto;max-height:260px}
+.ex-scatter .ax{stroke:var(--line2);stroke-width:1}
+.ex-scatter .pt{fill:var(--accent);fill-opacity:.7}
+.ex-scatter text{fill:var(--g1);font:10px var(--f-mono)}

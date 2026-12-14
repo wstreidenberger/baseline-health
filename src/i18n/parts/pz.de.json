@@ -1,0 +1,10 @@
+{
+ "pz.verlauf": "Verlauf",
+ "pz.dosis.mittel": "Mittel",
+ "pz.kalziel.eeg": "Kalibrierziel {min} min (aus {n, plural, one {# EEG-Nacht} other {# EEG-Nächten}})",
+ "pz.kalziel.std": "Kalibrierziel {min} min (Standard)",
+ "pz.zonen.karte": "Pulszonen",
+ "pz.zonen.heute": "Z2 {z2} min · {gesamt} min",
+ "pz.zonen.leer": "heute noch keine Daten",
+ "pz.dauer.titel": "Schlafdauer aus"
+}

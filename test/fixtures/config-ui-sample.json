@@ -1,0 +1,137 @@
+{
+ "ai": {
+  "autoConfig": false,
+  "direktEintraege": true,
+  "maxTokens": 16000,
+  "model": "claude-sonnet-5-5",
+  "openai": {
+   "baseUrl": "",
+   "model": ""
+  },
+  "provider": "anthropic",
+  "tone": "sachlich",
+  "verbosity": "normal"
+ },
+ "labels": {},
+ "lang": "auto",
+ "modules": {
+  "blutwerte": {
+   "label": "Blutwerte",
+   "order": 8,
+   "visible": true
+  },
+  "coach": {
+   "label": "Coach",
+   "order": 4,
+   "visible": true
+  },
+  "ernaehrung": {
+   "label": "Ernährung",
+   "order": 3,
+   "visible": true
+  },
+  "fotos": {
+   "label": "Fotos",
+   "order": 6,
+   "visible": true
+  },
+  "koerper": {
+   "label": "Körper",
+   "order": 2,
+   "visible": true
+  },
+  "roadmap": {
+   "label": "Roadmap",
+   "order": 9,
+   "visible": true
+  },
+  "supplements": {
+   "label": "Supplements",
+   "order": 7,
+   "visible": true
+  },
+  "training": {
+   "label": "Training",
+   "order": 1,
+   "visible": true
+  },
+  "uebersicht": {
+   "label": "Heute",
+   "order": 0,
+   "visible": true
+  },
+  "ziele": {
+   "label": "Ziele",
+   "order": 5,
+   "visible": true
+  }
+ },
+ "overview": {
+  "ring3": "training",
+  "sections": {
+   "bioage": true,
+   "blood": true,
+   "body": true,
+   "food": true,
+   "longevity": true,
+   "signals": true,
+   "supp": true,
+   "training": true,
+   "ziele": true
+  },
+  "tiles": {
+   "blutdruck": true,
+   "gewicht": true,
+   "hrv": true,
+   "ruhepuls": true,
+   "schlaf": true,
+   "schritte": true
+  }
+ },
+ "preset": "alles",
+ "profile": {
+  "geburtsdatum": "1990-01-01",
+  "geschlecht": "m",
+  "goals": [],
+  "groesse_cm": 180,
+  "name": "",
+  "notes": ""
+ },
+ "pz": {
+  "hfmax": 190,
+  "ruhepuls": 60
+ },
+ "tl": {
+  "preset": "standard",
+  "show": {
+   "ablauf": true,
+   "analyse": true,
+   "analyseVoll": true,
+   "banner": true,
+   "dauer": true,
+   "erklaer": false,
+   "hints": true,
+   "ki": true,
+   "krone": true,
+   "modusdoc": true,
+   "pause": true,
+   "vorerm": true,
+   "warm": true,
+   "ziel": true,
+   "zielzeile": true,
+   "zuletzt": true
+  },
+  "vorfrage": true
+ },
+ "units": {
+  "distanz": "auto",
+  "gewicht": "auto",
+  "glukose": "auto",
+  "laenge": "auto",
+  "marker": {},
+  "system": "auto",
+  "temp": "auto"
+ },
+ "version": 1,
+ "_hinweis": "config/ui aus des Nutzers Artifact vom 07.11.2026 (Stand 06.11. 20:31). profile und pz durch Beispielwerte ersetzt. Für Migrationstests 1.7.0: Dock und Reihenfolge müssen erhalten bleiben; gespeichertes Label \"Supplements\" ist der alte Standardname."
+}

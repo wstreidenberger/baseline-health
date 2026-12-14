@@ -1,0 +1,194 @@
+/* Körper: Segmente Erholung · Schlaf · Maße · Daten (Maße = Host von km, Daten = Host von hc, siehe data-panel-host; Zonen = Karte im Reiter Erholung). Eine Spalte, je Panel Übersicht → Diagramm → Details zugeklappt.
+   Komponenten (Ring, Zeilen, Segment, Sheet, Karten) kommen aus components.css; hier steht nur, was dieses Modul zusätzlich braucht. */
+main{display:grid;gap:12px;min-width:0}
+section{display:grid;gap:12px;min-width:0}
+h2,h3{margin:0}
+.sub{margin:0;color:var(--g1);font-size:.9rem;line-height:1.55;max-width:68ch}
+.mono,.num{font-variant-numeric:tabular-nums}
+.label{font:var(--t-label);color:var(--mu)}
+.status{font-size:.82rem;line-height:1.45;color:var(--g1)}
+.chart:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.muted{color:var(--g1)}
+
+/* Statuszeile unter dem Segment: Stand links (alt = grau mit Datum), die eine Hauptaktion rechts (D3 K) */
+.statusbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.statusbar .status{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+.statusbar .status.is-old{color:var(--old-t)}
+.statusbar .bl2-btn{flex:none}
+.statusbar[hidden]{display:none}
+#msg{overflow-wrap:break-word}
+/* Meldungen als Hinweis-Zeile (bl2-hint): abweichend und Fehler in --dv/--crit, in Ordnung ruhig */
+#msg.msg{display:block;padding:10px 14px;border:0;border-radius:12px;font:600 13px/1.35 var(--f-ui);background:var(--sf2);color:var(--ink)}
+#msg.msg.warn{background:var(--dvl);color:var(--dv)}
+#msg.msg.bad{background:var(--critl);color:var(--crit)}
+#msg.msg.ok{background:var(--okl);color:var(--ok)}
+
+/* Kartenkopf mit Zeitraum-Segment rechts; Panelkopf mit „i“ */
+.cardhead,.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;flex-wrap:wrap}
+.panelhead .info,.scorehead .info{margin:-8px 0}
+.rangeseg{flex:none}
+.rangeseg>button{position:relative;min-height:44px;min-width:44px;padding:6px 10px;font:600 .8rem var(--f-ui);letter-spacing:0;text-transform:none}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips:empty{display:none}
+.chip{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 5px;border:0;border-radius:999px;background:var(--surface);color:var(--ink2);font:500 .8rem var(--f-ui);letter-spacing:0;text-transform:none}
+.chip b{border-radius:999px;padding:2px 9px;color:var(--accent-ink);font:700 .75rem var(--f-ui)}
+.chip .num{color:var(--ink)}
+#scoreStatus .chip{padding:4px 12px;border:1.5px solid var(--dv);color:var(--dv);background:transparent}
+
+/* Kennzahlen: zwei Spalten */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{display:grid;gap:3px;min-width:0;background:var(--sf2);border-radius:14px;padding:12px 14px}
+.kpi .label{order:-1}
+.kpi .v{font:var(--t-val);letter-spacing:var(--ls-val);font-variant-numeric:tabular-nums}
+.kpi .d{font:var(--t-small);color:var(--g1);overflow-wrap:anywhere}
+
+/* Diagramme */
+.chart{position:relative;min-width:0}
+.chart svg{display:block;overflow:visible}
+.chart .grid{stroke:var(--grid);stroke-width:1}
+.chart .axis{stroke:var(--line2);stroke-width:1}
+.chart text{fill:var(--mu);font:500 11px var(--f-ui);letter-spacing:0}
+.chart text.strong{fill:var(--ink);font-weight:700}
+.chart text.endt{fill:var(--ink);font-weight:700}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .selmark{fill:var(--ink)}
+.chart .hrline{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+.chart .tpdot{fill:var(--accent-t);stroke:var(--surface);stroke-width:2}
+.z1{fill:var(--z1)}.z2{fill:var(--z2)}.z3{fill:var(--z3)}.z4{fill:var(--z4)}.z5{fill:var(--z5)}
+.sD{fill:var(--tief)}.sE{fill:var(--erh)}.sR{fill:var(--rem)}.sL{fill:var(--leicht)}.sW{fill:var(--wach)}.sN{fill:var(--nodata)}
+.nd{fill:var(--nodata);opacity:.28}
+.band{opacity:.16}
+.b-gruen{fill:var(--ok)}.b-gelb{fill:var(--night)}.b-rot{fill:var(--dv)}.chart .prov{opacity:.4}.chart .prov.is-last{opacity:.75}   /* normal ist keine Warnfarbe (D1-Fund 1) */
+@media (prefers-reduced-motion:no-preference){.chart rect{transition:opacity .15s}}
+.tip{position:absolute;z-index:2;min-width:150px;padding:10px 12px;pointer-events:none;background:var(--sf2);border:1px solid var(--tr2);border-radius:12px;box-shadow:var(--sh);font-size:.78rem;line-height:1.45}
+.tip .t{font-weight:700;margin-bottom:2px}
+.tip .r{display:flex;justify-content:space-between;gap:12px}
+.tip .r span:last-child{font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:baseline}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.78rem;color:var(--g1)}
+.legend span{display:inline-flex;align-items:center}
+
+/* Tabellen (in zugeklappten Karten und im Dosis-Sheet) */
+.tablewrap{overflow-x:auto;border:1px solid var(--tr);border-radius:14px;background:var(--sf);max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{padding:8px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{position:sticky;top:0;background:var(--sf);font:var(--t-label);color:var(--mu)}
+td{font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tr.sel td{background:var(--accent-l)}
+tbody tr{cursor:pointer}
+tr.lim td{color:var(--g1)}
+#dtable tbody tr{cursor:default}
+#dtable td .btn.sm{min-height:36px}
+.detailhead{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.82rem;color:var(--g1)}
+.facts span b{font:600 .82rem var(--f-ui);font-variant-numeric:tabular-nums;color:var(--ink)}
+.facts:empty{display:none}
+
+/* Faltzeilen (bl2-fold, components.css): Inhalt und verschachtelte Faltzeilen */
+.bl2-fold-b{display:grid;gap:12px;min-width:0;color:var(--ink)}
+.bl2-fold .bl2-fold{margin-top:4px}
+.bl2-fold>summary>span{min-width:0;overflow-wrap:break-word}
+.bl2-fold>summary:focus-visible,.snav-b:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bl2-fold-b p,.bl2-fold-b li{max-width:72ch;color:var(--ink2);line-height:1.6;font:var(--t-small)}
+.empty{font-size:.9rem}
+
+/* Kopf der Erholung (D3 K): Satz, Großzahl, Empfehlung; kein Ring, keine Karte. Alt = grau */
+.ehead{display:grid;gap:8px;min-width:0}
+.ehead-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+.ehead-top .info,.panelhead .info{margin:-8px 0}
+.ehead-nr{display:flex;align-items:baseline;gap:10px;min-width:0}
+.ehead.is-old .bl2-say,.ehead.is-old .bl2-big,.ehead.is-old .bl2-lbl{color:var(--old-t)}
+.bl2-cmps{display:grid;gap:2px;min-width:0}
+.bl2-cmps.is-old .bl2-bar .now{background:var(--old)}
+.comprows{display:grid;gap:7px}
+.comprow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:baseline;font-size:.8rem;color:var(--ink2)}
+.comprow>:nth-child(1){grid-area:1/1}
+.comprow>:nth-child(2){grid-area:2/1/3/3}
+.comprow>:nth-child(3){grid-area:1/2;text-align:right;color:var(--ink)}
+.zbar{position:relative;height:8px;background:var(--tr);border-radius:4px}
+.zbar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1.5px;background:var(--mu)}
+.zfill{position:absolute;top:0;bottom:0;border-radius:4px}
+.zfill.pos{background:var(--ok)}.zfill.neg{background:var(--dv)}
+.flags{margin:0;padding-left:18px;color:var(--dv);font-size:.84rem}
+.flags:empty{display:none}
+#scoreRec:empty{display:none}
+#scoreRec{max-width:60ch}
+
+/* Schlaf-Kopf (D3 K): Wahl der Nacht (Pfeile, Wischen), Tagesuhr, Hinweis, Vergleichsbalken */
+.snav{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.snav-t{flex:1 1 auto;min-width:0;text-align:center;font:600 .9rem var(--f-ui);color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.snav-b{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--sf2);display:grid;place-items:center;cursor:pointer}
+.snav-b .bl2-chev{transform:rotate(135deg);margin-left:4px}
+.snav-b.is-next .bl2-chev{transform:rotate(-45deg);margin-left:-4px}
+.snav-b:disabled{opacity:.35;cursor:default}
+.snav:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:24px}
+.sdial{touch-action:pan-y;min-width:0}
+.sidx{margin:0;text-align:center;color:var(--ink2)}
+.sidx:empty{display:none}
+
+/* Letzte Nacht (Schlaf) */
+.lastnight{display:grid;gap:10px;min-width:0}
+.lastnight .big{font:var(--t-h1);letter-spacing:var(--ls-h1);font-variant-numeric:tabular-nums}
+.lastnight .big small{font:500 .9rem var(--f-ui);letter-spacing:0;color:var(--mu);margin-left:4px}
+.lastnight .when{font:var(--t-small);color:var(--g1)}
+.phasebar{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden;background:var(--tr)}
+.phasebar span{display:block;height:100%}
+.phaselegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--g1)}
+.phaselegend b{color:var(--ink);font:600 .78rem var(--f-ui);font-variant-numeric:tabular-nums}
+.lastnight .idx{font:var(--t-small);color:var(--ink2)}
+
+/* Sheets: Morgen-Check, Dosisänderung, „So wird gerechnet“ */
+.formrow{display:grid;gap:6px;font-size:.9rem}
+.formrow label{margin-top:6px;font:var(--t-label);color:var(--mu)}
+.formrow select,.formrow input{width:100%;max-width:100%}
+.sheet .btn.wide{margin-top:4px}
+.sheet #mInfo{font-size:.8rem}
+.sheet .msg{overflow-wrap:anywhere}
+#methode p,#methode li{color:var(--ink2);line-height:1.6;font-size:.92rem}
+#methode p+p,#methode p+ul,#methode ul+p{margin-top:10px}
+#methode ul{padding-left:18px;margin:8px 0 0}
+
+/* Kontext aus Blutwerten */
+.lablist{display:grid;gap:4px}
+.labrow{display:grid;grid-template-columns:minmax(110px,160px) minmax(110px,160px) 1fr;gap:10px;font-size:.84rem;padding:8px 0;border-bottom:1px solid var(--tr)}
+.labrow:last-child{border-bottom:0}
+.labrow.offen .num{color:var(--old-t)}.labrow.ok .num{color:var(--ok)}.labrow.hi .num{color:var(--dv)}
+.labname{font-weight:700}
+@media (max-width:560px){.labrow{grid-template-columns:1fr 1fr}.labrow .muted{grid-column:1/-1}}
+
+/* Hub 1.9: Segmente und Radiogruppe mit echter 44-px-Höhe */
+.seg.full>button{min-height:44px}
+.seg.full>button[aria-checked="true"]{background:var(--ink);color:var(--gr)}
+.zbody{gap:12px}
+.how p,.how li{font:var(--t-small);color:var(--ink2)}
+.how ul{padding-left:18px;margin:8px 0 0}
+.how p+p,.how p+ul,.how ul+p{margin-top:10px}
+.seg.full>button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Pulszonen als Karte unter dem Verlauf: Kopfzeile = Knopf (summary), „i“ als Geschwister rechts daneben (kein verschachteltes Bedienelement) */
+.zwrap{position:relative;min-width:0}
+.zwrap .zinfo{position:absolute;top:15px;right:0;margin:0;z-index:1}
+#kalZiel[data-host]{display:none}
+.zonencard{scroll-margin-top:24px}   /* #koerper/zonen: der Kopf der Karte bleibt unter dem oberen Rand sichtbar (F-5, Abnahme 1.9.0) */
+.zonencard>summary{padding-right:40px}
+.zonencard>summary .zt{flex:0 0 auto;white-space:nowrap}
+.zonencard>summary .zs{flex:1 1 0;min-width:0;font:500 .78rem var(--f-ui);color:var(--mu);text-align:right;overflow-wrap:break-word;font-weight:500}
+
+/* Schlafdauer aus: Gerät | Puls */
+.sdq{gap:8px}
+.sdq .bl2-lbl{color:var(--mu)}
+
+/* D3 K Auflage S-2 (Regeln 6 und 9): Zahlen in der Textschrift (Mono nur für Code und Roh-IDs), Leerzustand als Satz mit Knopf statt gestricheltem Kasten */
+.num{font-family:var(--f-ui);font-variant-numeric:tabular-nums}
+.bl2-empty .bl2-say{margin:0}
+.bl2-empty .bl2-btn{margin-top:2px}
+/* 2.38.0 (PA-11, PA-12, PA-13): eine Aussage in Erholung, Bestandteile in Worten, Aktualisieren klein */
+.statusbar .bl2-btn{margin-left:auto}
+.status:empty{display:none}
+#scoreRec.is-locker{justify-self:start;padding:8px 12px;border-radius:12px;background:var(--dvl);color:var(--dv);font-weight:600}
+.eleg{margin:0;color:var(--mu)}
+.comprow>.zword{text-align:right;color:var(--ink)}

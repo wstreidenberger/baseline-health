@@ -1,0 +1,9 @@
+{
+ "Letzte 7 Tage: {a} von {b} Einheiten.": "Últimos 7 dias: {a} de {b} treinos.",
+ "Heute entsteht beim Öffnen der App und nach jedem Abruf oder Import aus den lokalen Daten. Die Erholung ist der Score aus Nachtpuls, HRV, Schlaf und Trainingslast und braucht mindestens 14 Nächte. Der Schlaf-Ring misst die letzte Nacht gegen 8 Stunden, der Trainings-Ring die Einheiten der letzten 7 Tage gegen das Wochenziel deines Plans (dieselbe Zahl wie im Training). Pulszonen und Erholungs-Score entstehen aus dem Minutenpuls, sobald du „Körper“ öffnest. „Biologisches Alter“ rechnet die Seite beim Öffnen selbst aus den Blutwerten (Rechenkern des Longevity-World-Cup-Rechners).": "Hoje é gerado ao abrir o app e após cada sincronização ou importação, a partir dos dados locais. A recuperação é a pontuação formada por pulso noturno, VFC, sono e carga de treino e precisa de pelo menos 14 noites. O anel de sono mede a última noite em relação a 8 horas; o anel de treino mede as sessões dos últimos 7 dias em relação à meta semanal do seu plano (o mesmo número do Treino). As zonas de frequência cardíaca e a pontuação de recuperação são calculadas a partir da frequência cardíaca minuto a minuto assim que você abre «Corpo». «Idade biológica» é calculada pela própria página ao abrir, a partir dos exames de sangue (núcleo de cálculo da calculadora do Longevity World Cup).",
+ "kein Wochenziel": "sem meta semanal",
+ "Einheiten in den letzten 7 Tagen: {trained}, kein Wochenziel": "Sessões nos últimos 7 dias: {trained}, sem meta semanal",
+ "Tagesuhr": "Relógio do dia",
+ "Dein Tag": "Seu dia",
+ "Bereiche ändern": "Alterar áreas"
+}

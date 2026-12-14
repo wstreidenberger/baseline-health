@@ -1,0 +1,9 @@
+{
+ "Letzte 7 Tage: {a} von {b} Einheiten.": "Ostatnie 7 dni: {a} z {b} treningów.",
+ "Heute entsteht beim Öffnen der App und nach jedem Abruf oder Import aus den lokalen Daten. Die Erholung ist der Score aus Nachtpuls, HRV, Schlaf und Trainingslast und braucht mindestens 14 Nächte. Der Schlaf-Ring misst die letzte Nacht gegen 8 Stunden, der Trainings-Ring die Einheiten der letzten 7 Tage gegen das Wochenziel deines Plans (dieselbe Zahl wie im Training). Pulszonen und Erholungs-Score entstehen aus dem Minutenpuls, sobald du „Körper“ öffnest. „Biologisches Alter“ rechnet die Seite beim Öffnen selbst aus den Blutwerten (Rechenkern des Longevity-World-Cup-Rechners).": "Dziś powstaje po otwarciu aplikacji i po każdym pobraniu lub imporcie z danych lokalnych. Regeneracja to wynik złożony z tętna nocnego, HRV, snu i obciążenia treningowego; potrzebuje co najmniej 14 nocy. Pierścień snu mierzy ostatnią noc względem 8 godzin, pierścień treningu — sesje z ostatnich 7 dni względem tygodniowego celu Twojego planu (ta sama liczba co w Treningu). Strefy tętna i wynik regeneracji powstają z tętna na minutę, gdy tylko otworzysz „Ciało”. „Wiek biologiczny” strona oblicza sama przy otwarciu z wyników badań krwi (rdzeń obliczeniowy kalkulatora Longevity World Cup).",
+ "kein Wochenziel": "brak celu tygodniowego",
+ "Einheiten in den letzten 7 Tagen: {trained}, kein Wochenziel": "Sesje w ostatnich 7 dniach: {trained}, brak celu tygodniowego",
+ "Tagesuhr": "Zegar dnia",
+ "Dein Tag": "Twój dzień",
+ "Bereiche ändern": "Zmień obszary"
+}

@@ -1,0 +1,53 @@
+/* EEG (Muse): Liste, Verlaufslinie, Sheets. Komponenten kommen aus components.css */
+.wrap{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding-block:0 8px}
+.wrap>*{min-width:0}
+.status{margin:0;padding:10px 14px;border-radius:12px;background:var(--wash);border:1.5px solid var(--line2);color:var(--ink2);font-size:.9rem;display:grid;gap:8px}
+.hidden{display:none}
+.sec-t{margin:0}
+.ee-prog{width:100%;height:8px;accent-color:var(--accent)}
+.ee-chartcard{display:grid;gap:8px}
+.ee-chartcard h3{margin:0;font:var(--t-h2);letter-spacing:var(--ls-h2)}
+.ee-ch{display:block;width:100%;height:auto;max-height:120px}
+.ee-ch .ax{stroke:var(--line2);stroke-width:1}
+.ee-ch .l1{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ee-ch .p1{fill:var(--accent)}
+.ee-ch text{fill:var(--g1);font:10px var(--f-mono)}
+.ee-sub{margin:0;color:var(--g1);font-size:.9rem;line-height:1.45}
+.rows .row{width:100%;text-align:left}
+.row-v{font-variant-numeric:tabular-nums}
+/* Sheets */
+.ee-form{display:grid;gap:12px}
+.ee-form .field input,.ee-form .field select,.ee-form .field textarea{width:100%}
+.ee-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ee-form fieldset{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:0;display:grid;gap:10px;min-width:0}
+.ee-form legend{padding:0 6px;font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+.ee-form details{border:1.5px solid var(--line);border-radius:12px;padding:0 12px 10px}
+.ee-form summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.ee-form details>.ee-2{margin-top:6px}
+.ee-pick{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ee-pick input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--accent)}
+.ee-pick span{display:grid;gap:2px;min-width:0}
+.ee-pick b{font-weight:600}
+.ee-pick small{color:var(--g1);font-size:.85rem;line-height:1.35}
+.ee-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin:0}
+.ee-kv div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:4px 0;min-width:0}
+.ee-kv dt{color:var(--g1);font-size:.85rem}
+.ee-kv dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.ee-h{margin:4px 0 0;font:var(--t-eyebrow);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--g1)}
+.ee-del{display:grid;gap:10px}
+.ee-del p{margin:0;font-weight:600}
+/* Schlafnacht */
+.seg.full.ee-seg>button{min-height:44px}
+.ee-vor{margin:0;font-weight:600;font-variant-numeric:tabular-nums;min-height:1.2em}
+.ee-vor:empty{display:none}
+.ee-tabwrap{overflow-x:auto;max-width:100%}
+.ee-tab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
+.ee-tab th,.ee-tab td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-size:.9rem}
+.ee-tab thead th{color:var(--g1);font:500 .72rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
+.ee-tab tbody th{text-align:left;color:var(--g1);font-weight:500;overflow-wrap:anywhere}
+.ee-tab td{font-weight:600}
+.ee-tab th:first-child{width:30%}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ee-kv dd{overflow-wrap:anywhere}
+/* schmale Bildschirme: Werte einspaltig, damit Datum und Zeiten nicht mitten in der Zahl umbrechen */
+@media (max-width:380px){ .ee-kv{grid-template-columns:minmax(0,1fr)} }
